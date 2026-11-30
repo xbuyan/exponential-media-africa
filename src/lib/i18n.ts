@@ -39,6 +39,7 @@ export interface UiStrings {
     heroLine2: string;
     heroSubtitle: string;
     grabCoffeeCta: string;
+    fufuwaBiziCta: string;
     exploreWorkCta: string;
     talkToTeamCta: string;
     recentWorkHeading: string;
@@ -110,6 +111,7 @@ export interface UiStrings {
     whoWeAre: string;
     whoWeAreP1: string;
     whoWeAreP2: string;
+    whoWeAreCaption: string;
     exploreSixServices: string;
     exploreWorkCta: string;
     ourVision: string;
@@ -180,6 +182,16 @@ export interface UiStrings {
     ctaHeading: string;
     ctaBody: string;
     startBrief: string;
+    liveLinksHeading: string;
+    liveLinksSubtitle: string;
+    allStreamsLabel: string;
+    watchOnPlatformLabel: string;
+    viewProjectLabel: string;
+    liveLinksBadgeSuffix: string;
+    caseStudiesHeading: string;
+    prevCaseStudiesAria: string;
+    nextCaseStudiesAria: string;
+    viewCaseStudyLabel: string;
   };
   caseStudy: {
     backToWork: string;
@@ -202,6 +214,9 @@ export interface UiStrings {
     commissionBodyPrefix: string;
     startSimilarProject: string;
     galleryHeading: string;
+    liveLinksHeading: string;
+    liveLinksSubtitle: string;
+    openLiveLink: string;
     relatedHeading: string;
     allPortfolioProjects: string;
     readCaseStudy: string;
@@ -246,6 +261,9 @@ export interface UiStrings {
     regionalCoverageBody: string;
     visitOfficeHeading: string;
     visitOfficeSub: string;
+    activeMarketsLegend: string;
+    continentLegend: string;
+    startMarketBrief: string;
   };
   ecosystem: {
     heroTitle: string;
@@ -386,14 +404,14 @@ export const EN_STRINGS: UiStrings = {
     contactTitle: 'Contact Us',
     focusBody:
       'Dedicated exclusively to Social Media Management, Content Creation & Marketing, Influencer Marketing, Media Buying, Brand Activation, and Visual Design.',
-    whatsappCta: 'Chat on WhatsApp',
+    whatsappCta: 'Chat On WhatsApp',
     bioSuffix:
-      'Helping brands stand out in the digital age across Kenya, Uganda, Rwanda, the Democratic Republic of Congo, and Zambia.',
+      'Helping Brands Stand Out In The Digital Age Across Kenya, Uganda, Rwanda, DRC, And Zambia.',
     privacy: 'Privacy Policy',
     terms: 'Terms & Conditions',
     staffLogin: 'Staff Login',
-    backToTop: 'Back to top',
-    rightsReserved: 'All rights reserved.',
+    backToTop: 'Back To Top',
+    rightsReserved: 'All Rights Reserved.',
     exploreLinks: {
       about: 'About Us',
       services: 'Services Overview',
@@ -404,22 +422,23 @@ export const EN_STRINGS: UiStrings = {
     },
   },
   home: {
-    heroLine1: 'Helping brands',
-    heroLine2: 'stand out.',
+    heroLine1: 'Helping Brands',
+    heroLine2: 'Stand Out.',
     heroSubtitle:
       "Imaginative Solutions for Exponential Growth. Let's sit down, grab a coffee, and build strategy that moves your brand forward.",
-    grabCoffeeCta: 'Grab a coffee.',
+    grabCoffeeCta: 'Grab A Coffee.',
+    fufuwaBiziCta: 'Fufua Biz na EMA',
     exploreWorkCta: 'Explore Our Work',
-    talkToTeamCta: 'Talk to our team',
-    recentWorkHeading: 'Recent work',
+    talkToTeamCta: 'Talk To Our Team',
+    recentWorkHeading: 'Recent Work',
     prevWorkAria: 'Scroll recent work backward',
     nextWorkAria: 'Scroll recent work forward',
-    introHeading: 'COHESIVE BRAND GROWTH UNDER ONE TEAM.',
+    introHeading: 'Cohesive Brand Growth Under One Team.',
     introP1:
       'From our Kilimani, Nairobi headquarters, one coordinated team unites creative direction, digital reach, and live brand experiences across five African markets.',
     introP2:
       'One team, clear accountability, and measurable momentum from identity to live activation.',
-    learnMoreCta: 'Learn more',
+    learnMoreCta: 'Learn More',
     introStrips: [
       {
         label: 'Visual Design',
@@ -442,45 +461,45 @@ export const EN_STRINGS: UiStrings = {
         slug: 'brand-activation',
       },
     ],
-    pillarsHeading: 'Four connected pillars built as one.',
-    sixPillarsHeading: 'Six connected services built as one.',
-    howPracticeConnects: 'View all services',
+    pillarsHeading: 'Four Connected Pillars Built As One.',
+    sixPillarsHeading: 'Six Connected Services Built As One.',
+    howPracticeConnects: 'View All Services',
     prevPillarsAria: 'Scroll services backward',
     nextPillarsAria: 'Scroll services forward',
-    readMoreCta: 'Read more',
+    readMoreCta: 'Read More',
     exploreLabel: 'Explore',
     requestBrief: 'Request Brief',
-    campaignsHeading: 'Selected campaigns and brands.',
-    viewFullPortfolio: 'View full portfolio',
+    campaignsHeading: 'Selected Campaigns And Brands.',
+    viewFullPortfolio: 'View Full Portfolio',
     readCaseStudy: 'Read Case Study',
     noProjectsUnder: 'No case studies are published under this category yet.',
     showAllCategories: 'Show All Categories',
     sixCoreServicesHeading: 'Six Core Services.',
     allServicesFilter: 'All Services',
-    viewProcessAndWork: 'View process & previous work',
+    viewProcessAndWork: 'View Process & Previous Work',
     inquireLabel: 'Inquire',
     acrossMarketsHeading: 'Across Five African Markets.',
     marketsSubtitle: 'Kenya, Uganda, Rwanda, DRC & Zambia',
-    regionalCoord: 'Regional coordination from Nairobi HQ',
+    regionalCoord: 'Regional Coordination From Nairobi HQ',
     idealHeading: 'Our I.D.E.A.L. Values.',
     idealIntro:
       'Anchored in Innovative, Dependable, Ethical, Accountable, and Leadership standards.',
     clientPerspectivesHeading: 'Client Perspectives.',
     howWeDeliverHeading: 'How We Deliver.',
     howWeDeliverSubtitle: 'From bright idea to brand plug-in—one seamless execution flow.',
-    plugInLabel: 'Plugged in & live',
+    plugInLabel: 'Plugged In & Live',
     aboutAgencyCta: 'About Our Agency',
     teamHeading: 'Our Leadership & Team.',
     exploreTeamCta: 'Explore Our Team',
     latestInsightsHeading: 'Latest Agency Insights.',
-    allInsightsCta: 'All insights',
+    allInsightsCta: 'All Insights',
     prevInsightsAria: 'Scroll latest insights backward',
     nextInsightsAria: 'Scroll latest insights forward',
     readArticle: 'Read Article',
-    finalCtaHeading: "LET'S BUILD SOMETHING BOLD.",
+    finalCtaHeading: "Let's Build Something Bold.",
     finalCtaBody:
       'Imaginative Solutions for Exponential Growth. Connect with our Nairobi team to scope your next campaign.',
-    startProjectCta: 'START A PROJECT',
+    startProjectCta: 'Start A Project',
     workflowStages: [
       {
         step: '01',
@@ -509,10 +528,10 @@ export const EN_STRINGS: UiStrings = {
     ],
   },
   partners: {
-    heading: 'Trusted by leading brands.',
+    heading: 'Trusted By Leading Brands.',
     subtitle:
       'Organisations featured across our campaign portfolio spanning Kenya, Uganda, Rwanda, DRC, Zambia, and regional initiatives.',
-    verifiedClientsLabel: 'verified clients',
+    verifiedClientsLabel: 'Verified Clients',
     prevAria: 'Shift client track backward',
     nextAria: 'Shift client track forward',
   },
@@ -524,11 +543,11 @@ export const EN_STRINGS: UiStrings = {
     stillHaveQuestions: 'Still Have Questions About Your Brief?',
     stillHaveQuestionsBody:
       'Speak directly with our Nairobi strategy desk or launch our guided project inquiry form.',
-    askOurTeam: 'Start a Project Inquiry',
+    askOurTeam: 'Start A Project Inquiry',
     exploreServices: 'Explore Services',
   },
   about: {
-    heroTitle: 'Bold ideas for brand growth.',
+    heroTitle: 'Bold Ideas For Brand Growth.',
     heroSubtitle:
       'Headquartered in Kilimani, Nairobi, we unite creative strategy, digital reach, and live brand experiences across five African markets.',
     whoWeAre: 'Who We Are',
@@ -536,8 +555,10 @@ export const EN_STRINGS: UiStrings = {
       'Exponential Marketing Agency brings six specialized disciplines together under one coordinated team—so creative, digital, and live activations move in lockstep.',
     whoWeAreP2:
       'From our Casamia, Kilimani headquarters, we help ambitious brands stand out with clarity, speed, and measurable commercial impact.',
-    exploreSixServices: 'Explore our six services',
-    exploreWorkCta: 'Explore our work',
+    whoWeAreCaption:
+      'Managing Director Duncan Aboka holding an agency recognition award at our Nairobi reception.',
+    exploreSixServices: 'Explore Our Six Services',
+    exploreWorkCta: 'Explore Our Work',
     ourVision: 'Our Vision',
     visionBody:
       'To become the leading marketing agency across Africa through knowledge, creativity, and technology.',
@@ -548,11 +569,11 @@ export const EN_STRINGS: UiStrings = {
     coreValuesIntro:
       'Every Exponential Marketing Agency engagement is anchored in I.D.E.A.L.—Innovative, Dependable, Ethical, Accountable, and Leadership.',
     ourMarkets: 'Our Markets',
-    discussMarketCta: 'Discuss a regional campaign',
+    discussMarketCta: 'Discuss A Regional Campaign',
     ourTeam: 'Our Team',
     ourTeamIntro:
       'Leadership, operations, finance, and creative specialists working together from Nairobi.',
-    meetTeamCta: 'View full team',
+    meetTeamCta: 'View Full Team',
     whyChooseUs: 'Why Choose Us',
     whyChooseUsIntro:
       'Cohesive strategy, reliable turnaround, and commercial accountability under one roof.',
@@ -578,34 +599,34 @@ export const EN_STRINGS: UiStrings = {
           'Disciplined media planning and clear reporting tied directly to growth.',
       },
     ],
-    partnerHeading: 'Ready to partner with us?',
+    partnerHeading: 'Ready To Partner With Us?',
     partnerBody: 'Schedule a discovery conversation with our Nairobi leadership and strategy team.',
-    startProject: 'Start a Project',
+    startProject: 'Start A Project',
   },
   servicesPage: {
-    heroTitle: 'One connected team. Six specialized services.',
+    heroTitle: 'One Connected Team. Six Specialized Services.',
     heroSubtitle:
       'Social Media Management, Content Creation & Marketing, Influencer Marketing, Media Buying, Brand Activation, and Visual Design executed together under one agency roof.',
     allServices: 'All Services',
     requestProposal: 'Request Proposal',
     exploreFullPage: 'Explore Full Service Page',
-    fullServiceAndWork: 'Full service & work',
-    discussService: 'Discuss this service',
+    fullServiceAndWork: 'Full Service & Work',
+    discussService: 'Discuss This Service',
     unifiedHeading: 'Unified Multi-Market Execution.',
     unifiedBody:
-      'Available across Kenya, Uganda, Rwanda, the Democratic Republic of Congo, and Zambia from our Kilimani headquarters.',
+      'Available across Kenya, Uganda, Rwanda, DRC, and Zambia from our Kilimani headquarters.',
     viewAllServices: 'View All Services',
-    readyHeading: 'Ready to Commission a Brief?',
+    readyHeading: 'Ready To Commission A Brief?',
     readyBody:
       'Combine two or more of our six services or initiate an ongoing monthly retainer tailored to your growth stage.',
-    startBrief: 'Start a Project Brief',
+    startBrief: 'Start A Project Brief',
   },
   serviceDetail: {
     notFoundTitle: 'Service Not Found',
     notFoundBody:
       'Explore our six core agency services: Social Media Management, Content Creation & Marketing, Influencer Marketing, Media Buying, Brand Activation, and Visual Design.',
     viewServices: 'View Services',
-    requestProposal: 'Request a Proposal',
+    requestProposal: 'Request A Proposal',
     explorePreviousWork: 'Explore Previous Work',
     strategicImpact: 'Strategic Commercial Impact.',
     bestSuitedFor: 'Best Suited For',
@@ -614,20 +635,20 @@ export const EN_STRINGS: UiStrings = {
     processHeading: 'Our 5-Stage Process.',
     kickOffBrief: 'Kick Off Brief',
     selectedWorkPrefix: 'Selected Work:',
-    viewFullPortfolio: 'View full agency portfolio',
+    viewFullPortfolio: 'View Full Agency Portfolio',
     readFullCaseStudy: 'Read Full Case Study',
     otherServicesHeading: 'Our Other Services.',
-    readyPrefix: 'Ready to brief us on',
+    readyPrefix: 'Ready To Brief Us On',
     readySuffix: '?',
     readyBody:
       'Share your goals and timeline with our Nairobi team to receive a structured scope and campaign proposal.',
-    startBriefPrefix: 'Start a Brief',
+    startBriefPrefix: 'Start A Brief',
   },
   work: {
-    heroTitle: 'Work made to move people.',
+    heroTitle: 'Work Made To Move People.',
     heroSubtitle:
       'Our recent deliveries across brand campaigns, visual identity, content, and activations.',
-    featuredHeading: 'Recent work.',
+    featuredHeading: 'Recent Work.',
     categoryHeadingSuffix: 'Work.',
     noProjects: 'No projects published under this category yet.',
     viewAllWork: 'View All Work',
@@ -636,13 +657,24 @@ export const EN_STRINGS: UiStrings = {
     exploreByCoreBody:
       'Browse campaign processes and related work across our six dedicated services.',
     readFullCaseStudy: 'Read Case Study',
-    ctaHeading: 'Have a project in mind?',
+    ctaHeading: 'Have A Project In Mind?',
     ctaBody:
       'Connect with our Nairobi strategy desk across East, Central, and Southern Africa.',
-    startBrief: 'Start a Project Brief',
+    startBrief: 'Start A Project Brief',
+    liveLinksHeading: 'Live Campaigns & Managed Channels.',
+    liveLinksSubtitle:
+      'Explore published Instagram reels, managed TikTok & Instagram brand channels, and commercial content productions directly.',
+    allStreamsLabel: 'All Disciplines',
+    watchOnPlatformLabel: 'View Live',
+    viewProjectLabel: 'Case Study',
+    liveLinksBadgeSuffix: 'Live Links',
+    caseStudiesHeading: 'Case Studies & Client Showcases.',
+    prevCaseStudiesAria: 'Scroll case studies backward',
+    nextCaseStudiesAria: 'Scroll case studies forward',
+    viewCaseStudyLabel: 'View Case Study',
   },
   caseStudy: {
-    backToWork: 'Back to Our Work',
+    backToWork: 'Back To Our Work',
     notFoundTitle: 'Case Study Not Found',
     notFoundBody: 'The requested portfolio entry could not be located or is currently unpublished.',
     clientLabel: 'Client',
@@ -658,16 +690,19 @@ export const EN_STRINGS: UiStrings = {
     specsHeading: 'Mandate Specifications',
     outcomesHeading: 'Documented Outcomes',
     featuredCreatorsHeading: 'Featured Campaign Creators',
-    commissionHeading: 'Commission a similar project',
+    commissionHeading: 'Commission A Similar Project',
     commissionBodyPrefix: 'Start a brief with Exponential Marketing Agency pre-tagged for',
     startSimilarProject: 'Start Similar Project',
     galleryHeading: 'Campaign Gallery.',
+    liveLinksHeading: 'Live Campaign & Channel Links.',
+    liveLinksSubtitle: 'Verified social reels, managed accounts, and published campaign executions.',
+    openLiveLink: 'Open Live Work',
     relatedHeading: 'Related Case Studies.',
-    allPortfolioProjects: 'All portfolio projects',
+    allPortfolioProjects: 'All Portfolio Projects',
     readCaseStudy: 'Read Case Study',
   },
   insights: {
-    heroTitle: 'Insights built to grow brands.',
+    heroTitle: 'Insights Built To Grow Brands.',
     heroSubtitle:
       'Field notes, campaign playbooks, and creative analysis across Kenya, Uganda, Rwanda, DRC, and Zambia.',
     heroDetail:
@@ -700,25 +735,25 @@ export const EN_STRINGS: UiStrings = {
   article: {
     notFoundTitle: 'Article Not Found',
     notFoundBody: 'This publication may have been archived or unpublished.',
-    backToInsights: 'Back to Insights',
+    backToInsights: 'Back To Insights',
     byLabel: 'By',
     inThisDispatch: 'In This Dispatch',
     exploreServicesHeading: 'Explore Our Six Services.',
     exploreServicesBody:
       'Apply these insights directly to your next campaign with Exponential Marketing Agency across Kenya, Uganda, Rwanda, DRC, and Zambia.',
-    startBrief: 'Start a Project Brief',
+    startBrief: 'Start A Project Brief',
     relatedInsights: 'Related Insights.',
     readFullArticle: 'Read Full Article',
   },
   contact: {
-    heroTitle: 'Connect with our Nairobi team.',
+    heroTitle: 'Connect With Our Nairobi Team.',
     heroSubtitle:
       'Submit a Smart Project Inquiry brief below or connect directly with Exponential Marketing Agency by phone, email, or WhatsApp.',
     verifiedContactHeading: 'Verified Nairobi Contact',
     hqLabel: 'Nairobi Headquarters',
     emailLabel: 'Email',
     phoneLabel: 'Telephone',
-    whatsappBtn: 'Message Us on WhatsApp',
+    whatsappBtn: 'Message Us On WhatsApp',
     officialChannels: 'Official Channels',
     startBriefHeading: 'Start Your Project Brief.',
     startBriefBody:
@@ -728,35 +763,38 @@ export const EN_STRINGS: UiStrings = {
       'From our Nairobi headquarters, we coordinate campaigns across East, Central, and Southern Africa.',
     visitOfficeHeading: 'Visit Our Nairobi Office.',
     visitOfficeSub: 'Inspect location details and get directions to A3-10 Casamia, Ngong Road.',
+    activeMarketsLegend: 'Active Agency Markets',
+    continentLegend: 'Africa Country Borders',
+    startMarketBrief: 'Start Brief For This Market',
   },
   ecosystem: {
-    heroTitle: 'Four connected practice pillars built to grow brands together.',
+    heroTitle: 'Four Connected Practice Pillars Built To Grow Brands Together.',
     heroSubtitle:
       'Engage a focused capability or commission an integrated campaign uniting Social Media Management, Content Creation & Marketing, Influencer Marketing, Media Buying, Brand Activation, and Visual Design.',
     viewPagePrefix: 'View',
-    startBrief: 'Start a Brief',
+    startBrief: 'Start A Brief',
     fiveMarketsHeading: 'Five Active Markets.',
-    multiCountryNote: 'Multi-country campaign coordination from Nairobi',
-    buildHeading: 'Build an Integrated Campaign.',
+    multiCountryNote: 'Multi-Country Campaign Coordination From Nairobi',
+    buildHeading: 'Build An Integrated Campaign.',
     buildBody:
       'Connect with our Kilimani strategy team to scope an end-to-end mandate across East, Central, and Southern Africa.',
-    startProject: 'Start a Project',
+    startProject: 'Start A Project',
   },
   team: {
     heroTitle: 'Our Team.',
     heroSubtitle:
       'Executive leadership, human resources, finance, and campaign specialists collaborating from A3-10 Casamia, Ngong Road, Kilimani.',
-    collaborateHeading: 'COLLABORATE WITH OUR TEAM',
-    fourPillarsHeading: 'Four Pillars as One Team.',
+    collaborateHeading: 'Collaborate With Our Team',
+    fourPillarsHeading: 'Four Pillars As One Team.',
     exploreServices: 'Explore Services',
     viewPrefix: 'View',
     workWithUsHeading: 'Work With Our Team.',
     workWithUsBody:
       'Share your objectives across Social Media, Content, Influencer Marketing, Media Buying, Brand Activation, or Visual Design.',
-    startProject: 'Start a Project',
+    startProject: 'Start A Project',
   },
   form: {
-    modalTitle: 'Tell us what we are building together.',
+    modalTitle: 'Tell Us What We Are Building Together.',
     closeDialog: 'Close inquiry dialog',
     fullName: 'Full Name *',
     fullNamePlaceholder: 'Your full name',
@@ -764,12 +802,12 @@ export const EN_STRINGS: UiStrings = {
     companyName: 'Company / Organisation *',
     phone: 'Telephone Number *',
     industry: 'Industry *',
-    selectIndustry: 'Select industry',
+    selectIndustry: 'Select Industry',
     budget: 'Estimated Budget *',
-    selectBudget: 'Select budget',
+    selectBudget: 'Select Budget',
     timeline: 'Project Timeline *',
-    selectTimeline: 'Select timeline',
-    requiredServices: 'Required Services (Select all that apply) *',
+    selectTimeline: 'Select Timeline',
+    requiredServices: 'Required Services (Select All That Apply) *',
     selectServiceAreasPlaceholder: 'Select service areas (Visual Brand, Content, Social Media, Activation)...',
     areasSelectedSuffix: 'areas selected',
     areaSelectedSuffix: 'area selected',
@@ -778,7 +816,7 @@ export const EN_STRINGS: UiStrings = {
     selectOptionsPlaceholder: 'Choose specific services...',
     optionsCountSuffix: 'options',
     doneButton: 'Done',
-    clearAllButton: 'Clear all',
+    clearAllButton: 'Clear All',
     serviceValidationEmpty: 'Please select at least one service area and specific service.',
     serviceValidationPickOption: 'Please select at least one specific service from the category dropdown(s) below.',
     descriptionLabel: 'Project Description & Objectives *',
@@ -792,10 +830,10 @@ export const EN_STRINGS: UiStrings = {
     secureSubmission: 'Secure submission · Required fields are marked above.',
     submitting: 'Submitting…',
     submitButton: 'Submit Project Inquiry',
-    recordedTitle: 'Inquiry recorded',
+    recordedTitle: 'Inquiry Recorded',
     recordedBody:
       'Your project inquiry has been saved. Email notification is not configured through this form; for urgent follow-up, contact us directly.',
-    emailTeam: 'Email the team',
+    emailTeam: 'Email The Team',
   },
   research: {
     heading: 'East African Market Research.',
@@ -819,13 +857,13 @@ export const EN_STRINGS: UiStrings = {
     effectiveDateLabel: 'Effective / Last Reviewed: November 2026',
     switchToPrivacy: 'Read Privacy Policy',
     switchToTerms: 'Read Terms & Conditions',
-    contactLegalLabel: 'Questions for Our Data & Legal Desk?',
+    contactLegalLabel: 'Questions For Our Data & Legal Desk?',
   },
   notFound: {
     badge: '404 · Page Not Found',
-    heading: 'That page does not exist or may have moved.',
+    heading: 'That Page Does Not Exist Or May Have Moved.',
     body: 'Explore our six core services, campaign portfolio, and Nairobi contact details using the links below.',
-    returnHome: 'Return to Home',
+    returnHome: 'Return To Home',
     viewWork: 'View Our Work',
     contactTeam: 'Contact Our Team',
   },
@@ -895,7 +933,7 @@ export const SW_STRINGS: UiStrings = {
       'Tunajikita pekee katika Usimamizi wa Mitandao ya Kijamii, Uundaji wa Maudhui na Masoko, Masoko Kupitia Washawishi, Ununuzi wa Nafasi za Matangazo, Uhamasishaji wa Chapa, na Usanifu wa Taswira.',
     whatsappCta: 'Zungumza nasi WhatsApp',
     bioSuffix:
-      'Tunasaidia chapa kujitokeza katika enzi ya kidijitali kote Kenya, Uganda, Rwanda, Jamhuri ya Kidemokrasia ya Kongo, na Zambia.',
+      'Tunasaidia chapa kujitokeza katika enzi ya kidijitali kote Kenya, Uganda, Rwanda, DRC, na Zambia.',
     privacy: 'Sera ya Faragha',
     terms: 'Vigezo na Masharti',
     staffLogin: 'Ingia (Timu)',
@@ -911,22 +949,23 @@ export const SW_STRINGS: UiStrings = {
     },
   },
   home: {
-    heroLine1: 'Tunasaidia chapa',
-    heroLine2: 'kujitokeza.',
+    heroLine1: 'Tunasaidia Chapa',
+    heroLine2: 'Kujitokeza.',
     heroSubtitle:
       'Suluhu Bunifu kwa Ukuaji Mkubwa. Tukutane kwa kahawa tujenge mkakati unaokuza chapa yako.',
-    grabCoffeeCta: 'Tukutane kwa kahawa.',
+    grabCoffeeCta: 'Tukutane Kwa Kahawa.',
+    fufuwaBiziCta: 'Fufua Biz na EMA',
     exploreWorkCta: 'Tazama Kazi Zetu',
-    talkToTeamCta: 'Ongea na timu yetu',
-    recentWorkHeading: 'Kazi za hivi karibuni',
+    talkToTeamCta: 'Ongea Na Timu Yetu',
+    recentWorkHeading: 'Kazi Za Hivi Karibuni',
     prevWorkAria: 'Sogeza kazi za hivi karibuni nyuma',
     nextWorkAria: 'Sogeza kazi za hivi karibuni mbele',
-    introHeading: 'UKUAJI WA PAMOJA WA CHAPA CHINI YA TIMU MOJA.',
+    introHeading: 'Ukuaji Wa Pamoja Wa Chapa Chini Ya Timu Moja.',
     introP1:
       'Kutoka makao makuu yetu Kilimani, Nairobi, timu moja iliyoungana inaunganisha ubunifu, ufikiaji wa kidijitali, na matukio ya chapa katika masoko matano ya Afrika.',
     introP2:
       'Timu moja, uwajibikaji ulio wazi, na matokeo yanayopimika kuanzia utambulisho hadi uhamasishaji.',
-    learnMoreCta: 'Jifunze zaidi',
+    learnMoreCta: 'Jifunze Zaidi',
     introStrips: [
       {
         label: 'Usanifu wa Taswira',
@@ -949,93 +988,93 @@ export const SW_STRINGS: UiStrings = {
         slug: 'brand-activation',
       },
     ],
-    pillarsHeading: 'Nguzo nne zinazofanya kazi kwa pamoja.',
-    sixPillarsHeading: 'Huduma sita zinazofanya kazi kwa pamoja.',
-    howPracticeConnects: 'Tazama huduma zote',
+    pillarsHeading: 'Nguzo Nne Zinazofanya Kazi Kwa Pamoja.',
+    sixPillarsHeading: 'Huduma Sita Zinazofanya Kazi Kwa Pamoja.',
+    howPracticeConnects: 'Tazama Huduma Zote',
     prevPillarsAria: 'Sogeza huduma nyuma',
     nextPillarsAria: 'Sogeza huduma mbele',
-    readMoreCta: 'Soma zaidi',
+    readMoreCta: 'Soma Zaidi',
     exploreLabel: 'Tazama',
     requestBrief: 'Omba Pendekezo',
-    campaignsHeading: 'Kampeni teule na chapa zinazoongoza.',
-    viewFullPortfolio: 'Tazama jalada lote',
-    readCaseStudy: 'Soma Maelezo ya Mradi',
+    campaignsHeading: 'Kampeni Teule Na Chapa Zinazoongoza.',
+    viewFullPortfolio: 'Tazama Jalada Lote',
+    readCaseStudy: 'Soma Maelezo Ya Mradi',
     noProjectsUnder: 'Hakuna miradi iliyochapishwa katika kundi hili kwa sasa.',
     showAllCategories: 'Onyesha Makundi Yote',
     sixCoreServicesHeading: 'Huduma Sita Kuu.',
     allServicesFilter: 'Huduma Zote',
-    viewProcessAndWork: 'Tazama mchakato na kazi za awali',
+    viewProcessAndWork: 'Tazama Mchakato Na Kazi Za Awali',
     inquireLabel: 'Uliza',
-    acrossMarketsHeading: 'Katika Masoko Matano ya Afrika.',
+    acrossMarketsHeading: 'Katika Masoko Matano Ya Afrika.',
     marketsSubtitle: 'Kenya, Uganda, Rwanda, DRC na Zambia',
-    regionalCoord: 'Uratibu wa kikanda kutoka makao makuu Nairobi',
-    idealHeading: 'Maadili Yetu ya I.D.E.A.L.',
+    regionalCoord: 'Uratibu Wa Kikanda Kutoka Makao Makuu Nairobi',
+    idealHeading: 'Maadili Yetu Ya I.D.E.A.L.',
     idealIntro:
       'Imeegemezwa katika viwango vya Ubunifu, Utegemewa, Maadili, Uwajibikaji, na Uongozi.',
-    clientPerspectivesHeading: 'Mitazamo ya Wateja.',
+    clientPerspectivesHeading: 'Mitazamo Ya Wateja.',
     howWeDeliverHeading: 'Jinsi Tunavyotekeleza.',
     howWeDeliverSubtitle: 'Kuanzia wazo bunifu hadi utekelezaji kamili—mtiririko mmoja thabiti.',
-    plugInLabel: 'Imewashwa kwa ukuaji',
+    plugInLabel: 'Imewashwa Kwa Ukuaji',
     aboutAgencyCta: 'Kuhusu Shirika Letu',
-    teamHeading: 'Uongozi na Timu Yetu.',
+    teamHeading: 'Uongozi Na Timu Yetu.',
     exploreTeamCta: 'Tazama Timu Yetu',
-    latestInsightsHeading: 'Makala Mapya ya Shirika.',
-    allInsightsCta: 'Makala yote',
+    latestInsightsHeading: 'Makala Mapya Ya Shirika.',
+    allInsightsCta: 'Makala Yote',
     prevInsightsAria: 'Sogeza makala mapya nyuma',
     nextInsightsAria: 'Sogeza makala mapya mbele',
     readArticle: 'Soma Makala Haya',
-    finalCtaHeading: 'TUJENGE JAMBO KUBWA PAMOJA.',
+    finalCtaHeading: 'Tujenge Jambo Kubwa Pamoja.',
     finalCtaBody:
       'Suluhu Bunifu kwa Ukuaji Mkubwa. Wasiliana na timu yetu Nairobi kupanga kampeni yako ijayo.',
-    startProjectCta: 'ANZA MRADI',
+    startProjectCta: 'Anza Mradi',
     workflowStages: [
       {
         step: '01',
-        title: 'Maelezo na Mkakati',
+        title: 'Maelezo Na Mkakati',
         detail:
           'Kuoanisha malengo ya chapa, hadhira lengwa, na muktadha wa soko nchini Kenya na ukanda wa Afrika.',
       },
       {
         step: '02',
-        title: 'Usanifu na Maudhui',
+        title: 'Usanifu Na Maudhui',
         detail:
           'Kubuni taswira thabiti za chapa, matangazo, uandishi, picha za kibiashara, na video za kampeni.',
       },
       {
         step: '03',
-        title: 'Utekelezaji na Washawishi',
+        title: 'Utekelezaji Na Washawishi',
         detail:
           'Kusimamia Meta na TikTok, ushirikiano na washawishi, matangazo ya kulipia, na matukio ya madukani.',
       },
       {
         step: '04',
-        title: 'Ripoti za Matokeo',
+        title: 'Ripoti Za Matokeo',
         detail:
           'Kufuatilia ufikiaji, ushiriki, matumizi ya bajeti, na mwitikio wa wateja ili kuboresha ukuaji.',
       },
     ],
   },
   partners: {
-    heading: 'Tunaaminiwa na chapa zinazoongoza.',
+    heading: 'Tunaaminiwa Na Chapa Zinazoongoza.',
     subtitle:
       'Mashirika yaliyopo katika jalada letu la kampeni kote Kenya, Uganda, Rwanda, DRC, Zambia na ukanda mzima.',
-    verifiedClientsLabel: 'wateja waliothibitishwa',
+    verifiedClientsLabel: 'Wateja Waliothibitishwa',
     prevAria: 'Sogeza orodha nyuma',
     nextAria: 'Sogeza orodha mbele',
   },
   faq: {
-    heroTitle: 'Maswali Yanayoulizwa Mara kwa Mara.',
+    heroTitle: 'Maswali Yanayoulizwa Mara Kwa Mara.',
     heroSubtitle:
       'Majibu wazi kuhusu jinsi Exponential Marketing Agency inavyotekeleza Usimamizi wa Mitandao ya Kijamii, Maudhui, Washawishi, Ununuzi wa Nafasi za Matangazo, Uhamasishaji wa Chapa, na Usanifu wa Taswira.',
-    questionsHeading: 'Maswali na Majibu ya Kawaida.',
+    questionsHeading: 'Maswali Na Majibu Ya Kawaida.',
     stillHaveQuestions: 'Bado Una Swali Kuhusu Mradi Wako?',
     stillHaveQuestionsBody:
       'Zungumza moja kwa moja na dawati letu la mikakati Nairobi au tuma maelezo kupitia fomu ya mradi.',
-    askOurTeam: 'Tuma Ombi la Mradi',
+    askOurTeam: 'Tuma Ombi La Mradi',
     exploreServices: 'Tazama Huduma',
   },
   about: {
-    heroTitle: 'Mawazo bunifu kwa ukuaji bora.',
+    heroTitle: 'Mawazo Bunifu Kwa Ukuaji Bora.',
     heroSubtitle:
       'Kutoka Kilimani, Nairobi, tunaunganisha mkakati wa ubunifu, ufikiaji wa kidijitali, na matukio ya chapa kote Afrika.',
     whoWeAre: 'Sisi Ni Nani',
@@ -1043,69 +1082,71 @@ export const SW_STRINGS: UiStrings = {
       'Exponential Marketing Agency inaleta taaluma sita mahususi chini ya timu moja iliyoungana—ili ubunifu, kidijitali, na matukio yafanye kazi kwa pamoja.',
     whoWeAreP2:
       'Kutoka makao makuu yetu Casamia, Kilimani, tunasaidia chapa kujitokeza kwa uwazi, kasi, na matokeo ya kibiashara yanayopimika.',
-    exploreSixServices: 'Tazama huduma zetu sita',
-    exploreWorkCta: 'Tazama kazi zetu',
+    whoWeAreCaption:
+      'Mkurugenzi Mtendaji Duncan Aboka akishikilia tuzo ya ubora katika mapokezi ya ofisi yetu Nairobi.',
+    exploreSixServices: 'Tazama Huduma Zetu Sita',
+    exploreWorkCta: 'Tazama Kazi Zetu',
     ourVision: 'Dira Yetu',
     visionBody:
       'Kuwa wakala mkuu wa masoko barani Afrika kupitia maarifa, ubunifu, na teknolojia.',
     ourMission: 'Dhamira Yetu',
     missionBody:
       'Kusaidia chapa kujitokeza katika enzi ya kidijitali kupitia utekelezaji shirikishi wa ubunifu, kidijitali, na matukio.',
-    coreValues: 'Maadili Yetu ya I.D.E.A.L.',
+    coreValues: 'Maadili Yetu Ya I.D.E.A.L.',
     coreValuesIntro:
       'Kila ushirikiano na Exponential Marketing Agency unazingatia nguzo za I.D.E.A.L.—Ubunifu, Utegemewa, Maadili, Uwajibikaji, na Uongozi.',
     ourMarkets: 'Masoko Yetu',
-    discussMarketCta: 'Jadili kampeni ya kikanda',
+    discussMarketCta: 'Jadili Kampeni Ya Kikanda',
     ourTeam: 'Timu Yetu',
     ourTeamIntro:
       'Uongozi mkuu, utawala, fedha, na wataalamu wa ubunifu wanaofanya kazi pamoja kutoka Nairobi.',
-    meetTeamCta: 'Tazama timu kamili',
+    meetTeamCta: 'Tazama Timu Kamili',
     whyChooseUs: 'Kwa Nini Utuchague',
     whyChooseUsIntro:
       'Mkakati thabiti, utekelezaji wa uhakika, na uwajibikaji wa kibiashara chini ya paa moja.',
     whyReasons: [
       {
-        title: 'Huduma Sita Chini ya Paa Moja',
+        title: 'Huduma Sita Chini Ya Paa Moja',
         detail:
           'Mitandao ya Kijamii, Maudhui, Washawishi, Matangazo ya Kulipia, Uhamasishaji wa Chapa, na Usanifu wa Taswira chini ya timu moja.',
       },
       {
-        title: 'Masoko Matano ya Afrika',
+        title: 'Masoko Matano Ya Afrika',
         detail:
           'Makao makuu Nairobi yenye utekelezaji nchini Kenya, Uganda, Rwanda, DRC, na Zambia.',
       },
       {
-        title: 'Ufikiaji wa Washawishi na Maduka',
+        title: 'Ufikiaji Wa Washawishi Na Maduka',
         detail:
           'Uzalishaji wa kibiashara pamoja na washawishi waliohakikiwa na matukio ya ugawaji sampuli.',
       },
       {
-        title: 'Uwajibikaji wa Kibiashara',
+        title: 'Uwajibikaji Wa Kibiashara',
         detail:
           'Mipango bora ya matangazo na ripoti zilizo wazi zinazolenga ukuaji wa moja kwa moja.',
       },
     ],
-    partnerHeading: 'Uko tayari kushirikiana nasi?',
+    partnerHeading: 'Uko Tayari Kushirikiana Nasi?',
     partnerBody: 'Panga mazungumzo ya awali na timu yetu ya uongozi na mikakati Nairobi.',
     startProject: 'Anza Mradi',
   },
   servicesPage: {
-    heroTitle: 'Timu moja iliyoungana. Huduma sita mahususi.',
+    heroTitle: 'Timu Moja Iliyoungana. Huduma Sita Mahususi.',
     heroSubtitle:
       'Usimamizi wa Mitandao ya Kijamii, Uundaji wa Maudhui na Masoko, Masoko Kupitia Washawishi, Ununuzi wa Nafasi za Matangazo, Uhamasishaji wa Chapa, na Usanifu wa Taswira chini ya paa moja.',
     allServices: 'Huduma Zote',
     requestProposal: 'Omba Pendekezo',
     exploreFullPage: 'Tazama Huduma Kamili',
-    fullServiceAndWork: 'Maelezo na kazi zilizofanywa',
-    discussService: 'Jadili huduma hii',
-    unifiedHeading: 'Utekelezaji wa Kikanda kwa Pamoja.',
+    fullServiceAndWork: 'Maelezo Na Kazi Zilizofanywa',
+    discussService: 'Jadili Huduma Hii',
+    unifiedHeading: 'Utekelezaji Wa Kikanda Kwa Pamoja.',
     unifiedBody:
-      'Huduma zote zinapatikana kote Kenya, Uganda, Rwanda, Jamhuri ya Kidemokrasia ya Kongo, na Zambia kutoka makao makuu yetu Nairobi.',
+      'Huduma zote zinapatikana kote Kenya, Uganda, Rwanda, DRC, na Zambia kutoka makao makuu yetu Nairobi.',
     viewAllServices: 'Tazama Huduma Zote',
     readyHeading: 'Uko Tayari Kuanza Mradi?',
     readyBody:
       'Unganisha huduma mbili au zaidi kati ya huduma zetu sita au anza mkataba wa kila mwezi unaoendana na malengo yako.',
-    startBrief: 'Tuma Maelezo ya Mradi',
+    startBrief: 'Tuma Maelezo Ya Mradi',
   },
   serviceDetail: {
     notFoundTitle: 'Huduma Haikupatikana',
@@ -1113,85 +1154,99 @@ export const SW_STRINGS: UiStrings = {
       'Tazama huduma zetu sita kuu: Usimamizi wa Mitandao ya Kijamii, Maudhui, Masoko Kupitia Washawishi, Ununuzi wa Nafasi za Matangazo, Uhamasishaji wa Chapa, na Usanifu wa Taswira.',
     viewServices: 'Tazama Huduma',
     requestProposal: 'Omba Pendekezo',
-    explorePreviousWork: 'Tazama Kazi za Awali',
-    strategicImpact: 'Athari ya Kimkakati Kibiashara.',
+    explorePreviousWork: 'Tazama Kazi Za Awali',
+    strategicImpact: 'Athari Ya Kimkakati Kibiashara.',
     bestSuitedFor: 'Inafaa Zaidi Kwa',
     metricsTracked: 'Vipimo Vikuu Tunavyofuatilia',
     deliverablesSuffix: '— Kazi Zinazotolewa.',
-    processHeading: 'Mchakato Wetu wa Hatua 5.',
+    processHeading: 'Mchakato Wetu Wa Hatua 5.',
     kickOffBrief: 'Anza Sasa',
     selectedWorkPrefix: 'Kazi Teule:',
-    viewFullPortfolio: 'Tazama jalada lote la shirika',
+    viewFullPortfolio: 'Tazama Jalada Lote La Shirika',
     readFullCaseStudy: 'Soma Maelezo Kamili',
     otherServicesHeading: 'Huduma Zetu Nyingine.',
-    readyPrefix: 'Uko tayari kutupa maelezo ya',
+    readyPrefix: 'Uko Tayari Kutupa Maelezo Ya',
     readySuffix: '?',
     readyBody:
       'Shiriki malengo na muda wako na timu yetu ya Nairobi ili kupokea pendekezo kamili la kampeni.',
-    startBriefPrefix: 'Tuma Maelezo ya Mradi',
+    startBriefPrefix: 'Tuma Maelezo Ya Mradi',
   },
   work: {
-    heroTitle: 'Kazi zinazovutia na kuhamasisha watu.',
+    heroTitle: 'Kazi Zilizoundwa Kuhamasisha Jamii.',
     heroSubtitle:
       'Kazi zetu za hivi karibuni katika kampeni za chapa, utambulisho wa taswira, maudhui, na matukio.',
-    featuredHeading: 'Kazi za hivi karibuni.',
+    featuredHeading: 'Kazi Za Hivi Karibuni.',
     categoryHeadingSuffix: '— Miradi.',
     noProjects: 'Hakuna miradi iliyochapishwa katika kundi hili kwa sasa.',
     viewAllWork: 'Tazama Kazi Zote',
-    moreHeading: 'Matukio Zaidi na Usanifu.',
+    moreHeading: 'Matukio Zaidi Na Usanifu.',
     exploreByCoreHeading: 'Tazama Kwa Huduma Kuu.',
     exploreByCoreBody:
       'Tazama michakato ya kazi na miradi iliyokamilishwa katika huduma zetu sita.',
     readFullCaseStudy: 'Soma Mradi',
-    ctaHeading: 'Una mradi akilini?',
+    ctaHeading: 'Una Mradi Akilini?',
     ctaBody:
       'Wasiliana na timu yetu ya Nairobi kote Afrika Mashariki, Kati na Kusini.',
-    startBrief: 'Tuma Maelezo ya Mradi',
+    startBrief: 'Tuma Maelezo Ya Mradi',
+    liveLinksHeading: 'Kampeni Halisi Na Kurasa Tunazosimamia.',
+    liveLinksSubtitle:
+      'Tazama video za washawishi Instagram, akaunti za TikTok na Instagram tunazosimamia, na uzalishaji wa maudhui ya kibiashara.',
+    allStreamsLabel: 'Taaluma Zote',
+    watchOnPlatformLabel: 'Tazama Moja Kwa Moja',
+    viewProjectLabel: 'Soma Mradi',
+    liveLinksBadgeSuffix: 'Viungo Hai',
+    caseStudiesHeading: 'Miradi Iliyokamilishwa Na Ripoti.',
+    prevCaseStudiesAria: 'Sogeza miradi iliyokamilishwa nyuma',
+    nextCaseStudiesAria: 'Sogeza miradi iliyokamilishwa mbele',
+    viewCaseStudyLabel: 'Tazama Mradi',
   },
   caseStudy: {
     backToWork: 'Rudi Kwenye Kazi Zetu',
     notFoundTitle: 'Mradi Haukupatikana',
     notFoundBody: 'Kumbukumbu ya mradi huu haikupatikana au haijachapishwa.',
     clientLabel: 'Mteja',
-    sectorLabel: 'Sekta ya Biashara',
-    timelineLabel: 'Muda wa Mradi',
+    sectorLabel: 'Sekta Ya Biashara',
+    timelineLabel: 'Muda Wa Mradi',
     servicesUsedLabel: 'Huduma Zilizotumika',
-    overviewHeading: 'Muhtasari wa Mradi.',
-    objectivesHeading: 'Malengo ya Kimkakati.',
+    overviewHeading: 'Muhtasari Wa Mradi.',
+    objectivesHeading: 'Malengo Ya Kimkakati.',
     challengeHeading: 'Changamoto.',
     strategyHeading: 'Mkakati Wetu.',
-    phasesHeading: 'Awamu za Utekelezaji.',
+    phasesHeading: 'Awamu Za Utekelezaji.',
     deliverablesHeading: 'Kazi Zilizotolewa.',
-    specsHeading: 'Maelezo ya Utekelezaji',
+    specsHeading: 'Maelezo Ya Utekelezaji',
     outcomesHeading: 'Matokeo Yaliyorekodiwa',
     featuredCreatorsHeading: 'Washawishi Walioshiriki',
-    commissionHeading: 'Agiza mradi unaofanana na huu',
+    commissionHeading: 'Agiza Mradi Unaofanana Na Huu',
     commissionBodyPrefix: 'Anza ombi la mradi na Exponential Marketing Agency kwa huduma ya',
     startSimilarProject: 'Anza Mradi Kama Huu',
-    galleryHeading: 'Picha za Kampeni.',
+    galleryHeading: 'Picha Za Kampeni.',
+    liveLinksHeading: 'Viungo Vya Kampeni Na Kurasa Halisi.',
+    liveLinksSubtitle: 'Video za washawishi, akaunti zinazosimamiwa, na machapisho halisi ya kampeni.',
+    openLiveLink: 'Fungua Kazi Halisi',
     relatedHeading: 'Miradi Mingine Inayofanana.',
-    allPortfolioProjects: 'Miradi yote ya jalada',
-    readCaseStudy: 'Soma Maelezo ya Mradi',
+    allPortfolioProjects: 'Miradi Yote Ya Jalada',
+    readCaseStudy: 'Soma Maelezo Ya Mradi',
   },
   insights: {
-    heroTitle: 'Mitazamo bunifu ya kukuza chapa.',
+    heroTitle: 'Mitazamo Bunifu Ya Kukuza Chapa.',
     heroSubtitle:
       'Maelezo ya kitaalamu, mikakati ya kampeni, na uchambuzi wa ubunifu kote Kenya, Uganda, Rwanda, DRC, na Zambia.',
     heroDetail:
       'Makala ya kimkakati kutoka makao makuu yetu Nairobi kuhusu Usimamizi wa Mitandao ya Kijamii, Uundaji wa Maudhui na Masoko, Masoko Kupitia Washawishi, Ununuzi wa Nafasi za Matangazo, Uhamasishaji wa Chapa, na Usanifu wa Taswira—kwa timu zinazogeuzia umakini wa soko kuwa ukuaji halisi wa kibiashara.',
     heroHighlights: [
       {
-        title: 'Mitandao ya Kijamii na Washawishi',
+        title: 'Mitandao Ya Kijamii Na Washawishi',
         detail:
           'Mbinu za kukuza jamii, mikakati ya Meta na TikTok, na ushirikiano na washawishi waliohakikiwa kwa hadhira ya Afrika Mashariki.',
       },
       {
-        title: 'Maudhui na Usanifu wa Taswira',
+        title: 'Maudhui Na Usanifu Wa Taswira',
         detail:
           'Mikakati ya video za kibiashara, upigaji picha, na mifumo thabiti ya utambulisho wa chapa inayojenga kumbukumbu ya haraka.',
       },
       {
-        title: 'Matangazo ya Kulipia na Matokeo',
+        title: 'Matangazo Ya Kulipia Na Matokeo',
         detail:
           'Uboreshaji wa bajeti za matangazo, matukio ya madukani, na ripoti zilizo wazi zinazolenga matokeo halisi ya mauzo.',
       },
@@ -1200,7 +1255,7 @@ export const SW_STRINGS: UiStrings = {
     readFullArticle: 'Soma Makala Haya Yote',
     noMatch: 'Hakuna makala yaliyopatikana yanayolingana na utafutaji wako.',
     resetFilters: 'Ondoa Vichujio',
-    latestDispatches: 'Makala Mapya ya Shirika.',
+    latestDispatches: 'Makala Mapya Ya Shirika.',
     noAdditional: 'Hakuna makala mengine yaliyopatikana kwa sasa.',
     showAll: 'Onyesha Makala Yote',
   },
@@ -1213,12 +1268,12 @@ export const SW_STRINGS: UiStrings = {
     exploreServicesHeading: 'Tazama Huduma Zetu Sita.',
     exploreServicesBody:
       'Tumia maarifa haya kwenye kampeni yako ijayo na Exponential Marketing Agency kote Kenya, Uganda, Rwanda, DRC, na Zambia.',
-    startBrief: 'Tuma Maelezo ya Mradi',
+    startBrief: 'Tuma Maelezo Ya Mradi',
     relatedInsights: 'Makala Mengine.',
     readFullArticle: 'Soma Makala Haya Yote',
   },
   contact: {
-    heroTitle: 'Zungumza na timu yetu Nairobi.',
+    heroTitle: 'Zungumza Na Timu Yetu Nairobi.',
     heroSubtitle:
       'Tuma maelezo ya mradi kupitia fomu hapa chini au wasiliana nasi moja kwa moja kwa simu, barua pepe, au WhatsApp.',
     verifiedContactHeading: 'Mawasiliano Rasmi Nairobi',
@@ -1227,23 +1282,26 @@ export const SW_STRINGS: UiStrings = {
     phoneLabel: 'Simu',
     whatsappBtn: 'Tutumie Ujumbe WhatsApp',
     officialChannels: 'Mitandao Rasmi',
-    startBriefHeading: 'Anza Maelezo ya Mradi.',
+    startBriefHeading: 'Anza Maelezo Ya Mradi.',
     startBriefBody:
       'Chagua huduma unazohitaji, eleza malengo yako, na upokee namba ya kumbukumbu mara moja.',
-    regionalCoverageHeading: 'Ufikiaji wa Kikanda.',
+    regionalCoverageHeading: 'Ufikiaji Wa Kikanda.',
     regionalCoverageBody:
       'Kutoka Nairobi, tunaratibu kampeni kote Afrika Mashariki, Kati na Kusini.',
     visitOfficeHeading: 'Tembelea Ofisi Yetu Nairobi.',
     visitOfficeSub: 'Angalia maelekezo ya kufika A3-10 Casamia, Barabara ya Ngong.',
+    activeMarketsLegend: 'Masoko Hai Ya Shirika',
+    continentLegend: 'Mipaka Ya Nchi Za Afrika',
+    startMarketBrief: 'Anza Ombi Kwa Soko Hili',
   },
   ecosystem: {
-    heroTitle: 'Nguzo nne zilizounganishwa kukuza chapa kwa pamoja.',
+    heroTitle: 'Nguzo Nne Zilizounganishwa Kukuza Chapa Kwa Pamoja.',
     heroSubtitle:
       'Chagua huduma mahususi au kampeni jumuishi inayounganisha Mitandao ya Kijamii, Maudhui, Masoko Kupitia Washawishi, Ununuzi wa Nafasi za Matangazo, Uhamasishaji wa Chapa, na Usanifu wa Taswira.',
     viewPagePrefix: 'Tazama',
-    startBrief: 'Tuma Maelezo ya Mradi',
+    startBrief: 'Tuma Maelezo Ya Mradi',
     fiveMarketsHeading: 'Masoko Matano Hai.',
-    multiCountryNote: 'Uratibu wa kampeni za nchi nyingi kutoka Nairobi',
+    multiCountryNote: 'Uratibu Wa Kampeni Za Nchi Nyingi Kutoka Nairobi',
     buildHeading: 'Jenga Kampeni Iliyounganishwa.',
     buildBody:
       'Wasiliana na timu yetu ya mikakati Kilimani kupanga mradi wako Afrika Mashariki, Kati na Kusini.',
@@ -1253,11 +1311,11 @@ export const SW_STRINGS: UiStrings = {
     heroTitle: 'Timu Yetu.',
     heroSubtitle:
       'Uongozi mkuu, rasilimali watu, fedha, na wataalamu wa kampeni wakishirikiana kutoka A3-10 Casamia, Barabara ya Ngong, Kilimani.',
-    collaborateHeading: 'SHIRIKIANI NA TIMU YETU',
+    collaborateHeading: 'Shirikiana Na Timu Yetu',
     fourPillarsHeading: 'Nguzo Nne Kama Timu Moja.',
     exploreServices: 'Tazama Huduma',
     viewPrefix: 'Tazama',
-    workWithUsHeading: 'Fanya Kazi na Timu Yetu.',
+    workWithUsHeading: 'Fanya Kazi Na Timu Yetu.',
     workWithUsBody:
       'Shiriki malengo yako katika Mitandao ya Kijamii, Maudhui, Masoko Kupitia Washawishi, Matangazo, Uhamasishaji wa Chapa, au Usanifu wa Taswira.',
     startProject: 'Anza Mradi',

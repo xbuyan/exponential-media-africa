@@ -129,18 +129,20 @@ function OfficeLocationsMapCanvas({ offices }: { offices: OfficeLocationInput[] 
 
   if (errorMsg || !activeOffice) {
     return (
-      <div className="py-4 space-y-3 text-sm text-white/90">
-        <p>{errorMsg || 'Office coordinates could not be resolved from Places API.'}</p>
-        <div className="flex flex-wrap gap-4">
+      <div className="rounded-xl border border-white/15 bg-[#9E0E15]/55 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-white/90">
+        <p className="text-white/90 leading-relaxed">
+          {errorMsg || 'Office coordinates could not be resolved from Places API.'}
+        </p>
+        <div className="flex flex-wrap gap-4 shrink-0">
           {offices.map((office) => (
             <a
               key={office.id}
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.query)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:opacity-80 transition-opacity"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white text-[#9E0E15] text-xs font-bold hover:bg-white/90 transition-colors"
             >
-              <MapPin className="w-3.5 h-3.5 text-white" aria-hidden="true" />
+              <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
               <span>View {office.label} in Google Maps</span>
               <ExternalLink className="w-3 h-3" aria-hidden="true" />
             </a>
@@ -268,20 +270,20 @@ export function OfficeLocationsMap({ offices }: OfficeLocationsMapProps) {
 
   if (!apiKey) {
     return (
-      <div className="py-4 space-y-3 text-sm text-white/90">
-        <p className="text-white/85">
-          Interactive map preview requires a configured Google Maps Platform key.
+      <div className="rounded-xl border border-white/15 bg-[#9E0E15]/55 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-sm text-white/90">
+        <p className="text-white/90 leading-relaxed">
+          Interactive map preview requires a configured Google Maps Platform key. Open our Nairobi office directly in Google Maps for turn-by-turn directions.
         </p>
-        <div className="flex flex-wrap gap-4">
+        <div className="flex flex-wrap gap-4 shrink-0">
           {offices.map((office) => (
             <a
               key={office.id}
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.query)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:opacity-80 transition-opacity"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white text-[#9E0E15] text-xs font-bold hover:bg-white/90 transition-colors"
             >
-              <MapPin className="w-3.5 h-3.5 text-white" aria-hidden="true" />
+              <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
               <span>View {office.label} on Google Maps</span>
               <ExternalLink className="w-3 h-3" aria-hidden="true" />
             </a>

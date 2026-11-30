@@ -6,6 +6,7 @@ interface LiveCounterProps {
   durationMs?: number;
   repeatDelayMs?: number;
   replayTrigger?: number;
+  easing?: 'ease-out' | 'linear';
   className?: string;
 }
 
@@ -14,6 +15,7 @@ export function LiveCounter({
   durationMs = 1500,
   repeatDelayMs = 0,
   replayTrigger = 0,
+  easing = 'ease-out',
   className = '',
 }: LiveCounterProps) {
   const parsed = parseCountDisplay(value);
@@ -75,7 +77,7 @@ export function LiveCounter({
       const step = (now: number) => {
         const elapsed = now - startTime;
         const progress = Math.min(1, elapsed / durationMs);
-        setDisplayText(interpolateDisplayCountValue(target, prefix, suffix, progress));
+        setDisplayText(interpolateDisplayCountValue(target, prefix, suffix, progress, easing));
         if (progress < 1) {
           rafId = window.requestAnimationFrame(step);
         } else {
@@ -142,7 +144,7 @@ export function LiveCounter({
     scrollListening = true;
 
     return cleanupAnimation;
-  }, [target, prefix, suffix, value, durationMs, repeatDelayMs, replayTrigger]);
+  }, [target, prefix, suffix, value, durationMs, repeatDelayMs, replayTrigger, easing]);
 
   return (
     <span

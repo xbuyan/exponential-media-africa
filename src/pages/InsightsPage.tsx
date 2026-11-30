@@ -1,17 +1,20 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, Search } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Search } from 'lucide-react';
+import { LandingHero } from '../components/LandingHero';
 import { OptimizedImage } from '../components/OptimizedImage';
 import { Reveal } from '../components/ScrollReveal';
 import { SearchGroundedBrief } from '../components/SearchGroundedBrief';
 import { SeoHead } from '../components/SeoHead';
 import { useCms } from '../context/CmsContext';
 import { useLanguage } from '../context/LanguageContext';
-import { PAGE_HERO_IMAGES } from '../data/pageHeroes';
+import { PAGE_HERO_SEO } from '../data/pageHeroes';
 import { getArticleCardImageUrl } from '../data/cardImages';
+import { splitHeroHeadline } from '../lib/headline';
 import type { ArticleCategory } from '../types/cms';
 
 interface InsightsPageProps {
   onNavigate: (path: string) => void;
+  onOpenInquiry: () => void;
 }
 
 const ARTICLE_CATEGORIES: ArticleCategory[] = [
@@ -22,7 +25,7 @@ const ARTICLE_CATEGORIES: ArticleCategory[] = [
   'Educational Content',
 ];
 
-export function InsightsPage({ onNavigate }: InsightsPageProps) {
+export function InsightsPage({ onNavigate, onOpenInquiry }: InsightsPageProps) {
   const { articles } = useCms();
   const { t, localizeArticle, localizeArticleCategory } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
@@ -63,10 +66,7 @@ export function InsightsPage({ onNavigate }: InsightsPageProps) {
     return remaining.length > 0 ? remaining : filteredArticles;
   }, [filteredArticles, rawSpotlight]);
 
-  const titleWords = t.insights.heroTitle.trim().split(/\s+/);
-  const splitIdx = Math.max(1, titleWords.length - 2);
-  const titleLead = titleWords.slice(0, splitIdx).join(' ');
-  const titleAccent = titleWords.slice(splitIdx).join(' ');
+  const { lead: titleLead, accent: titleAccent } = splitHeroHeadline(t.insights.heroTitle);
 
   return (
     <div>
@@ -74,57 +74,32 @@ export function InsightsPage({ onNavigate }: InsightsPageProps) {
         title={t.seo.insightsTitle}
         description={t.seo.insightsDescription}
         path="/insights"
-        imageUrl={PAGE_HERO_IMAGES.insights}
-        imageAlt="Exponential Marketing Agency strategist with East African marketing analytics"
+        imageUrl={PAGE_HERO_SEO.insights.url}
+        imageAlt={PAGE_HERO_SEO.insights.alt}
+        imageWidth={PAGE_HERO_SEO.insights.width}
+        imageHeight={PAGE_HERO_SEO.insights.height}
         schemaType="CollectionPage"
         breadcrumbName={t.nav.insights}
       />
 
-      <section className="relative bg-[#EAECEF] text-[#141923] overflow-hidden border-b-4 border-[#B81118] min-h-[380px] sm:min-h-[440px] lg:min-h-[min(600px,calc(100svh-4.5rem))] flex items-center">
-        <div className="lg:hidden absolute inset-0 pointer-events-none select-none hero-media-enter">
-          <OptimizedImage
-            src={PAGE_HERO_IMAGES.insights}
-            alt="Exponential Marketing Agency strategist with growth analytics, pie chart, megaphone, lightbulb concept, and branded mug"
-            priority
-            width={1365}
-            height={768}
-            containerClassName="w-full h-full"
-            className="w-full h-full object-cover object-[24%_top] -scale-x-100"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#EFF1F4]/95 via-[#EAECEF]/84 via-60% to-[#EAECEF]/30"
-          />
-        </div>
-
-        <div className="hidden lg:block absolute inset-0 pointer-events-none select-none hero-media-enter">
-          <OptimizedImage
-            src={PAGE_HERO_IMAGES.insights}
-            alt="Exponential Marketing Agency strategist with growth analytics, pie chart, megaphone, lightbulb concept, and branded mug"
-            priority
-            width={1365}
-            height={768}
-            containerClassName="w-full h-full"
-            className="w-full h-full object-cover object-top -scale-x-100"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#EFF1F4]/92 via-[#EAECEF]/68 via-48% to-transparent to-65%"
-          />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-14">
-          <div className="max-w-[86%] sm:max-w-[70%] lg:max-w-none lg:w-[53%] xl:w-[51%]">
-            <h1 className="text-[2.3rem] sm:text-5xl lg:text-[4.25rem] xl:text-[4.65rem] font-display font-bold tracking-[-0.04em] leading-[0.98] [text-wrap:balance] mb-4 sm:mb-6">
-              <span className="hero-slide-left block text-[#141923]">{titleLead}</span>
-              <span className="hero-slide-left-delay-1 block text-[#ED1B24]">{titleAccent}</span>
-            </h1>
-            <p className="hero-slide-left-delay-2 text-sm sm:text-lg text-[#2A1214] leading-relaxed max-w-xl">
-              {t.insights.heroSubtitle}
-            </p>
-          </div>
-        </div>
-      </section>
+      <LandingHero
+        imageUrl={PAGE_HERO_SEO.insights.url}
+        imageAlt={PAGE_HERO_SEO.insights.alt}
+        imageWidth={PAGE_HERO_SEO.insights.width}
+        imageHeight={PAGE_HERO_SEO.insights.height}
+        headlineLead={titleLead}
+        headlineAccent={titleAccent}
+        subtitle={t.insights.heroSubtitle}
+      >
+        <button
+          type="button"
+          onClick={onOpenInquiry}
+          className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm font-bold bg-white hover:bg-white/90 text-[#9E0E15] rounded-md transition-all duration-300 hover:-translate-y-0.5 whitespace-nowrap shadow-sm"
+        >
+          <span>{t.about.startProject}</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </button>
+      </LandingHero>
 
       <section className="bg-[#B81118] text-white py-14 md:py-18">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -178,7 +153,7 @@ export function InsightsPage({ onNavigate }: InsightsPageProps) {
               <Reveal variant="slide-left" className="lg:col-span-6 aspect-[4/3]">
                 <OptimizedImage
                   src={getArticleCardImageUrl(spotlightArticle)}
-                  alt={spotlightArticle.title}
+                  alt={`${spotlightArticle.title} — ${spotlightArticle.excerpt}`}
                   width={960}
                   height={640}
                   priority
@@ -287,7 +262,7 @@ export function InsightsPage({ onNavigate }: InsightsPageProps) {
                         <div className="aspect-[16/10] w-full overflow-hidden mb-5 bg-[#F4F5F7]">
                           <OptimizedImage
                             src={getArticleCardImageUrl(article)}
-                            alt={article.title}
+                            alt={`${article.title} — ${article.excerpt}`}
                             width={720}
                             height={450}
                             containerClassName="w-full h-full"
@@ -328,7 +303,7 @@ export function InsightsPage({ onNavigate }: InsightsPageProps) {
       <section className="bg-[#B81118] text-white py-20 md:py-24 border-b border-white/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal variant="slide-left">
-            <SearchGroundedBrief surface="red" />
+            <SearchGroundedBrief surface="red" onNavigate={onNavigate} />
           </Reveal>
         </div>
       </section>

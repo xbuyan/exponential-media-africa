@@ -132,6 +132,7 @@ export interface ClientLogo {
   sector: string;
   region?: string;
   logoUrl?: string;
+  darkBackground?: boolean;
   isPlaceholder: boolean;
   status: ContentStatus;
   isDeleted: boolean;
@@ -188,7 +189,6 @@ export interface AuditLogRecord {
   createdAt?: unknown;
 }
 
-// Future-Ready Architecture Contracts (Phase 2 Expansion)
 export interface InfluencerProfileContract {
   id: string;
   creatorHandle: string;

@@ -7,10 +7,6 @@ function normalizeText(value: string): string {
   return value.trim().toLowerCase();
 }
 
-/**
- * Returns the canonical ordered list of division IDs that own at least one
- * service in `selectedServices`.
- */
 export function findDivisionIdsForServices(selectedServices: readonly string[]): DivisionId[] {
   const normalizedSelected = new Set(selectedServices.map(normalizeText).filter(Boolean));
   if (normalizedSelected.size === 0) return [];
@@ -20,10 +16,6 @@ export function findDivisionIdsForServices(selectedServices: readonly string[]):
   ).map((division) => division.id);
 }
 
-/**
- * Resolves the canonical service label matching `input` (case-insensitive),
- * or returns `input` trimmed if no exact canonical division service matches.
- */
 export function resolveCanonicalServiceName(input: string): string {
   const trimmed = input.trim();
   if (!trimmed) return '';
@@ -36,11 +28,6 @@ export function resolveCanonicalServiceName(input: string): string {
   return trimmed;
 }
 
-/**
- * Toggles a primary service pillar (division). Unchecking a pillar removes all
- * of its sub-services from `selectedServices`. Checking preserves existing items
- * and orders active pillars canonically.
- */
 export function toggleDivisionSelection(
   activeDivisionIds: readonly DivisionId[],
   selectedServices: readonly string[],
@@ -64,9 +51,6 @@ export function toggleDivisionSelection(
   };
 }
 
-/**
- * Toggles a specific sub-service inside `selectedServices`, enforcing `maxItems`.
- */
 export function toggleSubServiceSelection(
   selectedServices: readonly string[],
   service: string,
@@ -84,9 +68,6 @@ export function toggleSubServiceSelection(
   return [...selectedServices, canonical];
 }
 
-/**
- * Filters `selectedServices` to those belonging to a specific `divisionId`.
- */
 export function getSelectedServicesForDivision(
   selectedServices: readonly string[],
   divisionId: DivisionId

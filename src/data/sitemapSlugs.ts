@@ -1,4 +1,3 @@
-// Pure TypeScript slug manifest with zero binary/image imports so server.ts can emit complete XML sitemaps safely in Node.js
 export const PUBLIC_SERVICE_SLUGS = [
   'social-media-management',
   'content-creation-and-marketing',
@@ -24,6 +23,8 @@ export const PUBLIC_WORK_SLUGS = [
   'digital-paperboy-and-schoolbooks-identity-systems',
   'toyworld-kenya-styroplast-social-media-management',
   'print-design-and-promotional-collateral-showcase',
+  'simbisa-qsr-influencer-campaigns',
+  'qsr-and-merican-social-media-management',
 ] as const;
 
 export const PUBLIC_ARTICLE_SLUGS = [

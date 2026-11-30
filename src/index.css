@@ -209,19 +209,37 @@
   contain: layout style;
 }
 
+.marquee-track[data-marquee-driven='true'] {
+  scroll-behavior: auto;
+}
+
+.marquee-track[data-marquee-driven='true'] .animate-marquee-left,
+.marquee-track[data-marquee-driven='true'] .animate-recent-work,
+.marquee-track[data-marquee-driven='true'] .animate-marquee-right {
+  animation: none !important;
+  transform: none !important;
+}
+
 .animate-marquee-left {
-  animation: marquee-left 58s linear infinite;
+  animation: marquee-left 135s linear infinite;
+}
+
+.animate-recent-work {
+  animation: marquee-left 68s linear infinite;
 }
 
 .animate-marquee-right {
-  animation: marquee-right 64s linear infinite;
+  animation: marquee-right 155s linear infinite;
 }
 
 .marquee-track:hover .animate-marquee-left,
+.marquee-track:hover .animate-recent-work,
 .marquee-track:hover .animate-marquee-right,
 .marquee-track:active .animate-marquee-left,
+.marquee-track:active .animate-recent-work,
 .marquee-track:active .animate-marquee-right,
 .marquee-track:focus-within .animate-marquee-left,
+.marquee-track:focus-within .animate-recent-work,
 .marquee-track:focus-within .animate-marquee-right {
   animation-play-state: paused;
 }
@@ -248,6 +266,7 @@
     transition: none !important;
   }
   .animate-marquee-left,
+  .animate-recent-work,
   .animate-marquee-right {
     animation: none !important;
   }

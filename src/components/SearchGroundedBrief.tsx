@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
-import { ExternalLink, Loader2, Search } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { ArrowUpRight, ExternalLink, FileText, Loader2, Search } from 'lucide-react';
+import { useCms } from '../context/CmsContext';
 import { useLanguage } from '../context/LanguageContext';
 import { isSafeExternalHttpUrl, sanitizePlainText } from '../lib/validation';
+import type { InsightArticle } from '../types/cms';
 
 interface GroundedSource {
   title: string;
@@ -15,16 +17,60 @@ interface ResearchResult {
 
 interface SearchGroundedBriefProps {
   surface?: 'red' | 'light';
+  onNavigate?: (path: string) => void;
 }
 
-export function SearchGroundedBrief({ surface = 'red' }: SearchGroundedBriefProps) {
-  const { t } = useLanguage();
+function findMatchingArticles(articles: InsightArticle[], query: string): InsightArticle[] {
+  const normalized = query.toLowerCase().trim();
+  if (!normalized) return [];
+  const terms = normalized
+    .split(/[\s,.;:!?/]+/)
+    .map((term) => term.trim())
+    .filter((term) => term.length >= 3);
+  if (terms.length === 0) return [];
+
+  const scored = articles
+    .filter((article) => article.status === 'published' && !article.isDeleted)
+    .map((article) => {
+      const haystack = `${article.title} ${article.category} ${article.excerpt} ${article.body} ${article.authorName}`.toLowerCase();
+      let score = 0;
+      if (haystack.includes(normalized)) score += 6;
+      for (const term of terms) {
+        if (article.title.toLowerCase().includes(term)) score += 3;
+        else if (article.category.toLowerCase().includes(term)) score += 2;
+        else if (haystack.includes(term)) score += 1;
+      }
+      return { article, score };
+    })
+    .filter((entry) => entry.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  return scored.slice(0, 3).map((entry) => entry.article);
+}
+
+export function SearchGroundedBrief({ surface = 'red', onNavigate }: SearchGroundedBriefProps) {
+  const { articles } = useCms();
+  const { t, localizeArticle } = useLanguage();
   const [topic, setTopic] = useState('');
+  const [submittedQuery, setSubmittedQuery] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<ResearchResult | null>(null);
 
   const isLight = surface === 'light';
+
+  const localizedPublishedArticles = useMemo(
+    () =>
+      articles
+        .filter((article) => article.status === 'published' && !article.isDeleted)
+        .map((article) => localizeArticle(article)),
+    [articles, localizeArticle]
+  );
+
+  const matchedArticles = useMemo(
+    () => findMatchingArticles(localizedPublishedArticles, submittedQuery),
+    [localizedPublishedArticles, submittedQuery]
+  );
 
   const runResearch = async (queryText: string) => {
     const trimmed = queryText.trim();
@@ -33,19 +79,51 @@ export function SearchGroundedBrief({ surface = 'red' }: SearchGroundedBriefProp
       return;
     }
 
+    setSubmittedQuery(trimmed);
     setLoading(true);
     setError(null);
+    setResult(null);
+
     try {
       const res = await fetch('/api/insights/research', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: trimmed }),
+        signal: AbortSignal.timeout(25_000),
       });
-      const json = await res.json();
+
+      const rawText = await res.text();
+      let json: Record<string, unknown> | null = null;
+      if (rawText) {
+        try {
+          json = JSON.parse(rawText) as Record<string, unknown>;
+        } catch {
+          json = null;
+        }
+      }
+
       if (!res.ok) {
-        setError(json.error || 'Unable to complete live Search-grounded research.');
+        const serverError =
+          json && typeof json.error === 'string' && json.error.trim().length > 0
+            ? json.error.trim()
+            : '';
+        if (serverError) {
+          setError(serverError);
+        } else if (res.status === 404) {
+          setError('Live search endpoint is unavailable on this deployment.');
+        } else if (res.status === 503) {
+          setError('Live web research service is currently unavailable.');
+        } else {
+          setError(`Unable to complete live Search-grounded research (HTTP ${res.status}).`);
+        }
         return;
       }
+
+      if (!json) {
+        setError('Received an unexpected response from the live research service. Please try again.');
+        return;
+      }
+
       const safeSources = Array.isArray(json.sources)
         ? json.sources
             .filter(
@@ -64,8 +142,12 @@ export function SearchGroundedBrief({ surface = 'red' }: SearchGroundedBriefProp
         answer: typeof json.answer === 'string' ? json.answer : '',
         sources: safeSources,
       });
-    } catch {
-      setError('Network error while running live Search research. Please try again.');
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'TimeoutError') {
+        setError('Live research request timed out. Please try a shorter query.');
+      } else {
+        setError('Unable to reach the live research service. Please check your connection and try again.');
+      }
     } finally {
       setLoading(false);
     }
@@ -209,6 +291,73 @@ export function SearchGroundedBrief({ surface = 'red' }: SearchGroundedBriefProp
               </ul>
             </div>
           )}
+        </div>
+      )}
+
+      {submittedQuery && matchedArticles.length > 0 && (
+        <div
+          className={`pt-4 space-y-3 border-t ${
+            isLight ? 'border-[#B81118]/15' : 'border-white/20'
+          }`}
+        >
+          <div
+            className={`flex items-center gap-2 text-sm font-bold uppercase tracking-wider ${
+              isLight ? 'text-[#B81118]' : 'text-white/90'
+            }`}
+          >
+            <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Matching Exponential Insights Dispatches</span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {matchedArticles.map((article) => {
+              const articlePath = `/insights/${article.slug}`;
+              return (
+                <a
+                  key={article.id}
+                  href={articlePath}
+                  onClick={(e) => {
+                    if (onNavigate) {
+                      e.preventDefault();
+                      onNavigate(articlePath);
+                    }
+                  }}
+                  className={`rounded-xl p-4 flex flex-col justify-between gap-3 transition-colors ${
+                    isLight
+                      ? 'bg-[#F8F6F6] hover:bg-[#F2EBEB] border border-[#B81118]/15 text-[#2A1214]'
+                      : 'bg-[#9E0E15]/60 hover:bg-[#9E0E15] border border-white/15 text-white'
+                  }`}
+                >
+                  <div className="space-y-1.5">
+                    <div
+                      className={`text-xs font-bold uppercase tracking-wider ${
+                        isLight ? 'text-[#B81118]' : 'text-white/80'
+                      }`}
+                    >
+                      {article.category}
+                    </div>
+                    <div className="font-display font-bold text-base leading-snug">
+                      {article.title}
+                    </div>
+                    <p
+                      className={`text-sm line-clamp-2 ${
+                        isLight ? 'text-[#4A2527]' : 'text-white/85'
+                      }`}
+                    >
+                      {article.excerpt}
+                    </p>
+                  </div>
+                  <div
+                    className={`inline-flex items-center gap-1 text-xs font-bold ${
+                      isLight ? 'text-[#B81118]' : 'text-white'
+                    }`}
+                  >
+                    <span>{t.insights.readFullArticle}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </div>
+                </a>
+              );
+            })}
+          </div>
         </div>
       )}
     </div>

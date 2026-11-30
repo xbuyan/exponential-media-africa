@@ -4,6 +4,7 @@ import { HeroBackdrop } from '../components/HeroBackdrop';
 import { OptimizedImage } from '../components/OptimizedImage';
 import { Reveal } from '../components/ScrollReveal';
 import { SeoHead } from '../components/SeoHead';
+import { SplitHeadline } from '../components/SplitHeadline';
 import { useCms } from '../context/CmsContext';
 import { useLanguage } from '../context/LanguageContext';
 import { getArticleCardImageUrl } from '../data/cardImages';
@@ -69,7 +70,7 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
         description={article.excerpt}
         path={`/insights/${article.slug}`}
         imageUrl={article.imageUrl}
-        imageAlt={article.title}
+        imageAlt={`${article.title} — ${article.excerpt}`}
         parentBreadcrumb={{ name: t.nav.insights, path: '/insights' }}
         breadcrumbName={article.title}
         articleSchema={{
@@ -84,7 +85,7 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
       <section className="relative min-h-[min(580px,calc(100svh-4.5rem))] flex items-end bg-[#9E0E15] overflow-hidden text-white border-b border-white/15">
         <HeroBackdrop
           imageUrl={article.imageUrl}
-          alt={article.title}
+          alt={`${article.title} editorial feature by ${article.authorName} — ${article.excerpt}`}
         />
         <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-12 sm:pb-16 lg:pb-20">
           <button
@@ -109,7 +110,7 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
           </div>
 
           <h1 className="hero-slide-left text-3xl sm:text-5xl lg:text-6xl font-display font-bold tracking-[-0.04em] leading-[1.03] [text-wrap:balance] max-w-5xl mb-6">
-            {article.title}
+            <SplitHeadline text={article.title} />
           </h1>
 
           <p className="hero-slide-down-delay-1 text-base sm:text-lg text-white/95 leading-relaxed max-w-3xl">
@@ -125,7 +126,7 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
               <div className="overflow-hidden rounded-xl border border-white/20 aspect-[4/3] mb-6">
                 <OptimizedImage
                   src={article.imageUrl}
-                  alt={article.title}
+                  alt={`${article.title} — ${article.excerpt}`}
                   width={900}
                   height={675}
                   containerClassName="w-full h-full"
@@ -277,7 +278,7 @@ export function ArticlePage({ slug, onNavigate }: ArticlePageProps) {
                           <div className="aspect-[16/10] w-full overflow-hidden mb-4">
                             <OptimizedImage
                               src={getArticleCardImageUrl(item)}
-                              alt={item.title}
+                              alt={`${item.title} — ${item.excerpt}`}
                               width={720}
                               height={450}
                               containerClassName="w-full h-full"

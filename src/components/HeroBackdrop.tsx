@@ -16,15 +16,15 @@ export function HeroBackdrop({ imageUrl, alt }: HeroBackdropProps) {
         width={1920}
         height={1080}
         containerClassName="w-full h-full"
-        className="w-full h-full object-cover object-center opacity-100 blur-[1.5px] scale-[1.02] transition-transform duration-[4000ms] motion-reduce:transform-none"
+        className="w-full h-full object-cover object-center opacity-100"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[#9E0E15]/35"
+        className="absolute inset-0 bg-gradient-to-r from-[#E01B22]/76 via-[#ED1B24]/38 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-tr from-[#7A090F]/80 via-[#9E0E15]/35 to-transparent"
+        className="absolute inset-0 bg-gradient-to-t from-[#D81921]/45 via-transparent to-transparent"
       />
     </div>
   );

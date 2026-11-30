@@ -192,7 +192,6 @@ export function resolveSafeBaseUrl(req: Request): string {
         return parsed.origin;
       }
     } catch {
-      /* ignore invalid APP_URL */
     }
   }
   const rawHost = (req.get('host') || '').trim();

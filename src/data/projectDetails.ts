@@ -185,7 +185,7 @@ export const PROJECT_DETAILS: Record<string, RichCaseStudyDetail> = {
     servicesUsed: ['Influencer Marketing', 'Content Creation & Marketing', 'Social Media Management'],
     executiveOverview: [
       'Exponential Marketing Agency managed a long-term influencer engagement program for Ocean Basket at Westgate Mall, spotlighting signature seafood platters, warm Mediterranean hospitality, and group dining rituals.',
-      'Rather than one-off sponsored posts, we built an ongoing ambassador cadence featuring Royal Vee, Cera Imani, Nimrat Channa, and Nadia Albana to turn the restaurant into a recurring social destination.',
+      'Rather than one-off sponsored posts, we built an ongoing ambassador cadence featuring Cera Imani, Watts Family, Nadia Albana, Royal Vee, and Nimrat Channa to turn the restaurant into a recurring social destination.',
     ],
     strategicObjectives: [
       'Elevate visibility of Ocean Basket’s Westgate Mall location among Nairobi diners.',
@@ -196,10 +196,10 @@ export const PROJECT_DETAILS: Record<string, RichCaseStudyDetail> = {
       'Seafood dining in Nairobi often faces a perception barrier of being strictly for rare occasions. Ocean Basket needed relatable content showing accessible everyday lunches, family outings, and weekend group dining.',
     ],
     strategyDetailed: [
-      'We matched four complementary Nairobi creators—Royal Vee, Cera Imani, Nimrat Channa, and Nadia Albana—each bringing distinct aesthetic sensibilities and diner communities into curated dining experiences at Westgate Mall.',
+      'We matched complementary Nairobi creators—Cera Imani, Watts Family, Nadia Albana, Royal Vee, and Nimrat Channa—each bringing distinct aesthetic sensibilities and diner communities into curated dining experiences at Westgate Mall.',
     ],
     specifications: [
-      { label: 'Featured Talent', value: 'Royal Vee · Cera Imani · Nimrat Channa · Nadia Albana' },
+      { label: 'Featured Talent', value: 'Cera Imani · Watts Family · Nadia Albana · Royal Vee · Nimrat Channa' },
       { label: 'Venue Focus', value: 'Ocean Basket — Westgate Mall, Nairobi' },
       { label: 'Content Formats', value: 'Reels, TikTok Dining Vlogs & Platter Carousels' },
     ],

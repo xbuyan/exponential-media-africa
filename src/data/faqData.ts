@@ -83,10 +83,10 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'regional',
     questionEn: 'Which countries do you actively cover beyond Kenya?',
     answerEn:
-      'From Nairobi, Exponential Marketing Agency plans and coordinates multi-market brand campaigns across five core African markets: Kenya, Uganda, Rwanda, the Democratic Republic of Congo, and Zambia.',
+      'From Nairobi, Exponential Marketing Agency plans and coordinates multi-market brand campaigns across five core African markets: Kenya, Uganda, Rwanda, DRC, and Zambia.',
     questionSw: 'Ni nchi zipi nyingine mnafanya kazi nje ya Kenya?',
     answerSw:
-      'Kutoka Nairobi, Exponential Marketing Agency hupanga na kuratibu kampeni za chapa katika masoko matano makuu barani Afrika: Kenya, Uganda, Rwanda, Jamhuri ya Kidemokrasia ya Kongo (DRC), na Zambia.',
+      'Kutoka Nairobi, Exponential Marketing Agency hupanga na kuratibu kampeni za chapa katika masoko matano makuu barani Afrika: Kenya, Uganda, Rwanda, DRC, na Zambia.',
   },
   {
     id: 'faq-reporting',
@@ -97,5 +97,25 @@ export const FAQ_ITEMS: FaqItem[] = [
     questionSw: 'Wateja hupata ripoti zipi za matokeo wakati kampeni zikiendelea?',
     answerSw:
       'Wateja hupokea ripoti zilizo wazi za kila mwezi na za mwisho wa kampeni zinazojumuisha idadi ya waliofikiwa, kiwango cha ushiriki, utazamaji wa video, ufanisi wa bajeti ya matangazo (ROAS/CPL), matokeo ya washawishi, na takwimu za ugawaji sampuli katika matukio ya moja kwa moja.',
+  },
+  {
+    id: 'faq-social-content-production',
+    category: 'services',
+    questionEn: 'What is included in Social Media Management and Content Creation & Marketing?',
+    answerEn:
+      'Our Social Media Management and Content Creation & Marketing teams handle strategy, content calendars, commercial photography and short-form vertical video production for Instagram and TikTok, graphic design, caption copywriting, scheduled publishing, and active community management.',
+    questionSw: 'Ni nini kinajumuishwa katika Usimamizi wa Mitandao ya Kijamii na Uundaji wa Maudhui?',
+    answerSw:
+      'Timu zetu za Usimamizi wa Mitandao ya Kijamii na Uundaji wa Maudhui zinasimamia mkakati, kalenda za machapisho, upigaji picha za kibiashara na video fupi za Instagram na TikTok, usanifu wa picha, uandishi wa maelezo, ratiba ya kuchapisha, na mawasiliano na wafuasi.',
+  },
+  {
+    id: 'faq-brand-activation-logistics',
+    category: 'services',
+    questionEn: 'Do you handle end-to-end logistics for Brand Activation and mall roadshows?',
+    answerEn:
+      'Yes. For Brand Activation campaigns we manage concept mechanics, venue and mall permits, branded arches and sampling stations, trained uniformed brand ambassadors, MC hosting, live product sampling tracking, and on-site photo/video capture.',
+    questionSw: 'Je, mnashughulikia mipango yote ya moja kwa moja ya Uhamasishaji wa Chapa na matukio ya madukani?',
+    answerSw:
+      'Ndiyo. Katika kampeni za Uhamasishaji wa Chapa tunasimamia dhana ya tukio, vibali vya kumbi na maduka makubwa, miundo ya chapa na meza za majaribio ya bidhaa, mabalozi wa chapa waliovalia sare, waendesha shughuli, takwimu za sampuli, na upigaji picha na video papo hapo.',
   },
 ];

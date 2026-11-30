@@ -1,21 +1,31 @@
-import heroWomanCleanImg from '../assets/images/hero_woman_clean_bg_1795425998240.jpg';
-import aboutHeroCleanRightImg from '../assets/images/about_hero_clean_right_1795433191137.jpg';
-import aboutWhoWeAreExecutiveImg from '../assets/images/about_who_we_are_executive.png';
-import workHeroIntegratedImg from '../assets/images/work_hero_polished_1795426416708.jpg';
 import servicesActivationImg from '../assets/images/division_marketing_activation_1794567085837.jpg';
-import contactHeroCleanImg from '../assets/images/contact_hero_clean_bg_1795427957899.jpg';
-import insightsWorkspaceImg from '../assets/images/red_insights_workspace_analytics.png';
+import { PAGE_HERO_SEO_DESCRIPTIONS, type HeroSeoTextMeta } from './heroSeoMetadata';
 
 export const PAGE_HERO_IMAGES = {
-  home: heroWomanCleanImg,
-  about: aboutHeroCleanRightImg,
-  aboutWhoWeAre: aboutWhoWeAreExecutiveImg,
-  team: aboutHeroCleanRightImg,
+  home: '/assets/aistudio/Branded_Red_and_White_Business_Portrait_afacfb67.png',
+  about: '/assets/aistudio/Modern_Exponential_Marketing_Office_Scene_038baeb0.png',
+  aboutWhoWeAre: '/assets/aistudio/Exponential_Marketing_Agency_Reception_e3c86373.png',
+  team: '/assets/aistudio/WhatsApp_Image_2026-11-26_at_8.47.38_AM_8a2a1659.jpeg',
   services: servicesActivationImg,
-  work: workHeroIntegratedImg,
-  insights: insightsWorkspaceImg,
-  contact: contactHeroCleanImg,
+  work: '/assets/aistudio/Collaborative_Marketing_Team_Workspace_b6936a6d.png',
+  insights: '/assets/aistudio/Thoughtful_Tech_Workspace_with_Branded_Mug_09966d73.png',
+  contact: '/assets/aistudio/Smiling_Marketing_Professional_on_a_Call_c1ec1df4.png',
 } as const;
 
+export interface HeroMediaMeta extends HeroSeoTextMeta {
+  url: string;
+}
+
+export const PAGE_HERO_SEO = {
+  home: { url: PAGE_HERO_IMAGES.home, ...PAGE_HERO_SEO_DESCRIPTIONS.home },
+  about: { url: PAGE_HERO_IMAGES.about, ...PAGE_HERO_SEO_DESCRIPTIONS.about },
+  aboutWhoWeAre: { url: PAGE_HERO_IMAGES.aboutWhoWeAre, ...PAGE_HERO_SEO_DESCRIPTIONS.aboutWhoWeAre },
+  team: { url: PAGE_HERO_IMAGES.team, ...PAGE_HERO_SEO_DESCRIPTIONS.team },
+  services: { url: PAGE_HERO_IMAGES.services, ...PAGE_HERO_SEO_DESCRIPTIONS.services },
+  work: { url: PAGE_HERO_IMAGES.work, ...PAGE_HERO_SEO_DESCRIPTIONS.work },
+  insights: { url: PAGE_HERO_IMAGES.insights, ...PAGE_HERO_SEO_DESCRIPTIONS.insights },
+  contact: { url: PAGE_HERO_IMAGES.contact, ...PAGE_HERO_SEO_DESCRIPTIONS.contact },
+} as const satisfies Record<keyof typeof PAGE_HERO_IMAGES, HeroMediaMeta>;
+
 export const EXECUTIVE_DIRECTOR_PORTRAIT =
-  '/assets/profile/team/duncan-aboka.jpg';
+  '/assets/aistudio/WhatsApp_Image_2026-11-26_at_8.49.31_AM_fbdc108b.jpeg';

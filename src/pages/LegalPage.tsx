@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
+import { SplitHeadline } from '../components/SplitHeadline';
 import { useCms } from '../context/CmsContext';
 import { useLanguage } from '../context/LanguageContext';
 import { sanitizeMailtoHref, sanitizeTelHref } from '../lib/validation';
@@ -62,8 +63,8 @@ export function LegalPage({ mode, onNavigate }: LegalPageProps) {
             </div>
 
             <div className="space-y-3">
-              <h1 className="hero-slide-left text-4xl sm:text-5xl font-display font-bold tracking-tight uppercase text-white">
-                {isPrivacy ? t.legal.privacyTitle : t.legal.termsTitle}
+              <h1 className="hero-slide-left text-4xl sm:text-5xl font-display font-bold tracking-tight uppercase">
+                <SplitHeadline text={isPrivacy ? t.legal.privacyTitle : t.legal.termsTitle} />
               </h1>
               <p className="text-base sm:text-lg text-white/90 leading-relaxed">
                 {t.legal.organisationLabel}: {settings.companyName} · {settings.headquartersAddress}
@@ -84,7 +85,7 @@ export function LegalPage({ mode, onNavigate }: LegalPageProps) {
                     (iliyopo {settings.headquartersAddress}) inavyokusanya, kutumia, kuhifadhi, na kulinda taarifa zako binafsi unapovinjari tovuti hii au kutuma maombi ya miradi ya kibiashara.
                   </p>
                   <p>
-                    Tunazingatia kikamilifu matakwa ya <strong>Sheria ya Ulinzi wa Data ya Kenya, 2019</strong> (Kenya Data Protection Act, 2019) na kanuni zinazosimamiwa na Ofisi ya Kamishna wa Ulinzi wa Data (ODPC) katika shughuli zetu kote Kenya, Uganda, Rwanda, Jamhuri ya Kidemokrasia ya Kongo, na Zambia.
+                    Tunazingatia kikamilifu matakwa ya <strong>Sheria ya Ulinzi wa Data ya Kenya, 2019</strong> (Kenya Data Protection Act, 2019) na kanuni zinazosimamiwa na Ofisi ya Kamishna wa Ulinzi wa Data (ODPC) katika shughuli zetu kote Kenya, Uganda, Rwanda, DRC, na Zambia.
                   </p>
                 </section>
 
@@ -227,7 +228,7 @@ export function LegalPage({ mode, onNavigate }: LegalPageProps) {
                     This Privacy Policy explains how <strong>{settings.companyName}</strong>, headquartered at {settings.headquartersAddress}, collects, uses, stores, safeguards, and disposes of personal and business information submitted through this website or direct agency channels.
                   </p>
                   <p>
-                    We handle personal data in alignment with the <strong>Kenya Data Protection Act, 2019</strong> and regulatory guidance issued by the Office of the Data Protection Commissioner (ODPC) across our operations in Kenya, Uganda, Rwanda, the Democratic Republic of Congo, and Zambia.
+                    We handle personal data in alignment with the <strong>Kenya Data Protection Act, 2019</strong> and regulatory guidance issued by the Office of the Data Protection Commissioner (ODPC) across our operations in Kenya, Uganda, Rwanda, DRC, and Zambia.
                   </p>
                 </section>
 
@@ -380,7 +381,7 @@ export function LegalPage({ mode, onNavigate }: LegalPageProps) {
                   . Ikiwa hukubaliani na kipengele chochote, tafadhali usiendelee kutumia tovuti hii.
                 </p>
                 <p>
-                  Tovuti hii inawasilisha taarifa za kibiashara kuhusu huduma sita mahususi za shirika letu: Usimamizi wa Mitandao ya Kijamii, Uundaji wa Maudhui na Masoko, Masoko Kupitia Washawishi, Ununuzi wa Nafasi za Matangazo, Uhamasishaji wa Chapa, na Usanifu wa Taswira kote Kenya, Uganda, Rwanda, Jamhuri ya Kidemokrasia ya Kongo, na Zambia.
+                  Tovuti hii inawasilisha taarifa za kibiashara kuhusu huduma sita mahususi za shirika letu: Usimamizi wa Mitandao ya Kijamii, Uundaji wa Maudhui na Masoko, Masoko Kupitia Washawishi, Ununuzi wa Nafasi za Matangazo, Uhamasishaji wa Chapa, na Usanifu wa Taswira kote Kenya, Uganda, Rwanda, DRC, na Zambia.
                 </p>
               </section>
 
@@ -505,7 +506,7 @@ export function LegalPage({ mode, onNavigate }: LegalPageProps) {
                   . If you do not agree with any provision stated here, please discontinue use of the site.
                 </p>
                 <p>
-                  This website presents official capabilities, case studies, and editorial perspectives regarding our six core services: Social Media Management, Content Creation &amp; Marketing, Influencer Marketing, Media Buying, Brand Activation, and Visual Design across Kenya, Uganda, Rwanda, the Democratic Republic of Congo, and Zambia.
+                  This website presents official capabilities, case studies, and editorial perspectives regarding our six core services: Social Media Management, Content Creation &amp; Marketing, Influencer Marketing, Media Buying, Brand Activation, and Visual Design across Kenya, Uganda, Rwanda, DRC, and Zambia.
                 </p>
               </section>
 

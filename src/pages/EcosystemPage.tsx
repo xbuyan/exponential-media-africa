@@ -4,8 +4,9 @@ import { HeroBackdrop } from '../components/HeroBackdrop';
 import { OptimizedImage } from '../components/OptimizedImage';
 import { Reveal } from '../components/ScrollReveal';
 import { SeoHead } from '../components/SeoHead';
+import { SplitHeadline } from '../components/SplitHeadline';
 import { useLanguage } from '../context/LanguageContext';
-import { PAGE_HERO_IMAGES } from '../data/pageHeroes';
+import { PAGE_HERO_SEO } from '../data/pageHeroes';
 import { DIVISIONS, TERRITORY_MARKETS } from '../data/seedData';
 import { getServiceSlug } from '../lib/portfolio';
 
@@ -23,20 +24,22 @@ export function EcosystemPage({ onNavigate, onOpenInquiry }: EcosystemPageProps)
         title={t.seo.ecosystemTitle}
         description={t.seo.ecosystemDescription}
         path="/ecosystem"
-        imageUrl={PAGE_HERO_IMAGES.services}
-        imageAlt="Exponential Marketing Agency four integrated practice pillars"
+        imageUrl={PAGE_HERO_SEO.services.url}
+        imageAlt={PAGE_HERO_SEO.services.alt}
+        imageWidth={PAGE_HERO_SEO.services.width}
+        imageHeight={PAGE_HERO_SEO.services.height}
         schemaType="CollectionPage"
         breadcrumbName={t.home.pillarsHeading}
       />
 
       <section className="relative min-h-[min(620px,calc(100svh-4.5rem))] flex items-end bg-[#9E0E15] text-white overflow-hidden border-b border-white/15">
         <HeroBackdrop
-          imageUrl={PAGE_HERO_IMAGES.services}
-          alt="Exponential Marketing Agency multidisciplinary collaboration in Nairobi"
+          imageUrl={PAGE_HERO_SEO.services.url}
+          alt={PAGE_HERO_SEO.services.alt}
         />
         <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-12 sm:pb-16 lg:pb-24">
-          <h1 className="hero-slide-left text-[2.65rem] sm:text-6xl lg:text-[5.25rem] font-display font-bold tracking-[-0.04em] leading-[0.98] text-white max-w-5xl [text-wrap:balance] mb-6 sm:mb-7">
-            {t.ecosystem.heroTitle}
+          <h1 className="hero-slide-left text-[2.65rem] sm:text-6xl lg:text-[5.25rem] font-display font-bold tracking-[-0.04em] leading-[0.98] max-w-5xl [text-wrap:balance] mb-6 sm:mb-7">
+            <SplitHeadline text={t.ecosystem.heroTitle} />
           </h1>
           <p className="hero-slide-down-delay-1 text-base sm:text-lg text-white leading-relaxed max-w-3xl">
             {t.ecosystem.heroSubtitle}

@@ -20,15 +20,28 @@ export function createFatalErrorHandler(options: FatalErrorHandlerOptions) {
   const drainMs = options.drainMs ?? 10_000;
   let shuttingDown = false;
 
-  return function handleFatal(kind: FatalKind, error: unknown): void {
-    options.log('error', 'process.fatal', { ...describeError(error), kind });
+  const safeLog = (
+    level: LogLevel,
+    event: string,
+    fields?: LogFields,
+  ): void => {
+    try {
+      options.log(level, event, fields);
+    } catch {
+      // Logging must never prevent fatal shutdown.
+    }
+  };
 
+  return function handleFatal(kind: FatalKind, error: unknown): void {
     if (shuttingDown) {
       // A second failure while draining: stop waiting.
       options.exit(1);
       return;
     }
+
+    // Set this before logging so a logger failure cannot prevent shutdown.
     shuttingDown = true;
+    safeLog('error', 'process.fatal', { ...describeError(error), kind });
 
     let finished = false;
     const finish = () => {
@@ -40,7 +53,7 @@ export function createFatalErrorHandler(options: FatalErrorHandlerOptions) {
 
     // Deliberately not unref'd: if draining stalls, this timer is what guarantees exit(1).
     const timer = setTimeout(() => {
-      options.log('error', 'process.drain_timeout', { drainMs });
+      safeLog('error', 'process.drain_timeout', { drainMs });
       finish();
     }, drainMs);
 

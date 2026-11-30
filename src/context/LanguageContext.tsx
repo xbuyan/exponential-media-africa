@@ -70,7 +70,6 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     try {
       window.localStorage.setItem(STORAGE_KEY, language);
     } catch {
-      /* storage unavailable */
     }
   }, [language]);
 

@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-// Runs the Firebase emulator integration suites with strict demo-project isolation.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import net from 'node:net';

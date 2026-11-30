@@ -43,7 +43,6 @@ export function Reveal({
 
     const shouldReveal = () => {
       const rect = node.getBoundingClientRect();
-      // Trigger once the element enters the lower 92% of the viewport, or if already scrolled above
       return rect.top <= window.innerHeight * 0.92;
     };
 
@@ -82,7 +81,6 @@ export function Reveal({
     window.addEventListener('scroll', onScrollCheck, { passive: true });
     window.addEventListener('resize', onScrollCheck, { passive: true });
 
-    // Defer initial in-viewport check by 1 frame so elements visible on mount still animate cleanly in
     if (shouldReveal()) {
       rafId = window.requestAnimationFrame(() => {
         revealNow();

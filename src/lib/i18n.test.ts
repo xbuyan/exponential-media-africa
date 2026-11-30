@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { EN_STRINGS, SW_STRINGS, getUiStrings, normalizeLanguage } from './i18n.ts';
-import { formatSeoDescription, formatSeoTitle } from './seo.ts';
+import { buildFaqPageJsonLd, formatSeoDescription, formatSeoTitle } from './seo.ts';
+import { FAQ_ITEMS } from '../data/faqData.ts';
 import {
   SW_ARTICLE_CATEGORIES,
   SW_ARTICLES,
@@ -144,7 +145,7 @@ test('all static routes define unique, well-sized EN and SW SEO titles and descr
   assert.ok(clipped.length <= 160);
 });
 
-test('every page component updates document head via SeoHead and Insights hero mirrors strategist to the right', async () => {
+test('every page component updates document head via SeoHead and Insights hero renders unmirrored LandingHero', async () => {
   const fs = await import('node:fs');
   const path = await import('node:path');
   const pagesDir = path.join(process.cwd(), 'src/pages');
@@ -160,10 +161,112 @@ test('every page component updates document head via SeoHead and Insights hero m
   }
 
   const insightsSource = fs.readFileSync(path.join(pagesDir, 'InsightsPage.tsx'), 'utf8');
-  const scaleMatches = insightsSource.match(/-scale-x-100/g) || [];
   assert.equal(
-    scaleMatches.length,
-    2,
-    'InsightsPage hero mobile and desktop visuals must horizontally flip strategist onto right side'
+    insightsSource.includes('<LandingHero'),
+    true,
+    'InsightsPage hero must render <LandingHero> so the full scene and branded mug display uncropped'
   );
+  assert.equal(
+    insightsSource.includes('-scale-x-100'),
+    false,
+    'InsightsPage hero must not horizontally mirror branded mug typography'
+  );
+});
+
+test('splitHeroHeadline splits trailing emphasis words cleanly across site headlines', async () => {
+  const { splitHeroHeadline } = await import('./headline.ts');
+
+  assert.deepEqual(splitHeroHeadline('Helping Brands Stand Out.'), {
+    lead: 'Helping Brands',
+    accent: 'Stand Out.',
+  });
+  assert.deepEqual(splitHeroHeadline('Bold Ideas For Brand Growth.'), {
+    lead: 'Bold Ideas For',
+    accent: 'Brand Growth.',
+  });
+  assert.deepEqual(splitHeroHeadline('Social Media Management'), {
+    lead: 'Social Media',
+    accent: 'Management',
+  });
+  assert.deepEqual(splitHeroHeadline('Content Creation & Marketing'), {
+    lead: 'Content Creation',
+    accent: '& Marketing',
+  });
+  assert.deepEqual(splitHeroHeadline('Connect With Our Nairobi Team.'), {
+    lead: 'Connect With Our',
+    accent: 'Nairobi Team.',
+  });
+  assert.deepEqual(splitHeroHeadline('Our Team.'), {
+    lead: 'Our',
+    accent: 'Team.',
+  });
+});
+
+test('all English landing page hero titles and primary headings capitalize every word', () => {
+  const heroTitles = [
+    EN_STRINGS.nav.about,
+    `${EN_STRINGS.home.heroLine1} ${EN_STRINGS.home.heroLine2}`,
+    EN_STRINGS.home.recentWorkHeading,
+    EN_STRINGS.home.introHeading,
+    EN_STRINGS.home.sixPillarsHeading,
+    EN_STRINGS.home.howWeDeliverHeading,
+    EN_STRINGS.about.heroTitle,
+    EN_STRINGS.about.whyChooseUs,
+    EN_STRINGS.about.ourMarkets,
+    EN_STRINGS.servicesPage.heroTitle,
+    EN_STRINGS.work.heroTitle,
+    EN_STRINGS.insights.heroTitle,
+    EN_STRINGS.contact.heroTitle,
+    EN_STRINGS.ecosystem.heroTitle,
+    EN_STRINGS.team.heroTitle,
+    EN_STRINGS.faq.heroTitle,
+  ];
+
+  for (const title of heroTitles) {
+    const words = title.split(/\s+/).filter(Boolean);
+    for (const word of words) {
+      const cleaned = word.replace(/^[^A-Za-z0-9]+/, '');
+      if (!cleaned) continue;
+      assert.match(
+        cleaned[0],
+        /[A-Z0-9]/,
+        `Expected capitalized initial letter on word "${word}" inside "${title}"`
+      );
+    }
+  }
+});
+
+test('buildFaqPageJsonLd generates valid sanitized Schema.org FAQPage structured data for all FAQs', async () => {
+  const fs = await import('node:fs');
+  const path = await import('node:path');
+
+  const jsonLd = buildFaqPageJsonLd({
+    name: '<b>Frequently Asked Questions</b> — Exponential Marketing Agency',
+    description: 'Answers about our six core services.',
+    url: 'https://exponentialmedia.africa/faq',
+    inLanguage: 'en',
+    siteUrl: 'https://exponentialmedia.africa/',
+    items: [
+      ...FAQ_ITEMS.map((item) => ({
+        question: item.questionEn,
+        answer: item.answerEn,
+      })),
+      { question: '   ', answer: 'Empty question should be omitted' },
+    ],
+  });
+
+  assert.equal(jsonLd['@context'], 'https://schema.org');
+  assert.equal(jsonLd['@type'], 'FAQPage');
+  assert.equal(jsonLd.name, 'Frequently Asked Questions — Exponential Marketing Agency');
+  assert.equal(jsonLd.mainEntity.length, FAQ_ITEMS.length);
+  for (const entry of jsonLd.mainEntity) {
+    assert.equal(entry['@type'], 'Question');
+    assert.ok(entry.name.length > 10);
+    assert.equal(entry.acceptedAnswer['@type'], 'Answer');
+    assert.ok(entry.acceptedAnswer.text.length > 30);
+  }
+
+  const faqSrc = fs.readFileSync(path.join(process.cwd(), 'src/pages/FaqPage.tsx'), 'utf8');
+  assert.equal(faqSrc.includes('schemaType="FAQPage"'), true);
+  assert.equal(faqSrc.includes('faqItems={faqJsonLdItems}'), true);
 });

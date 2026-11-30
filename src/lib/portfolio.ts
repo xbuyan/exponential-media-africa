@@ -25,42 +25,42 @@ export const CORE_SERVICE_ROUTES: CoreServiceRouteMeta[] = [
     title: 'Social Media Management',
     primaryCategories: ['Digital Marketing', 'Influencer Campaigns'],
     keywordSignals: ['social', 'meta', 'tiktok', 'instagram', 'facebook', 'toyworld', 'styroplast', 'posts'],
-    photoUrl: '/assets/profile/work/events/pizza-chicken-inn-street.jpg',
+    photoUrl: '/assets/profile/service-heroes/social-media-growth-in-action-clean.jpg',
   },
   {
     slug: 'content-creation-and-marketing',
     title: 'Content Creation & Marketing',
     primaryCategories: ['Commercial Production', 'Influencer Campaigns'],
     keywordSignals: ['content', 'photo', 'video', 'tecno', 'production', 'storytelling', 'grill shack'],
-    photoUrl: '/assets/profile/work/events/junction-mall-143.jpg',
+    photoUrl: '/assets/profile/service-heroes/content-creation-marketing-studio-clean.jpg',
   },
   {
     slug: 'influencer-marketing',
     title: 'Influencer Marketing',
     primaryCategories: ['Influencer Campaigns'],
     keywordSignals: ['influencer', 'creator', 'tiktok', 'pepsi', 'ocean basket', 'wowzi', 'grill shack', 'marhaba'],
-    photoUrl: '/assets/profile/work/events/galitos-narok-101.jpg',
+    photoUrl: '/assets/profile/service-heroes/influencer-marketing-growth-studio.png',
   },
   {
     slug: 'media-buying',
     title: 'Media Buying',
     primaryCategories: ['Digital Marketing', 'Influencer Campaigns', 'Brand Activations'],
     keywordSignals: ['pepsi', 'retail', 'promotional', 'marhaba', 'toyworld', 'chicken inn', 'awareness'],
-    photoUrl: '/assets/profile/work/events/pizza-chicken-inn-interior.jpg',
+    photoUrl: '/assets/profile/service-heroes/media-buying-success-dashboard-clean.jpg',
   },
   {
     slug: 'brand-activation',
     title: 'Brand Activation',
     primaryCategories: ['Brand Activations', 'Events'],
     keywordSignals: ['activation', 'sampling', 'launch', 'roadshow', 'mall', 'event', 'galito', 'chicken inn', 'kcb', 'hub karen'],
-    photoUrl: '/assets/profile/work/events/junction-mall-23.jpg',
+    photoUrl: '/assets/aistudio/Exponential_Marketing_Booth_Engagement_9c7c3557.png',
   },
   {
     slug: 'visual-design',
     title: 'Visual Design',
     primaryCategories: ['Branding', 'Digital Marketing'],
     keywordSignals: ['brand identity', 'logo', 'cinnamon', 'paperboy', 'schoolbooks', 'print', 'collateral', 'banner', 'design'],
-    photoUrl: '/assets/profile/work/events/pizza-chicken-inn-storefront.jpg',
+    photoUrl: '/assets/profile/service-heroes/creative-studio-branding-workspace.png',
   },
 ];
 
@@ -120,6 +120,10 @@ export function getServiceSlug(serviceTitleOrSlug: string): string {
 export function findServiceRouteBySlug(slug: string): CoreServiceRouteMeta | undefined {
   const normalized = slug.trim().replace(/\/+$/, '').toLowerCase();
   return CORE_SERVICE_ROUTES.find((s) => s.slug === normalized);
+}
+
+export function shouldShowServiceSelectedWork(serviceSlug: string): boolean {
+  return serviceSlug.trim().replace(/\/+$/, '').toLowerCase() !== 'media-buying';
 }
 
 export function getProjectsForService(

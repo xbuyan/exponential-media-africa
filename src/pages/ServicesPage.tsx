@@ -4,9 +4,10 @@ import { HeroBackdrop } from '../components/HeroBackdrop';
 import { OptimizedImage } from '../components/OptimizedImage';
 import { Reveal } from '../components/ScrollReveal';
 import { SeoHead } from '../components/SeoHead';
+import { SplitHeadline } from '../components/SplitHeadline';
 import { useCms } from '../context/CmsContext';
 import { useLanguage } from '../context/LanguageContext';
-import { PAGE_HERO_IMAGES } from '../data/pageHeroes';
+import { PAGE_HERO_SEO } from '../data/pageHeroes';
 import { DIVISIONS } from '../data/seedData';
 import { findServiceRouteBySlug, getServiceSlug } from '../lib/portfolio';
 import type { DivisionId } from '../types/cms';
@@ -32,20 +33,22 @@ export function ServicesPage({ onNavigate, onOpenInquiry }: ServicesPageProps) {
         title={t.seo.servicesTitle}
         description={t.seo.servicesDescription}
         path="/services"
-        imageUrl={PAGE_HERO_IMAGES.services}
-        imageAlt="Exponential Marketing Agency six core marketing services"
+        imageUrl={PAGE_HERO_SEO.services.url}
+        imageAlt={PAGE_HERO_SEO.services.alt}
+        imageWidth={PAGE_HERO_SEO.services.width}
+        imageHeight={PAGE_HERO_SEO.services.height}
         schemaType="CollectionPage"
         breadcrumbName={t.nav.services}
       />
 
       <section className="relative min-h-[min(620px,calc(100svh-4.5rem))] flex items-end bg-[#9E0E15] overflow-hidden border-b border-white/15">
         <HeroBackdrop
-          imageUrl={PAGE_HERO_IMAGES.services}
-          alt="Exponential Marketing Agency brand activation and creative production work"
+          imageUrl={PAGE_HERO_SEO.services.url}
+          alt={PAGE_HERO_SEO.services.alt}
         />
         <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-12 sm:pb-16 lg:pb-24">
-          <h1 className="hero-slide-left text-[2.65rem] sm:text-6xl lg:text-[5.25rem] font-display font-bold tracking-[-0.04em] leading-[0.98] text-white max-w-5xl [text-wrap:balance] mb-6 sm:mb-7">
-            {t.servicesPage.heroTitle}
+          <h1 className="hero-slide-left text-[2.65rem] sm:text-6xl lg:text-[5.25rem] font-display font-bold tracking-[-0.04em] leading-[0.98] max-w-5xl [text-wrap:balance] mb-6 sm:mb-7">
+            <SplitHeadline text={t.servicesPage.heroTitle} />
           </h1>
           <p className="hero-slide-left-delay-1 text-base sm:text-lg text-white leading-relaxed max-w-2xl mb-8">
             {t.servicesPage.heroSubtitle}
@@ -159,20 +162,23 @@ export function ServicesPage({ onNavigate, onOpenInquiry }: ServicesPageProps) {
                       {divisionServices.length === 1 ? (
                         <article className="py-4 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                           {servicePhoto && (
-                            <button
-                              type="button"
-                              onClick={() => onNavigate(`/services/${serviceSlug}`)}
-                              className="lg:col-span-5 group relative aspect-[16/10] w-full overflow-hidden rounded-xl text-left"
+                            <a
+                              href={`/services/${serviceSlug}`}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                onNavigate(`/services/${serviceSlug}`);
+                              }}
+                              className="lg:col-span-5 group relative aspect-[16/10] w-full overflow-hidden rounded-xl text-left block"
                             >
                               <OptimizedImage
                                 src={servicePhoto}
-                                alt={srv.title}
+                                alt={`${srv.title} — ${srv.problemSolved || srv.description}`}
                                 width={720}
                                 height={450}
                                 containerClassName="w-full h-full"
                                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
                               />
-                            </button>
+                            </a>
                           )}
                           <div className={`${servicePhoto ? 'lg:col-span-7' : 'lg:col-span-12'} flex flex-col justify-between gap-4`}>
                             <div>
@@ -181,13 +187,16 @@ export function ServicesPage({ onNavigate, onOpenInquiry }: ServicesPageProps) {
                                   isRed ? 'text-white' : 'text-[#B81118]'
                                 }`}
                               >
-                                <button
-                                  type="button"
-                                  onClick={() => onNavigate(`/services/${serviceSlug}`)}
+                                <a
+                                  href={`/services/${serviceSlug}`}
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    onNavigate(`/services/${serviceSlug}`);
+                                  }}
                                   className="text-left hover:opacity-85 transition-opacity"
                                 >
                                   {srv.title}
-                                </button>
+                                </a>
                               </h3>
                               <p
                                 className={`text-base sm:text-lg font-semibold leading-relaxed mb-3 ${
@@ -205,9 +214,12 @@ export function ServicesPage({ onNavigate, onOpenInquiry }: ServicesPageProps) {
                               </p>
                             </div>
                             <div className="flex flex-wrap items-center gap-6 pt-1">
-                              <button
-                                type="button"
-                                onClick={() => onNavigate(`/services/${serviceSlug}`)}
+                              <a
+                                href={`/services/${serviceSlug}`}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  onNavigate(`/services/${serviceSlug}`);
+                                }}
                                 className={`inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold rounded-md transition-colors ${
                                   isRed
                                     ? 'bg-white hover:bg-white/90 text-[#9E0E15]'
@@ -216,7 +228,7 @@ export function ServicesPage({ onNavigate, onOpenInquiry }: ServicesPageProps) {
                               >
                                 <span>{t.servicesPage.exploreFullPage}</span>
                                 <ArrowRight className="w-4 h-4" />
-                              </button>
+                              </a>
                               <button
                                 type="button"
                                 onClick={() => onOpenInquiry(rawSrv.title)}
@@ -234,33 +246,39 @@ export function ServicesPage({ onNavigate, onOpenInquiry }: ServicesPageProps) {
                         <article className="group py-4 flex flex-col justify-between gap-4 h-full">
                           <div>
                             {servicePhoto && (
-                              <button
-                                type="button"
-                                onClick={() => onNavigate(`/services/${serviceSlug}`)}
+                              <a
+                                href={`/services/${serviceSlug}`}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  onNavigate(`/services/${serviceSlug}`);
+                                }}
                                 className="relative h-44 sm:h-48 w-full overflow-hidden rounded-lg mb-4 block text-left"
                               >
                                 <OptimizedImage
                                   src={servicePhoto}
-                                  alt={srv.title}
+                                  alt={`${srv.title} — ${srv.problemSolved || srv.description}`}
                                   width={640}
                                   height={400}
                                   containerClassName="w-full h-full"
                                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
                                 />
-                              </button>
+                              </a>
                             )}
                             <h3
                               className={`text-xl sm:text-2xl font-display font-bold tracking-tight mb-2 ${
                                 isRed ? 'text-white' : 'text-[#B81118]'
                               }`}
                             >
-                              <button
-                                type="button"
-                                onClick={() => onNavigate(`/services/${serviceSlug}`)}
+                              <a
+                                href={`/services/${serviceSlug}`}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  onNavigate(`/services/${serviceSlug}`);
+                                }}
                                 className="text-left hover:opacity-85 transition-opacity"
                               >
                                 {srv.title}
-                              </button>
+                              </a>
                             </h3>
                             <p
                               className={`text-sm sm:text-base font-semibold mb-2 leading-relaxed ${
@@ -278,16 +296,19 @@ export function ServicesPage({ onNavigate, onOpenInquiry }: ServicesPageProps) {
                             </p>
                           </div>
                           <div className="flex flex-wrap items-center gap-5 pt-2">
-                            <button
-                              type="button"
-                              onClick={() => onNavigate(`/services/${serviceSlug}`)}
+                            <a
+                              href={`/services/${serviceSlug}`}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                onNavigate(`/services/${serviceSlug}`);
+                              }}
                               className={`inline-flex items-center gap-2 text-sm font-bold hover:opacity-80 transition-opacity ${
                                 isRed ? 'text-white' : 'text-[#B81118]'
                               }`}
                             >
                               <span>{t.servicesPage.fullServiceAndWork}</span>
                               <ArrowRight className="w-4 h-4" />
-                            </button>
+                            </a>
                             <button
                               type="button"
                               onClick={() => onOpenInquiry(rawSrv.title)}
@@ -311,18 +332,40 @@ export function ServicesPage({ onNavigate, onOpenInquiry }: ServicesPageProps) {
                     isRed ? 'text-white/90' : 'text-[#4A2527]'
                   }`}
                 >
-                  {division.services.map((label, lIdx) => (
-                    <button
-                      key={label}
-                      type="button"
-                      onClick={() => onOpenInquiry(rawDivision.services[lIdx] || label)}
-                      className={`transition-colors ${
-                        isRed ? 'hover:text-white' : 'hover:text-[#B81118]'
-                      }`}
-                    >
-                      {label}
-                    </button>
-                  ))}
+                  {division.services.map((label, lIdx) => {
+                    const rawLabel = rawDivision.services[lIdx] || label;
+                    const matchedRoute = findServiceRouteBySlug(getServiceSlug(rawLabel));
+                    if (matchedRoute) {
+                      const servicePath = `/services/${matchedRoute.slug}`;
+                      return (
+                        <a
+                          key={label}
+                          href={servicePath}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onNavigate(servicePath);
+                          }}
+                          className={`font-semibold transition-colors ${
+                            isRed ? 'hover:text-white' : 'hover:text-[#B81118]'
+                          }`}
+                        >
+                          {label}
+                        </a>
+                      );
+                    }
+                    return (
+                      <button
+                        key={label}
+                        type="button"
+                        onClick={() => onOpenInquiry(rawLabel)}
+                        className={`transition-colors ${
+                          isRed ? 'hover:text-white' : 'hover:text-[#B81118]'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
                 </div>
               </Reveal>
             </div>

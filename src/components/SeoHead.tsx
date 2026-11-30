@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
+import { useLanguage } from '../context/LanguageContext';
 import { OFFICIAL_BRAND_ASSETS, VERIFIED_CONTACT } from '../data/seedData';
-import { formatSeoDescription, formatSeoTitle, SITE_NAME } from '../lib/seo';
+import { buildFaqPageJsonLd, formatSeoDescription, formatSeoTitle, SITE_NAME } from '../lib/seo';
 import { isSafeHttpOrLocalUrl } from '../lib/validation';
 
 export type PageSchemaType =
@@ -18,6 +19,8 @@ interface SeoHeadProps {
   keywords?: string;
   imageUrl?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   noIndex?: boolean;
   breadcrumbName?: string;
   parentBreadcrumb?: { name: string; path: string };
@@ -51,6 +54,8 @@ export function SeoHead({
   keywords,
   imageUrl,
   imageAlt,
+  imageWidth,
+  imageHeight,
   noIndex = false,
   breadcrumbName,
   parentBreadcrumb,
@@ -58,6 +63,7 @@ export function SeoHead({
   faqItems,
   articleSchema,
 }: SeoHeadProps) {
+  const { language } = useLanguage();
   const faqKey = faqItems ? JSON.stringify(faqItems) : '';
   const articleKey = articleSchema ? JSON.stringify(articleSchema) : '';
   const parentKey = parentBreadcrumb ? `${parentBreadcrumb.name}|${parentBreadcrumb.path}` : '';
@@ -92,7 +98,7 @@ export function SeoHead({
       ? resolveAbsoluteUrl(origin, articleSchema.imageUrl)
       : defaultOgImage;
     const resolvedImageAlt = imageAlt || cleanTitle;
-    const htmlLang = document.documentElement.lang === 'sw' ? 'sw' : 'en';
+    const htmlLang = language === 'sw' ? 'sw' : 'en';
     const ogLocale = htmlLang === 'sw' ? 'sw_KE' : 'en_KE';
 
     updateMeta('meta[name="description"]', 'name', 'description', cleanDescription);
@@ -115,6 +121,10 @@ export function SeoHead({
     updateMeta('meta[property="og:url"]', 'property', 'og:url', canonicalUrl);
     updateMeta('meta[property="og:image"]', 'property', 'og:image', resolvedImage);
     updateMeta('meta[property="og:image:alt"]', 'property', 'og:image:alt', resolvedImageAlt);
+    if (imageWidth && imageHeight) {
+      updateMeta('meta[property="og:image:width"]', 'property', 'og:image:width', String(imageWidth));
+      updateMeta('meta[property="og:image:height"]', 'property', 'og:image:height', String(imageHeight));
+    }
     updateMeta('meta[name="twitter:card"]', 'name', 'twitter:card', 'summary_large_image');
     updateMeta('meta[name="twitter:title"]', 'name', 'twitter:title', cleanTitle);
     updateMeta('meta[name="twitter:description"]', 'name', 'twitter:description', cleanDescription);
@@ -129,20 +139,37 @@ export function SeoHead({
     }
     canonical.href = canonicalUrl;
 
+    const primaryImageObject: Record<string, unknown> = {
+      '@type': 'ImageObject',
+      url: resolvedImage,
+      caption: resolvedImageAlt,
+      description: resolvedImageAlt,
+      representativeOfPage: true,
+    };
+    if (imageWidth && imageHeight) {
+      primaryImageObject.width = imageWidth;
+      primaryImageObject.height = imageHeight;
+    }
+
+    const hasFaqItems = Boolean(faqItems && faqItems.length > 0);
+    const shouldMergeIntoFaqSchema = schemaType === 'FAQPage' && hasFaqItems;
+
     const existingWebPageLd = document.getElementById('dynamic-webpage-jsonld');
     if (existingWebPageLd) existingWebPageLd.remove();
 
-    if (!noIndex) {
+    if (!noIndex && !shouldMergeIntoFaqSchema) {
       const wpScript = document.createElement('script');
       wpScript.id = 'dynamic-webpage-jsonld';
       wpScript.type = 'application/ld+json';
       wpScript.textContent = safeJsonLdStringify({
         '@context': 'https://schema.org',
-        '@type': schemaType,
+        '@type': schemaType === 'FAQPage' ? 'WebPage' : schemaType,
         name: cleanTitle,
         description: cleanDescription,
         url: canonicalUrl,
         inLanguage: htmlLang,
+        image: primaryImageObject,
+        primaryImageOfPage: primaryImageObject,
         isPartOf: {
           '@type': 'WebSite',
           name: SITE_NAME,
@@ -159,18 +186,17 @@ export function SeoHead({
       const faqScript = document.createElement('script');
       faqScript.id = 'dynamic-faq-jsonld';
       faqScript.type = 'application/ld+json';
-      faqScript.textContent = safeJsonLdStringify({
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: faqItems.map((item) => ({
-          '@type': 'Question',
-          name: item.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.answer,
-          },
-        })),
-      });
+      faqScript.textContent = safeJsonLdStringify(
+        buildFaqPageJsonLd({
+          name: cleanTitle,
+          description: cleanDescription,
+          url: canonicalUrl,
+          inLanguage: htmlLang,
+          siteUrl: `${origin}/`,
+          image: primaryImageObject,
+          items: faqItems,
+        })
+      );
       document.head.appendChild(faqScript);
     }
 
@@ -254,12 +280,15 @@ export function SeoHead({
     keywords,
     imageUrl,
     imageAlt,
+    imageWidth,
+    imageHeight,
     noIndex,
     breadcrumbName,
     parentKey,
     schemaType,
     faqKey,
     articleKey,
+    language,
     articleSchema,
     faqItems,
     parentBreadcrumb,

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, ArrowRight, Compass } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
+import { SplitHeadline } from '../components/SplitHeadline';
 import { useLanguage } from '../context/LanguageContext';
 
 interface NotFoundPageProps {
@@ -29,7 +30,7 @@ export function NotFoundPage({ path, onNavigate, onOpenInquiry }: NotFoundPagePr
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-display font-bold tracking-tight [text-wrap:balance]">
-            {t.notFound.heading}
+            <SplitHeadline text={t.notFound.heading} />
           </h1>
 
           <p className="text-base sm:text-lg text-white/90 max-w-xl leading-relaxed">

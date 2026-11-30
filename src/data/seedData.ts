@@ -39,7 +39,7 @@ export const TERRITORY_MARKETS = [
     notes: 'Cross-border creative, digital, and campaign execution.',
   },
   {
-    country: 'Democratic Republic of Congo',
+    country: 'DRC',
     role: 'Central African Market',
     notes: 'Regional campaign planning and market expansion support.',
   },
@@ -175,12 +175,12 @@ export const DIVISIONS: DivisionMeta[] = [
     id: 'emtc',
     name: 'Brand Activation',
     shortName: 'Brand Activation',
-    tagline: 'Bringing Brands to Life.',
+    tagline: 'Bringing Brands To Life.',
     description:
       'High-impact consumer engagement including store launch roadshows, in-store promotions, product sampling tours, mall activations, creator workshops, and live brand experiences.',
     accentHex: '#ED1B24',
-    imageUrl: '/assets/profile/work/galitos-waiyaki-way.jpg',
-    imageAlt: "Galito's Waiyaki Way experiential brand activation executed by Exponential Marketing Agency",
+    imageUrl: '/assets/profile/work/events/galitos-narok-58.jpg',
+    imageAlt: "Galito's Kenya experiential brand activation executed by Exponential Marketing Agency",
     ecosystemRole:
       'Translates digital visibility into live consumer participation and memorable product trial.',
     services: [
@@ -212,7 +212,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
     brandsServed: {
       id: 'brandsServed',
       label: 'Documented Clients',
-      value: '27',
+      value: '30+',
       unitOrContext: 'Client organisations showcased in the official company profile',
       isPlaceholder: false,
     },
@@ -331,7 +331,7 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
     challenge:
       'Establishing rapid cultural relevance and memorable visibility across Kenya as Pepsi announced its market entry alongside flagship QSR partners Pizza Inn and Chicken Inn.',
     solution:
-      'Managed influencer sourcing and vetting, campaign planning, partnership management, content coordination, contract negotiation, performance tracking, and campaign reporting.',
+      'Managed influencer sourcing and vetting (including Holy Dave and Wapendwa Muziki), campaign planning, partnership management, content coordination, contract negotiation, performance tracking, and campaign reporting.',
     deliverables: [
       'Influencer Sourcing & Vetting',
       'Campaign Strategy & Planning',
@@ -357,7 +357,7 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
     challenge:
       'Building consistent dining awareness and audience engagement for Ocean Basket’s Westgate Mall restaurant through authentic creator storytelling.',
     solution:
-      'Curated long-term partnerships with Kenyan creators Royal Vee, Cera Imani, Nimrat Channa, and Nadia Albana to showcase the dining atmosphere and menu.',
+      'Curated long-term partnerships with Kenyan creators Royal Vee, Cera Imani, Watts Family, Nimrat Channa, and Nadia Albana to showcase the dining atmosphere and menu.',
     deliverables: [
       'Long-Term Creator Roster',
       'Dining Experience Coordination',
@@ -389,7 +389,7 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Branded Ambassador Staffing',
       'In-Store Promotions',
     ],
-    imageUrl: '/assets/profile/work/galitos-waiyaki-way.jpg',
+    imageUrl: '/assets/profile/work/events/galitos-narok-58.jpg',
     isPlaceholder: false,
     featured: true,
     status: 'published',
@@ -439,7 +439,7 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Uniformed Brand Ambassadors',
       'On-Site Guest Coordination',
     ],
-    imageUrl: '/assets/profile/work/kcb-event-1.jpg',
+    imageUrl: '/assets/profile/work/events/kcb-event-registration.jpg',
     isPlaceholder: false,
     featured: true,
     status: 'published',
@@ -482,7 +482,7 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
     challenge:
       'Expanding audience reach among Nairobi diners and reinforcing positioning around signature steaks, ribs, and burgers.',
     solution:
-      'Collaborated with lifestyle and food creators Sue Owino, Rita Kimwemwe, Leilah Watts, and Naomi Kuria to produce authentic visual dining content.',
+      'Collaborated with lifestyle and food creators Shawwry of Food, Sue Owino, Rita Kimwemwe, Leilah Watts, and Naomi Kuria to produce authentic visual dining content.',
     deliverables: [
       'Creator Curation & Briefing',
       'Content Production Coordination',
@@ -506,7 +506,7 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
     challenge:
       'Increasing awareness of seasonal in-store offers and encouraging shoppers to visit participating retail locations.',
     solution:
-      'Partnered with creators Krisbabyy, Joy Mwendwa, Flossy Trukid, and Malu to spotlight promotional offers with everyday audiences.',
+      "Partnered with creators Krisbabby, Nduta Mwega, It's Malu, Joy Mwendwa, and Flossy Trukid to spotlight promotional offers with everyday audiences.",
     deliverables: [
       'Retail Promo Creator Campaigns',
       'Discount & Offer Messaging',
@@ -537,7 +537,7 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Champs Semi-Finals Activation',
       'Shopper Giveaways & Hosting',
     ],
-    imageUrl: '/assets/profile/work/chicken-inn-bbs-mall-1.jpg',
+    imageUrl: '/assets/profile/work/events/chicken-inn-dsc00365.jpg',
     isPlaceholder: false,
     featured: false,
     status: 'published',
@@ -561,7 +561,7 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
       'Basic 58 Nakuru Grand Launch',
       'Field Ambassador Operations',
     ],
-    imageUrl: '/assets/profile/work/pizza-galitos-gtc-mall.jpg',
+    imageUrl: '/assets/profile/work/events/pizza-chicken-inn-basic58.jpg',
     isPlaceholder: false,
     featured: false,
     status: 'published',
@@ -690,6 +690,56 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
     status: 'published',
     isDeleted: false,
   },
+  {
+    id: 'proj-qsr-influencer-roster',
+    slug: 'simbisa-qsr-influencer-campaigns',
+    title: "Pizza Inn, Chicken Inn, Galito's, Creamy Inn & Baker's Inn — Influencer Campaigns",
+    category: 'Influencer Campaigns',
+    division: 'marketing',
+    clientName: "Pizza Inn, Chicken Inn, Galito's, Creamy Inn & Baker's Inn",
+    summary:
+      'Always-on creator storytelling across Kenya showcasing signature meals, seasonal promos, and store visits with vetted lifestyle and food influencers.',
+    challenge:
+      'Maintaining fresh, relatable social proof across five distinct quick-service food and bakery brands with varied menu occasions.',
+    solution:
+      'Paired Holy Dave, Rhoda Mboya, Nduta Mwega, Zakiah Salim, Hellen Sein, Laura Nani, Shanice Wanjira, and Ikoh Roz with tailored menu briefs and reel deliverables.',
+    deliverables: [
+      'Creator Sourcing & Vetting',
+      'Menu & Promo Reels Production',
+      'Multi-Brand Campaign Coordination',
+      'Performance Tracking & Reporting',
+    ],
+    imageUrl: '/assets/profile/work/events/pizza-chicken-inn-storefront.jpg',
+    isPlaceholder: false,
+    featured: true,
+    status: 'published',
+    isDeleted: false,
+  },
+  {
+    id: 'proj-qsr-merican-social',
+    slug: 'qsr-and-merican-social-media-management',
+    title: "Merican Limited, Pizza Inn, Chicken Inn & Galito's — Social Media Management",
+    category: 'Digital Marketing',
+    division: 'marketing',
+    clientName: "Merican Limited, Pizza Inn, Chicken Inn & Galito's",
+    summary:
+      'Full-service Instagram and TikTok channel management uniting short-form video trends, menu storytelling, and community engagement.',
+    challenge:
+      'Sustaining consistent daily presence, platform-native video velocity, and active audience engagement across fast-moving consumer and industrial brands.',
+    solution:
+      "Managed Instagram and TikTok publishing calendars, short-form edits, community replies, and brand campaigns for @merican.limited, @pizzainn_ke, @chickeninn_ke, and @galitos_kenya.",
+    deliverables: [
+      'TikTok & Instagram Channel Management',
+      'Editorial Content Calendars',
+      'Community & Reputation Management',
+      'Monthly Performance Analytics',
+    ],
+    imageUrl: '/assets/profile/work/promotional-posts-grid.jpg',
+    isPlaceholder: false,
+    featured: true,
+    status: 'published',
+    isDeleted: false,
+  },
 ];
 
 export const DEFAULT_ARTICLES: InsightArticle[] = [
@@ -702,7 +752,7 @@ export const DEFAULT_ARTICLES: InsightArticle[] = [
       'When visual design, content creation, influencer partnerships, paid media buying, and on-ground activations operate in silos, campaign momentum breaks before reaching the buyer.',
     body: `## The Cost of Disconnected Brand Execution
 
-Across Kenya, Uganda, Rwanda, the Democratic Republic of Congo, and Zambia, ambitious consumer and enterprise brands regularly divide their creative and distribution stack across four or five disconnected vendors. One freelancer handles logos and posters, a separate studio shoots video, a digital agency buys Meta ads, a talent broker recruits creators, and an independent field team runs retail activations.
+Across Kenya, Uganda, Rwanda, DRC, and Zambia, ambitious consumer and enterprise brands regularly divide their creative and distribution stack across four or five disconnected vendors. One freelancer handles logos and posters, a separate studio shoots video, a digital agency buys Meta ads, a talent broker recruits creators, and an independent field team runs retail activations.
 
 On paper, splitting scopes looks economical. In commercial practice, every handoff strips away context, speed, and accountability. By the time a visual campaign reaches an audience in Nairobi, Kampala, or Kigali, the social feed no longer resembles the packaging on shelf, paid media creatives do not match the creator narrative, and retail staff cannot articulate the digital offer.
 
@@ -771,7 +821,7 @@ Effective hybrid campaigns require clear deliverables on both sides: vetted crea
     authorRole: 'Influencer & Activation Practice',
     publishedDate: '2026-09-29',
     readTime: '6 min read',
-    imageUrl: '/assets/profile/work/galitos-waiyaki-way.jpg',
+    imageUrl: '/assets/profile/work/events/galitos-narok-99.jpg',
     featured: false,
     status: 'published',
     isDeleted: false,
@@ -1133,6 +1183,37 @@ export const DEFAULT_CLIENT_LOGOS: ClientLogo[] = [
     sector: 'Media & Skills Education',
     region: 'Nairobi, Kenya',
     logoUrl: '/assets/profile/clients/emtc.png',
+    isPlaceholder: false,
+    status: 'published',
+    isDeleted: false,
+  },
+  {
+    id: 'client-connectkiss',
+    name: 'ConnectKiss',
+    sector: 'Digital Platforms & Lifestyle',
+    region: 'Kenya',
+    logoUrl: '/assets/aistudio/WhatsApp_Image_2026-11-26_at_8.51.31_AM__1__efe3b943.jpeg',
+    isPlaceholder: false,
+    status: 'published',
+    isDeleted: false,
+  },
+  {
+    id: 'client-merican',
+    name: 'Merican',
+    sector: 'Industrial & Commercial Equipment',
+    region: 'East Africa',
+    logoUrl: '/assets/aistudio/WhatsApp_Image_2026-11-26_at_8.51.31_AM_c8a32d2c.jpeg',
+    isPlaceholder: false,
+    status: 'published',
+    isDeleted: false,
+  },
+  {
+    id: 'client-golden-roof',
+    name: 'Golden Roof (K) Mabati Factory Ltd.',
+    sector: 'Manufacturing & Roofing',
+    region: 'Kenya',
+    logoUrl: '/assets/aistudio/WhatsApp_Image_2026-11-26_at_8.51.32_AM_28c83298.jpeg',
+    darkBackground: true,
     isPlaceholder: false,
     status: 'published',
     isDeleted: false,

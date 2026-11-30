@@ -4,6 +4,7 @@ import {
   CURSOR_HALO_HALF_PX,
   TOUCH_CURSOR_FADE_DELAY_MS,
   computeCursorTransform,
+  isCursorHiddenTarget,
   isSupportedCursorPointer,
   shouldAutoHideCursorAfterEnd,
 } from '../lib/motion';
@@ -94,6 +95,23 @@ export function CursorDot() {
         return false;
       }
       clearTouchHideTimer();
+
+      const resolvedTarget =
+        target ||
+        (typeof document !== 'undefined'
+          ? document.elementFromPoint(clientX, clientY)
+          : null);
+      if (isCursorHiddenTarget(resolvedTarget)) {
+        if (visible) {
+          visible = false;
+          syncVisibility();
+        }
+        hoveringInteractive = false;
+        targetX = clientX;
+        targetY = clientY;
+        return false;
+      }
+
       if (!visible || (snapIfHidden && pointerType === 'touch')) {
         haloX = clientX;
         haloY = clientY;
@@ -105,7 +123,7 @@ export function CursorDot() {
       targetX = clientX;
       targetY = clientY;
 
-      const el = target as Element | null;
+      const el = resolvedTarget as Element | null;
       hoveringInteractive = Boolean(el?.closest?.(INTERACTIVE_SELECTOR));
       return true;
     };

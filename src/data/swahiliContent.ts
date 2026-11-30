@@ -211,8 +211,8 @@ export const SW_TERRITORY_MARKETS: Record<
     role: 'Soko la Afrika Mashariki',
     notes: 'Utekelezaji wa ubunifu wa chapa na kampeni za kidijitali mipakani.',
   },
-  'Democratic Republic of Congo': {
-    country: 'Jamhuri ya Kidemokrasia ya Kongo',
+  DRC: {
+    country: 'DRC',
     role: 'Soko la Afrika ya Kati',
     notes: 'Mipango ya kampeni za kikanda na usaidizi wa upanuzi wa soko.',
   },
@@ -230,7 +230,7 @@ export const SW_IMPACT_LABELS: Record<
   brandsServed: {
     label: 'Wateja Walioorodheshwa',
     unitOrContext: 'Mashirika ya wateja katika wasifu rasmi wa kampuni',
-    suffix: '',
+    suffix: '+',
   },
   geographicReach: {
     label: 'Ufikiaji wa Kikanda',
@@ -361,6 +361,16 @@ export const SW_PROJECTS: Record<
     summary:
       'Brosha, wasifu wa kampuni, na mabango ya maonyesho yaliyoundwa kwa Computer Pride, Panari Resort Nyahururu, Flashbase, Friends of Creation na Uptown Radio.',
   },
+  'simbisa-qsr-influencer-campaigns': {
+    title: "Pizza Inn, Chicken Inn, Galito's, Creamy Inn & Baker's Inn — Kampeni za Washawishi",
+    summary:
+      'Usimulizi wa washawishi kote Kenya ukiangazia vyakula maarufu, ofa za msimu na matangazo ya madukani kupitia Instagram Reels.',
+  },
+  'qsr-and-merican-social-media-management': {
+    title: "Merican Limited, Pizza Inn, Chicken Inn & Galito's — Usimamizi wa Mitandao ya Kijamii",
+    summary:
+      'Usimamizi kamili wa akaunti za Instagram na TikTok unaounganisha video fupi za ubunifu, hadithi za bidhaa na ushiriki wa jamii.',
+  },
 };
 
 export const SW_ARTICLES: Record<
@@ -375,7 +385,7 @@ export const SW_ARTICLES: Record<
       'Wakati usanifu wa taswira, uundaji wa maudhui, washawishi, matangazo ya kulipia, na matukio vinapotenganishwa, kasi ya kampeni hupungua kabla ya kumfikia mnunuzi.',
     body: `## Gharama ya Utekelezaji Uliotawanyika
 
-Katika masoko ya Kenya, Uganda, Rwanda, Jamhuri ya Kidemokrasia ya Kongo, na Zambia, chapa nyingi hugawanya kazi zao kwa watoa huduma wanne au watano wasiowasiliana. Mbuni mmoja hushughulikia nembo, studio nyingine hupiga video, wakala mwingine hununua matangazo ya Meta, na timu tofauti huendesha uhamasishaji wa chapa madukani.
+Katika masoko ya Kenya, Uganda, Rwanda, DRC, na Zambia, chapa nyingi hugawanya kazi zao kwa watoa huduma wanne au watano wasiowasiliana. Mbuni mmoja hushughulikia nembo, studio nyingine hupiga video, wakala mwingine hununua matangazo ya Meta, na timu tofauti huendesha uhamasishaji wa chapa madukani.
 
 Kwenye karatasi hatua hii huonekana rahisi, lakini kibiashara hupunguza uwiano wa ujumbe na kasi ya utekelezaji. Mteja anapoona tangazo mtandaoni Nairobi, Kampala au Kigali, mara nyingi halilingani na mwonekano wa bidhaa dukani au ujumbe wa mabalozi wa chapa.
 

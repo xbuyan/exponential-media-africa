@@ -108,10 +108,11 @@ export function interpolateDisplayCountValue(
   target: number,
   prefix: string,
   suffix: string,
-  progress: number
+  progress: number,
+  easing: 'ease-out' | 'linear' = 'ease-out'
 ): string {
   const clamped = Math.max(0, Math.min(1, progress));
-  const eased = 1 - Math.pow(1 - clamped, 3);
+  const eased = easing === 'linear' ? clamped : 1 - Math.pow(1 - clamped, 3);
   const current = clamped >= 1 ? target : Math.round(target * eased);
   return `${prefix}${current}${suffix}`;
 }
@@ -142,6 +143,61 @@ export function computeCursorTransform(
   return `translate3d(${x - halfSizePx}px, ${y - halfSizePx}px, 0) scale(${scale})`;
 }
 
+export function isCursorHiddenTarget(target: unknown): boolean {
+  if (!target || typeof target !== 'object') return false;
+  const candidate = target as {
+    closest?: (selector: string) => unknown;
+    parentElement?: { closest?: (selector: string) => unknown } | null;
+  };
+  if (typeof candidate.closest === 'function') {
+    return Boolean(candidate.closest('header, [data-cursor-hidden="true"]'));
+  }
+  if (candidate.parentElement && typeof candidate.parentElement.closest === 'function') {
+    return Boolean(candidate.parentElement.closest('header, [data-cursor-hidden="true"]'));
+  }
+  return false;
+}
+
+export function partitionPartnerRows<T extends { id: string }>(
+  logos: readonly T[],
+  minPerRow = 6
+): { topRow: T[]; bottomRow: T[] } {
+  if (logos.length === 0) {
+    return { topRow: [], bottomRow: [] };
+  }
+  if (logos.length === 1) {
+    const single = logos[0];
+    return {
+      topRow: Array.from({ length: minPerRow }, () => single),
+      bottomRow: [],
+    };
+  }
+
+  const evenItems: T[] = [];
+  const oddItems: T[] = [];
+  logos.forEach((logo, idx) => {
+    if (idx % 2 === 0) {
+      evenItems.push(logo);
+    } else {
+      oddItems.push(logo);
+    }
+  });
+
+  const ensureMin = (items: T[]): T[] => {
+    if (items.length === 0) return [];
+    const out: T[] = [];
+    while (out.length < minPerRow) {
+      out.push(...items);
+    }
+    return out;
+  };
+
+  return {
+    topRow: ensureMin(evenItems),
+    bottomRow: ensureMin(oddItems),
+  };
+}
+
 export function shouldDismissDrawerOnSwipeUp(
   deltaY: number,
   deltaX: number,
@@ -149,5 +205,3 @@ export function shouldDismissDrawerOnSwipeUp(
 ): boolean {
   return isAtBottom && deltaY <= -56 && Math.abs(deltaY) > Math.abs(deltaX) * 1.2;
 }
-
-

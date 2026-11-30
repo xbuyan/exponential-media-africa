@@ -242,11 +242,6 @@ export function sanitizeTestimonialRecord(
   };
 }
 
-/**
- * Inspects parsed JSON input payloads for prototype-pollution keys,
- * NoSQL operator injection keys (`$where`, `$ne`, dotted paths),
- * excessive recursion depth, or unbounded array fan-out.
- */
 export function hasUnsafeJsonPayload(value: unknown, depth = 0, maxDepth = 8): boolean {
   if (depth > maxDepth) return true;
   if (value === null || value === undefined) return false;
@@ -323,6 +318,22 @@ export const projectInquirySchema = z.object({
 });
 
 export type ProjectInquiryInput = z.infer<typeof projectInquirySchema>;
+
+export function sanitizeInquiryInput(data: ProjectInquiryInput): ProjectInquiryInput {
+  return {
+    fullName: sanitizePlainText(data.fullName),
+    businessEmail: sanitizePlainText(data.businessEmail).toLowerCase(),
+    companyName: sanitizePlainText(data.companyName),
+    phone: sanitizePlainText(data.phone),
+    industry: sanitizePlainText(data.industry),
+    requiredServices: data.requiredServices.map((service) => sanitizePlainText(service)).filter(Boolean),
+    estimatedBudget: sanitizePlainText(data.estimatedBudget),
+    projectTimeline: sanitizePlainText(data.projectTimeline),
+    projectDescription: sanitizePlainText(data.projectDescription),
+    consentAccepted: true,
+    websiteHoneypot: '',
+  };
+}
 
 export const newsletterSchema = z.object({
   email: z

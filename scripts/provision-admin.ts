@@ -11,7 +11,6 @@ const project = JSON.parse(fs.readFileSync(path.join(scriptDir, '../firebase-app
   projectId: string;
   firestoreDatabaseId: string;
 };
-// Only the Firebase Emulator run overrides these; a real run uses firebase-applet-config.json as-is.
 const projectId = process.env.FIREBASE_PROJECT_ID?.trim() || project.projectId;
 const firestoreDatabaseId = process.env.FIREBASE_FIRESTORE_DATABASE_ID?.trim() || project.firestoreDatabaseId;
 const emulatorMode =

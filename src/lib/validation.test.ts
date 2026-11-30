@@ -9,6 +9,7 @@ import {
   newsletterSchema,
   projectInquirySchema,
   sanitizeImpactMetric,
+  sanitizeInquiryInput,
   sanitizeMailtoHref,
   sanitizeMultilineText,
   sanitizePlainText,
@@ -247,6 +248,30 @@ test('sanitizeTestimonialRecord strips HTML and blocks unsafe videoUrl protocols
     isDeleted: false,
   });
   assert.equal(safeVideo.videoUrl, 'https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+});
+
+test('sanitizeInquiryInput strips HTML tags, control/bidi chars, and normalizes inquiry fields', () => {
+  const cleaned = sanitizeInquiryInput({
+    fullName: '  <b>Amina</b> Wanjiku\u202E  ',
+    businessEmail: '  Amina@Brand.CO.KE  ',
+    companyName: '<script>x</script>Savanna Retail Ltd\u0007',
+    phone: ' +254 712 345 678 ',
+    industry: '<b>Retail</b>',
+    requiredServices: ['<b>Social Media Management</b>', 'Brand Activation\u200B'],
+    estimatedBudget: 'KES 500,000',
+    projectTimeline: '1 - 2 Months',
+    projectDescription: '<img src=x onerror=alert(1)>Campaign rollout\nin Nairobi.',
+    consentAccepted: true,
+    websiteHoneypot: 'spam',
+  });
+
+  assert.equal(cleaned.fullName, 'Amina Wanjiku');
+  assert.equal(cleaned.businessEmail, 'amina@brand.co.ke');
+  assert.equal(cleaned.companyName, 'xSavanna Retail Ltd');
+  assert.equal(cleaned.industry, 'Retail');
+  assert.deepEqual(cleaned.requiredServices, ['Social Media Management', 'Brand Activation']);
+  assert.equal(cleaned.projectDescription, 'Campaign rollout in Nairobi.');
+  assert.equal(cleaned.websiteHoneypot, '');
 });
 
 test('sanitizers still strip real markup and unterminated tag fragments', () => {

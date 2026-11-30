@@ -18,6 +18,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import { EXECUTIVE_DIRECTOR_PORTRAIT, PAGE_HERO_IMAGES } from './data/pageHeroes';
 import { ORDERED_SERVICE_DETAILS } from './data/serviceDetails';
 import { normalizeRoutePath } from './lib/routing';
+import { reportBoundaryError } from './lib/safe-error';
 import { AboutPage } from './pages/AboutPage';
 import { AdminPage } from './pages/AdminPage';
 import { ArticlePage } from './pages/ArticlePage';
@@ -46,7 +47,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error('Application boundary caught error:', error, info.componentStack);
+    reportBoundaryError(error, info.componentStack);
   }
 
   render() {
@@ -174,7 +175,7 @@ function RouterShell() {
       }
     }
     if (normalizedPath === '/insights') {
-      return <InsightsPage onNavigate={navigate} />;
+      return <InsightsPage onNavigate={navigate} onOpenInquiry={() => openInquiry()} />;
     }
     if (normalizedPath.startsWith('/insights/')) {
       const slug = normalizedPath.replace('/insights/', '').replace(/\/$/, '');
@@ -189,7 +190,7 @@ function RouterShell() {
       return <TeamPage onNavigate={navigate} onOpenInquiry={() => openInquiry()} />;
     }
     if (normalizedPath === '/contact') {
-      return <ContactPage onNavigate={navigate} />;
+      return <ContactPage onNavigate={navigate} onOpenInquiry={() => openInquiry()} />;
     }
     if (normalizedPath === '/privacy-policy') {
       return <LegalPage mode="privacy" onNavigate={navigate} />;

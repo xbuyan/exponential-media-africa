@@ -1,6 +1,8 @@
 import React, { useMemo, useRef } from 'react';
 import { ChevronLeft, ChevronRight, Globe2 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { scrollCarouselElement, useMarqueeAutoScroll } from '../lib/carousel';
+import { partitionPartnerRows } from '../lib/motion';
 import { OptimizedImage } from './OptimizedImage';
 import { Reveal } from './ScrollReveal';
 import type { ClientLogo } from '../types/cms';
@@ -23,81 +25,47 @@ function getInitials(name: string): string {
 
 function PartnerStreamItem({
   logo,
-  idx,
-  isRedSurface,
+  isDuplicate = false,
 }: {
   logo: ClientLogo;
-  idx: number;
-  isRedSurface: boolean;
+  isDuplicate?: boolean;
 }) {
-  return (
-    <article className="w-[240px] sm:w-[270px] shrink-0 py-3 flex flex-col justify-between gap-3">
-      <div className="flex items-center justify-between gap-3">
-        {logo.logoUrl ? (
-          <div
-            className={`h-14 w-36 flex items-center overflow-hidden ${
-              isRedSurface
-                ? 'bg-white rounded-md px-3 py-1.5 justify-center shadow-sm'
-                : 'justify-start'
-            }`}
-          >
-            <OptimizedImage
-              src={logo.logoUrl}
-              alt={`${logo.name} logo`}
-              width={180}
-              height={64}
-              loading="eager"
-              decoding="async"
-              fetchPriority="low"
-              containerClassName="h-11 w-full bg-transparent"
-              className={`h-11 w-full object-contain mix-blend-multiply ${
-                isRedSurface ? 'object-center' : 'object-left'
-              }`}
-            />
-          </div>
-        ) : (
-          <div
-            className={`w-11 h-11 font-display font-bold text-sm tracking-tight flex items-center justify-center shrink-0 ${
-              isRedSurface
-                ? 'bg-white text-[#B81118] rounded-md shadow-sm'
-                : 'text-[#ED1B24] justify-start'
-            }`}
-          >
-            {getInitials(logo.name)}
-          </div>
-        )}
-        <span
-          className={`font-display text-[11px] font-bold tabular-nums ${
-            isRedSurface ? 'text-white/85' : 'text-[#B81118]'
-          }`}
-        >
-          #{String(idx + 1).padStart(2, '0')}
-        </span>
-      </div>
+  const isDarkLogo = Boolean(logo.darkBackground);
 
-      <div className="pt-1">
-        <h3
-          className={`text-sm font-display font-bold tracking-tight mb-0.5 truncate ${
-            isRedSurface ? 'text-white' : 'text-[#B81118]'
-          }`}
-        >
-          {logo.name}
-        </h3>
+  return (
+    <div
+      tabIndex={isDuplicate ? -1 : 0}
+      aria-label={isDuplicate ? undefined : logo.name}
+      className="group/logo relative shrink-0 w-[160px] sm:w-[184px] h-20 flex items-center justify-center rounded-xl px-3 py-2 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:scale-125 hover:-translate-y-1.5 hover:z-20 focus-visible:scale-125 focus-visible:-translate-y-1.5 focus-visible:z-20 cursor-pointer"
+    >
+      {logo.logoUrl ? (
         <div
-          className={`flex flex-wrap items-center gap-1.5 text-xs ${
-            isRedSurface ? 'text-white/85' : 'text-[#4A2527]'
+          className={`h-14 flex items-center justify-center overflow-hidden rounded-lg transition-all duration-300 ${
+            isDarkLogo
+              ? 'w-auto max-w-[148px] mx-auto bg-black px-3.5 py-1.5 shadow-sm group-hover/logo:shadow-[0_12px_28px_rgba(0,0,0,0.28)]'
+              : 'w-full bg-transparent group-hover/logo:drop-shadow-[0_10px_20px_rgba(184,17,24,0.18)]'
           }`}
         >
-          <span>{logo.sector}</span>
-          {logo.region && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span>{logo.region}</span>
-            </>
-          )}
+          <OptimizedImage
+            src={logo.logoUrl}
+            alt={`${logo.name} logo`}
+            width={180}
+            height={64}
+            loading="eager"
+            decoding="async"
+            fetchPriority="low"
+            containerClassName="h-12 w-full bg-transparent"
+            className={`h-12 w-full object-contain object-center ${
+              isDarkLogo ? '' : 'mix-blend-multiply'
+            }`}
+          />
         </div>
-      </div>
-    </article>
+      ) : (
+        <div className="w-14 h-14 font-display font-bold text-base tracking-tight flex items-center justify-center shrink-0 text-[#ED1B24]">
+          {getInitials(logo.name)}
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -110,37 +78,35 @@ export function WorldwidePartnersMarquee({
   const bottomTrackRef = useRef<HTMLDivElement>(null);
   const isRedSurface = surface === 'red';
 
-  const { topRow, bottomRow } = useMemo(() => {
-    if (logos.length === 0) {
-      return { topRow: [] as ClientLogo[], bottomRow: [] as ClientLogo[] };
-    }
-    const ensureMin = (items: ClientLogo[], minCount = 6): ClientLogo[] => {
-      if (items.length === 0) return [];
-      const out: ClientLogo[] = [];
-      while (out.length < minCount) {
-        out.push(...items);
-      }
-      return out;
-    };
+  const { topRow, bottomRow } = useMemo(
+    () => partitionPartnerRows(logos, 6),
+    [logos]
+  );
 
-    const midpoint = Math.ceil(logos.length / 2);
-    const secondSlice =
-      logos.length > 1 ? [...logos.slice(midpoint), ...logos.slice(0, midpoint)] : logos;
+  useMarqueeAutoScroll(topTrackRef, {
+    direction: 'left',
+    durationSeconds: 135,
+    enabled: topRow.length > 0,
+    resetKey: topRow.length,
+  });
 
-    return {
-      topRow: ensureMin(logos, 6),
-      bottomRow: ensureMin(secondSlice, 6),
-    };
-  }, [logos]);
+  useMarqueeAutoScroll(bottomTrackRef, {
+    direction: 'right',
+    durationSeconds: 155,
+    enabled: bottomRow.length > 0,
+    resetKey: bottomRow.length,
+  });
 
   if (logos.length === 0) {
     return null;
   }
 
   const handleShiftWindows = (direction: 'prev' | 'next') => {
-    const delta = direction === 'next' ? 320 : -320;
-    topTrackRef.current?.scrollBy({ left: delta, behavior: 'smooth' });
-    bottomTrackRef.current?.scrollBy({ left: -delta, behavior: 'smooth' });
+    scrollCarouselElement(topTrackRef.current, direction);
+    scrollCarouselElement(
+      bottomTrackRef.current,
+      direction === 'prev' ? 'next' : 'prev'
+    );
   };
 
   return (
@@ -165,7 +131,7 @@ export function WorldwidePartnersMarquee({
 
         <Reveal variant="slide-down" delayMs={80} className="flex flex-wrap items-center gap-2 shrink-0">
           <div
-            className={`inline-flex items-center gap-2 text-xs mr-2 ${
+            className={`inline-flex items-center gap-2 text-xs ${
               isRedSurface ? 'text-white' : 'text-[#2A1214]'
             }`}
           >
@@ -177,30 +143,6 @@ export function WorldwidePartnersMarquee({
               {logos.length} {t.partners.verifiedClientsLabel}
             </span>
           </div>
-          <button
-            type="button"
-            onClick={() => handleShiftWindows('prev')}
-            aria-label={t.partners.prevAria}
-            className={`p-2.5 transition-colors ${
-              isRedSurface
-                ? 'text-white hover:text-white/80'
-                : 'text-[#B81118] hover:text-[#ED1B24]'
-            }`}
-          >
-            <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => handleShiftWindows('next')}
-            aria-label={t.partners.nextAria}
-            className={`p-2.5 transition-colors ${
-              isRedSurface
-                ? 'text-white hover:text-white/80'
-                : 'text-[#B81118] hover:text-[#ED1B24]'
-            }`}
-          >
-            <ChevronRight className="w-4 h-4" aria-hidden="true" />
-          </button>
         </Reveal>
       </div>
 
@@ -208,60 +150,79 @@ export function WorldwidePartnersMarquee({
         <div
           className={
             isRedSurface
-              ? 'space-y-5 rounded-2xl bg-white text-[#2A1214] px-4 sm:px-6 py-5 sm:py-6 shadow-sm'
-              : 'space-y-6'
+              ? 'space-y-3 rounded-2xl bg-white text-[#2A1214] px-4 sm:px-6 py-4 sm:py-5 shadow-sm'
+              : 'space-y-4'
           }
         >
-        <div
-          ref={topTrackRef}
-          className="marquee-track relative overflow-x-auto overscroll-x-contain touch-pan-x touch-pan-y [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          <div className="flex gap-10 w-max animate-marquee-left">
-            {topRow.map((logo, idx) => (
-              <PartnerStreamItem
-                key={`top-a-${logo.id}-${idx}`}
-                logo={logo}
-                idx={idx % logos.length}
-                isRedSurface={false}
-              />
-            ))}
-            {topRow.map((logo, idx) => (
-              <div key={`top-b-${logo.id}-${idx}`} aria-hidden="true">
+          <div
+            ref={topTrackRef}
+            data-testid="marquee-track-top"
+            className="marquee-track relative overflow-x-auto overscroll-x-contain touch-pan-x touch-pan-y [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            <div className="flex items-center gap-8 sm:gap-10 w-max py-5 animate-marquee-left">
+              {topRow.map((logo, idx) => (
                 <PartnerStreamItem
+                  key={`top-a-${logo.id}-${idx}`}
                   logo={logo}
-                  idx={idx % logos.length}
-                  isRedSurface={false}
                 />
-              </div>
-            ))}
+              ))}
+              {topRow.map((logo, idx) => (
+                <div key={`top-b-${logo.id}-${idx}`} aria-hidden="true">
+                  <PartnerStreamItem logo={logo} isDuplicate />
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
 
-        <div
-          ref={bottomTrackRef}
-          className="marquee-track relative overflow-x-auto overscroll-x-contain touch-pan-x touch-pan-y [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          <div className="flex gap-10 w-max animate-marquee-right">
-            {bottomRow.map((logo, idx) => (
-              <PartnerStreamItem
-                key={`bot-a-${logo.id}-${idx}`}
-                logo={logo}
-                idx={idx % logos.length}
-                isRedSurface={false}
-              />
-            ))}
-            {bottomRow.map((logo, idx) => (
-              <div key={`bot-b-${logo.id}-${idx}`} aria-hidden="true">
-                <PartnerStreamItem
-                  logo={logo}
-                  idx={idx % logos.length}
-                  isRedSurface={false}
-                />
+          {bottomRow.length > 0 && (
+            <div
+              ref={bottomTrackRef}
+              data-testid="marquee-track-bottom"
+              className="marquee-track relative overflow-x-auto overscroll-x-contain touch-pan-x touch-pan-y [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              <div className="flex items-center gap-8 sm:gap-10 w-max py-5 animate-marquee-right">
+                {bottomRow.map((logo, idx) => (
+                  <PartnerStreamItem
+                    key={`bot-a-${logo.id}-${idx}`}
+                    logo={logo}
+                  />
+                ))}
+                {bottomRow.map((logo, idx) => (
+                  <div key={`bot-b-${logo.id}-${idx}`} aria-hidden="true">
+                    <PartnerStreamItem logo={logo} isDuplicate />
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          )}
         </div>
-        </div>
+      </Reveal>
+
+      <Reveal variant="slide-down" delayMs={120} className="mt-4 flex items-center justify-end gap-2">
+        <button
+          type="button"
+          onClick={() => handleShiftWindows('prev')}
+          aria-label={t.partners.prevAria}
+          className={`p-2.5 transition-colors ${
+            isRedSurface
+              ? 'text-white hover:text-white/80'
+              : 'text-[#B81118] hover:text-[#ED1B24]'
+          }`}
+        >
+          <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          onClick={() => handleShiftWindows('next')}
+          aria-label={t.partners.nextAria}
+          className={`p-2.5 transition-colors ${
+            isRedSurface
+              ? 'text-white hover:text-white/80'
+              : 'text-[#B81118] hover:text-[#ED1B24]'
+          }`}
+        >
+          <ChevronRight className="w-4 h-4" aria-hidden="true" />
+        </button>
       </Reveal>
     </div>
   );

@@ -22,11 +22,14 @@ import { EXECUTIVE_DIRECTOR_PORTRAIT, PAGE_HERO_IMAGES } from '../data/pageHeroe
 import { db } from '../lib/firebase';
 import {
   isSafeHttpOrLocalUrl,
+  sanitizeMultilineText,
   sanitizePlainText,
   sanitizeSiteSettings,
+  sanitizeSlug,
   sanitizeTestimonialRecord,
 } from '../lib/validation';
 import type {
+  ArticleCategory,
   ClientLogo,
   InsightArticle,
   PortfolioProject,
@@ -35,6 +38,19 @@ import type {
   TeamMember,
   TestimonialItem,
 } from '../types/cms';
+
+const VALID_ARTICLE_CATEGORIES: ReadonlySet<ArticleCategory> = new Set([
+  'Industry Articles',
+  'Marketing Insights',
+  'Creative Trends',
+  'Company Updates',
+  'Educational Content',
+]);
+
+function sanitizeArticleCategory(value: unknown): ArticleCategory {
+  const clean = sanitizePlainText(typeof value === 'string' ? value : '') as ArticleCategory;
+  return VALID_ARTICLE_CATEGORIES.has(clean) ? clean : 'Industry Articles';
+}
 
 interface CmsContextValue {
   settings: SiteSettings;
@@ -61,9 +77,15 @@ function sanitizeAssetUrl(url: string | undefined, fallback: string): string {
     trimmed !== OFFICIAL_BRAND_ASSETS.logoUrl &&
     trimmed !== OFFICIAL_BRAND_ASSETS.markUrl &&
     trimmed !== OFFICIAL_BRAND_ASSETS.aboutWhoWeAreUrl &&
+    trimmed !== PAGE_HERO_IMAGES.about &&
+    trimmed !== PAGE_HERO_IMAGES.aboutWhoWeAre &&
+    trimmed !== PAGE_HERO_IMAGES.work &&
     trimmed !== PAGE_HERO_IMAGES.insights &&
     trimmed !== PAGE_HERO_IMAGES.team &&
-    trimmed !== EXECUTIVE_DIRECTOR_PORTRAIT
+    trimmed !== PAGE_HERO_IMAGES.contact &&
+    trimmed !== EXECUTIVE_DIRECTOR_PORTRAIT &&
+    trimmed !== '/assets/aistudio/Exponential_Marketing_Booth_Engagement_9c7c3557.png' &&
+    !DEFAULT_CLIENT_LOGOS.some((logo) => logo.logoUrl === trimmed)
   ) {
     return fallback;
   }
@@ -158,7 +180,11 @@ export function CmsProvider({ children }: { children: React.ReactNode }) {
           remote.headquartersAddress === 'Casamia, Ngong Road, Kilimani, Nairobi, Kenya' ||
           remote.campusAddress === 'EMTC Campus, Off Naivasha Road, Nairobi, Kenya';
         if (!isLegacyPreProfileSeed) {
-          setSettings(sanitizeSiteSettings(remote, DEFAULT_SITE_SETTINGS));
+          const sanitized = sanitizeSiteSettings(remote, DEFAULT_SITE_SETTINGS);
+          if (sanitized.impactMetrics.brandsServed.value === '30') {
+            sanitized.impactMetrics.brandsServed.value = '30+';
+          }
+          setSettings(sanitized);
         }
       }
       if (!projectsSnap.empty) {
@@ -171,15 +197,26 @@ export function CmsProvider({ children }: { children: React.ReactNode }) {
             return {
               id: d.id,
               ...data,
+              slug: sanitizeSlug(data.slug || d.id),
               title: sanitizePlainText(data.title),
               clientName: sanitizePlainText(data.clientName),
               summary: sanitizePlainText(data.summary),
+              challenge: data.challenge ? sanitizePlainText(data.challenge) : '',
+              solution: data.solution ? sanitizePlainText(data.solution) : '',
+              deliverables: Array.isArray(data.deliverables)
+                ? data.deliverables.map((item) => sanitizePlainText(item)).filter(Boolean)
+                : [],
               imageUrl: sanitizeAssetUrl(data.imageUrl, fallback),
             };
           })
           .filter((p) => !p.isPlaceholder);
         if (loadedProjects.length > 0) {
-          setProjects(loadedProjects);
+          const loadedSlugs = new Set(loadedProjects.map((p) => p.slug));
+          const loadedIds = new Set(loadedProjects.map((p) => p.id));
+          const missingDefaults = DEFAULT_PORTFOLIO_PROJECTS.filter(
+            (project) => !loadedSlugs.has(project.slug) && !loadedIds.has(project.id)
+          );
+          setProjects([...loadedProjects, ...missingDefaults]);
         }
       }
       if (!servicesSnap.empty) {
@@ -190,6 +227,8 @@ export function CmsProvider({ children }: { children: React.ReactNode }) {
               id: d.id,
               ...data,
               title: normalizeLegacyServiceTitle(sanitizePlainText(data.title)),
+              problemSolved: sanitizePlainText(data.problemSolved || ''),
+              description: sanitizePlainText(data.description || ''),
             };
           })
           .sort((a, b) => a.order - b.order);
@@ -210,8 +249,15 @@ export function CmsProvider({ children }: { children: React.ReactNode }) {
             return {
               id: d.id,
               ...data,
+              slug: sanitizeSlug(data.slug || d.id),
+              category: sanitizeArticleCategory(data.category),
               title: sanitizePlainText(data.title),
               excerpt: sanitizePlainText(data.excerpt),
+              body: sanitizeMultilineText(data.body || ''),
+              authorName: sanitizePlainText(data.authorName || ''),
+              authorRole: sanitizePlainText(data.authorRole || ''),
+              publishedDate: sanitizePlainText(data.publishedDate || ''),
+              readTime: sanitizePlainText(data.readTime || ''),
               imageUrl: sanitizeAssetUrl(data.imageUrl, fallback),
             };
           })
@@ -232,8 +278,8 @@ export function CmsProvider({ children }: { children: React.ReactNode }) {
         const loadedLogos = logosSnap.docs
           .map((d) => {
             const data = d.data() as Omit<ClientLogo, 'id'>;
-            const fallback =
-              DEFAULT_CLIENT_LOGOS.find((l) => l.id === d.id)?.logoUrl || '';
+            const matchedDefault = DEFAULT_CLIENT_LOGOS.find((l) => l.id === d.id);
+            const fallback = matchedDefault?.logoUrl || '';
             return {
               id: d.id,
               ...data,
@@ -241,11 +287,16 @@ export function CmsProvider({ children }: { children: React.ReactNode }) {
               sector: sanitizePlainText(data.sector),
               region: data.region ? sanitizePlainText(data.region) : undefined,
               logoUrl: sanitizeAssetUrl(data.logoUrl, fallback),
+              darkBackground: data.darkBackground ?? matchedDefault?.darkBackground,
             };
           })
           .filter((l) => !l.isPlaceholder && Boolean(l.logoUrl));
         if (loadedLogos.length > 0) {
-          setClientLogos(loadedLogos);
+          const loadedIds = new Set(loadedLogos.map((l) => l.id));
+          const missingDefaults = DEFAULT_CLIENT_LOGOS.filter(
+            (logo) => !loadedIds.has(logo.id)
+          );
+          setClientLogos([...loadedLogos, ...missingDefaults]);
         }
       }
       if (!teamSnap.empty) {

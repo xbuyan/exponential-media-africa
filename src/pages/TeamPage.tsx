@@ -1,11 +1,13 @@
 import React from 'react';
 import { ArrowRight, User } from 'lucide-react';
+import { LandingHero } from '../components/LandingHero';
 import { OptimizedImage } from '../components/OptimizedImage';
 import { Reveal } from '../components/ScrollReveal';
 import { SeoHead } from '../components/SeoHead';
 import { useCms } from '../context/CmsContext';
 import { useLanguage } from '../context/LanguageContext';
-import { EXECUTIVE_DIRECTOR_PORTRAIT, PAGE_HERO_IMAGES } from '../data/pageHeroes';
+import { EXECUTIVE_DIRECTOR_PORTRAIT, PAGE_HERO_SEO } from '../data/pageHeroes';
+import { splitHeroHeadline } from '../lib/headline';
 
 interface TeamPageProps {
   onNavigate: (path: string) => void;
@@ -152,10 +154,7 @@ export function TeamPage({ onOpenInquiry }: TeamPageProps) {
     });
   });
 
-  const heroWords = t.team.heroTitle.trim().split(/\s+/);
-  const splitIdx = Math.max(1, heroWords.length - 1);
-  const heroLead = heroWords.slice(0, splitIdx).join(' ');
-  const heroAccent = heroWords.slice(splitIdx).join(' ');
+  const { lead: heroLead, accent: heroAccent } = splitHeroHeadline(t.team.heroTitle);
 
   return (
     <div>
@@ -163,71 +162,32 @@ export function TeamPage({ onOpenInquiry }: TeamPageProps) {
         title={t.seo.teamTitle}
         description={t.seo.teamDescription}
         path="/team"
-        imageUrl={PAGE_HERO_IMAGES.team}
-        imageAlt="Exponential Marketing Agency professional working in the Nairobi studio"
+        imageUrl={PAGE_HERO_SEO.team.url}
+        imageAlt={PAGE_HERO_SEO.team.alt}
+        imageWidth={PAGE_HERO_SEO.team.width}
+        imageHeight={PAGE_HERO_SEO.team.height}
         schemaType="AboutPage"
         breadcrumbName={t.team.heroTitle}
       />
 
-      <section className="relative bg-[#EFF1F4] text-[#141923] overflow-hidden border-b-4 border-[#B81118] min-h-[400px] sm:min-h-[470px] lg:min-h-[min(560px,calc(100svh-4.5rem))] flex items-end lg:items-center">
-        <div className="lg:hidden absolute inset-x-0 top-0 pointer-events-none select-none hero-media-enter bg-[#EFF1F4]">
-          <div className="relative w-full aspect-[16/9] min-h-[225px] max-h-[340px] overflow-hidden">
-            <OptimizedImage
-              src={PAGE_HERO_IMAGES.team}
-              alt="Exponential Marketing Agency professional working in the Nairobi studio"
-              priority
-              width={1672}
-              height={941}
-              containerClassName="absolute inset-0 w-full h-full"
-              className="block w-full h-full object-cover object-top"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#EFF1F4] via-[#EFF1F4]/88 via-36% to-transparent to-72%"
-            />
-          </div>
-        </div>
-
-        <div className="hidden lg:block absolute inset-0 pointer-events-none select-none hero-media-enter">
-          <OptimizedImage
-            src={PAGE_HERO_IMAGES.team}
-            alt="Exponential Marketing Agency professional working in the Nairobi studio"
-            priority
-            width={1672}
-            height={941}
-            containerClassName="absolute inset-0 w-full h-full"
-            className="block w-full h-full object-cover object-top"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#EFF1F4]/95 via-[#EAECEF]/82 via-36% to-transparent to-54%"
-          />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-44 pb-7 sm:pt-56 sm:pb-10 lg:py-20">
-          <div className="max-w-xl lg:max-w-none lg:w-[40%] xl:w-[38%]">
-            <h1 className="text-[2.25rem] sm:text-5xl lg:text-[4.25rem] xl:text-[4.65rem] font-display font-bold tracking-[-0.04em] leading-[0.98] [text-wrap:balance] mb-4 sm:mb-6">
-              <span className="hero-slide-left block text-[#141923]">{heroLead}</span>
-              {heroAccent && (
-                <span className="hero-slide-left-delay-1 block text-[#ED1B24]">{heroAccent}</span>
-              )}
-            </h1>
-            <p className="hero-slide-left-delay-2 text-sm sm:text-lg text-[#2A1214] leading-relaxed max-w-md mb-5 sm:mb-7">
-              {t.team.heroSubtitle}
-            </p>
-            <div className="hero-slide-left-delay-3">
-              <button
-                type="button"
-                onClick={onOpenInquiry}
-                className="inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 text-sm font-bold bg-[#ED1B24] hover:bg-[#B81118] text-white rounded-md transition-all duration-300 hover:-translate-y-0.5 whitespace-nowrap shadow-sm"
-              >
-                <span>{t.team.startProject}</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <LandingHero
+        imageUrl={PAGE_HERO_SEO.team.url}
+        imageAlt={PAGE_HERO_SEO.team.alt}
+        imageWidth={PAGE_HERO_SEO.team.width}
+        imageHeight={PAGE_HERO_SEO.team.height}
+        headlineLead={heroLead}
+        headlineAccent={heroAccent}
+        subtitle={t.team.heroSubtitle}
+      >
+        <button
+          type="button"
+          onClick={onOpenInquiry}
+          className="inline-flex items-center gap-2.5 px-6 sm:px-7 py-3 sm:py-3.5 text-sm font-bold bg-white hover:bg-white/90 text-[#9E0E15] rounded-md transition-all duration-300 hover:-translate-y-0.5 whitespace-nowrap shadow-sm"
+        >
+          <span>{t.team.startProject}</span>
+          <ArrowRight className="w-4 h-4" aria-hidden="true" />
+        </button>
+      </LandingHero>
 
       <section className="bg-[#B81118] text-white py-12 md:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

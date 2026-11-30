@@ -19,7 +19,35 @@ export function Navbar({ currentPath, onNavigate, onOpenInquiry }: NavbarProps) 
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const dropdownCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const drawerTouchStartRef = useRef<{ x: number; y: number } | null>(null);
+
+  const clearDropdownCloseTimer = () => {
+    if (dropdownCloseTimerRef.current !== null) {
+      clearTimeout(dropdownCloseTimerRef.current);
+      dropdownCloseTimerRef.current = null;
+    }
+  };
+
+  const openServicesDropdown = () => {
+    clearDropdownCloseTimer();
+    setServicesDropdownOpen(true);
+  };
+
+  const scheduleServicesDropdownClose = () => {
+    clearDropdownCloseTimer();
+    dropdownCloseTimerRef.current = setTimeout(() => {
+      setServicesDropdownOpen(false);
+    }, 140);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (dropdownCloseTimerRef.current !== null) {
+        clearTimeout(dropdownCloseTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -31,6 +59,7 @@ export function Navbar({ currentPath, onNavigate, onOpenInquiry }: NavbarProps) 
     const handlePointerOutside = (e: PointerEvent) => {
       const target = e.target as Node | null;
       if (dropdownRef.current && target && !dropdownRef.current.contains(target)) {
+        clearDropdownCloseTimer();
         setServicesDropdownOpen(false);
       }
       if (headerRef.current && target && !headerRef.current.contains(target)) {
@@ -40,6 +69,7 @@ export function Navbar({ currentPath, onNavigate, onOpenInquiry }: NavbarProps) 
     };
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        clearDropdownCloseTimer();
         setServicesDropdownOpen(false);
         setMobileServicesOpen(false);
         setMobileOpen(false);
@@ -54,6 +84,7 @@ export function Navbar({ currentPath, onNavigate, onOpenInquiry }: NavbarProps) 
   }, []);
 
   const handleLinkClick = (path: string) => {
+    clearDropdownCloseTimer();
     setMobileOpen(false);
     setServicesDropdownOpen(false);
     setMobileServicesOpen(false);
@@ -74,6 +105,7 @@ export function Navbar({ currentPath, onNavigate, onOpenInquiry }: NavbarProps) 
   return (
     <header
       ref={headerRef}
+      data-cursor-hidden="true"
       className={`sticky top-0 z-40 transition-colors duration-200 ${
         scrolled ? 'bg-white/95 backdrop-blur-md shadow-sm' : 'bg-white'
       }`}
@@ -124,13 +156,28 @@ export function Navbar({ currentPath, onNavigate, onOpenInquiry }: NavbarProps) 
             {t.nav.about}
           </a>
 
-          <div className="relative" ref={dropdownRef}>
+          <div
+            className="relative"
+            ref={dropdownRef}
+            onMouseEnter={openServicesDropdown}
+            onMouseLeave={scheduleServicesDropdownClose}
+            onBlur={(e) => {
+              const nextTarget = e.relatedTarget as Node | null;
+              if (dropdownRef.current && (!nextTarget || !dropdownRef.current.contains(nextTarget))) {
+                clearDropdownCloseTimer();
+                setServicesDropdownOpen(false);
+              }
+            }}
+          >
             <button
               type="button"
               aria-expanded={servicesDropdownOpen}
               aria-haspopup="true"
-              onClick={() => setServicesDropdownOpen((prev) => !prev)}
-              className={`inline-flex items-center gap-1 text-sm whitespace-nowrap shrink-0 transition-colors py-1 ${
+              onClick={() => {
+                clearDropdownCloseTimer();
+                setServicesDropdownOpen((prev) => !prev);
+              }}
+              className={`inline-flex items-center gap-1 text-sm whitespace-nowrap shrink-0 transition-colors py-2 ${
                 isActive('/services') || isActive('/ecosystem')
                   ? 'text-[#B81118] font-bold'
                   : 'text-[#2A1214] font-semibold hover:text-[#ED1B24]'
@@ -146,33 +193,35 @@ export function Navbar({ currentPath, onNavigate, onOpenInquiry }: NavbarProps) 
             </button>
 
             {servicesDropdownOpen && (
-              <div
-                role="menu"
-                aria-label={t.home.sixCoreServicesHeading}
-                className="absolute left-0 top-full mt-3 w-72 bg-white rounded-xl p-2 shadow-xl ring-1 ring-black/5"
-              >
-                <div className="space-y-0.5">
-                  {CORE_SERVICE_ROUTES.map((service) => {
-                    const servicePath = `/services/${service.slug}`;
-                    return (
-                      <a
-                        key={service.slug}
-                        href={servicePath}
-                        role="menuitem"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          handleLinkClick(servicePath);
-                        }}
-                        className={`block px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
-                          currentPath === servicePath
-                            ? 'bg-[#FAF5F5] text-[#B81118]'
-                            : 'text-[#2A1214] hover:bg-[#FAF5F5] hover:text-[#B81118]'
-                        }`}
-                      >
-                        {localizeServiceBySlug(service.slug, service.title)}
-                      </a>
-                    );
-                  })}
+              <div className="absolute left-0 top-full pt-3 w-72 z-50">
+                <div
+                  role="menu"
+                  aria-label={t.home.sixCoreServicesHeading}
+                  className="bg-white rounded-xl p-2 shadow-xl ring-1 ring-black/5"
+                >
+                  <div className="space-y-0.5">
+                    {CORE_SERVICE_ROUTES.map((service) => {
+                      const servicePath = `/services/${service.slug}`;
+                      return (
+                        <a
+                          key={service.slug}
+                          href={servicePath}
+                          role="menuitem"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            handleLinkClick(servicePath);
+                          }}
+                          className={`block px-3.5 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
+                            currentPath === servicePath
+                              ? 'bg-[#FAF5F5] text-[#B81118]'
+                              : 'text-[#2A1214] hover:bg-[#FAF5F5] hover:text-[#B81118]'
+                          }`}
+                        >
+                          {localizeServiceBySlug(service.slug, service.title)}
+                        </a>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             )}

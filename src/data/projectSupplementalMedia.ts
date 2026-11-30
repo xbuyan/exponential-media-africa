@@ -38,7 +38,7 @@ export const PROJECT_SUPPLEMENTAL_MEDIA: Record<string, SupplementalEntry> = {
   },
   'pepsi-kenya-market-entry-influencer-campaign': {
     market: 'Kenya (National Rollout)',
-    creators: ['Kenyan Food & Lifestyle Creators', 'Digital Youth Culture Voices'],
+    creators: ['Holy Dave', 'Wapendwa Muziki', 'Kenyan Food & Lifestyle Creators'],
     gallery: [
       {
         imageUrl: '/assets/profile/work/pepsi-kenya-entry.jpg',
@@ -54,7 +54,7 @@ export const PROJECT_SUPPLEMENTAL_MEDIA: Record<string, SupplementalEntry> = {
   },
   'ocean-basket-westgate-influencer-engagement': {
     market: 'Westgate Mall, Nairobi, Kenya',
-    creators: ['Royal Vee', 'Cera Imani', 'Nimrat Channa', 'Nadia Albana'],
+    creators: ['Cera Imani', 'Watts Family', 'Nadia Albana', 'Royal Vee', 'Nimrat Channa'],
     gallery: [
       {
         imageUrl: '/assets/profile/work/ocean-basket-westgate.jpg',
@@ -64,13 +64,13 @@ export const PROJECT_SUPPLEMENTAL_MEDIA: Record<string, SupplementalEntry> = {
       {
         imageUrl: '/assets/profile/work/ocean-basket-creators.jpg',
         caption:
-          'Creator partners: Royal Vee, Cera Imani, Nimrat Channa & Nadia Albana producing in-venue dining reels.',
+          'Creator partners: Cera Imani, Watts Family, Nadia Albana, Royal Vee & Nimrat Channa producing in-venue dining reels.',
       },
     ],
   },
   'grill-shack-lifestyle-food-influencer-campaigns': {
     market: 'Nairobi, Kenya',
-    creators: ['Sue Owino', 'Rita Kimwemwe', 'Leilah Watts', 'Naomi Kuria'],
+    creators: ['Shawwry of Food', 'Sue Owino', 'Rita Kimwemwe', 'Leilah Watts', 'Naomi Kuria'],
     gallery: [
       {
         imageUrl: '/assets/profile/work/grill-shack-dining.jpg',
@@ -80,13 +80,13 @@ export const PROJECT_SUPPLEMENTAL_MEDIA: Record<string, SupplementalEntry> = {
       {
         imageUrl: '/assets/profile/work/grill-shack-creators.jpg',
         caption:
-          'Lifestyle & culinary creators: Sue Owino, Rita Kimwemwe, Leilah Watts & Naomi Kuria.',
+          'Lifestyle & culinary creators: Shawwry of Food, Sue Owino, Rita Kimwemwe, Leilah Watts & Naomi Kuria.',
       },
     ],
   },
   'marhaba-stop-and-shop-shell-select-retail-campaigns': {
     market: 'Kenya',
-    creators: ['Krisbabyy', 'Joy Mwendwa', 'Flossy Trukid', 'Malu'],
+    creators: ['Krisbabby', 'Nduta Mwega', "It's Malu", 'Joy Mwendwa', 'Flossy Trukid'],
     gallery: [
       {
         imageUrl: '/assets/profile/work/retail-select-marhaba.jpg',
@@ -96,7 +96,7 @@ export const PROJECT_SUPPLEMENTAL_MEDIA: Record<string, SupplementalEntry> = {
       {
         imageUrl: '/assets/profile/work/retail-select-creators.jpg',
         caption:
-          'Campaign creators Krisbabyy, Joy Mwendwa, Flossy Trukid & Malu demonstrating in-store savings.',
+          "Campaign creators Krisbabby, Nduta Mwega, It's Malu, Joy Mwendwa & Flossy Trukid demonstrating in-store savings.",
       },
     ],
   },
@@ -158,7 +158,7 @@ export const PROJECT_SUPPLEMENTAL_MEDIA: Record<string, SupplementalEntry> = {
     market: 'GTC Mall (Nairobi) & Basic 58 (Nakuru), Kenya',
     gallery: [
       {
-        imageUrl: '/assets/profile/work/pizza-galitos-gtc-mall.jpg',
+        imageUrl: '/assets/profile/work/events/pizza-chicken-inn-storefront.jpg',
         caption: "Pizza Inn & Galito's joint GTC Mall opening activation in Westlands, Nairobi.",
       },
       {
@@ -199,6 +199,14 @@ export const PROJECT_SUPPLEMENTAL_MEDIA: Record<string, SupplementalEntry> = {
         imageUrl: '/assets/profile/work/promotional-posts-grid.jpg',
         caption: 'Multi-format digital campaign cuts adapted for Instagram, TikTok, and paid placements.',
       },
+      {
+        imageUrl: '/assets/profile/work/events/junction-mall-143.jpg',
+        caption: 'On-location filming and creator production capture during consumer activations.',
+      },
+      {
+        imageUrl: '/assets/profile/work/events/junction-mall-194.jpg',
+        caption: 'Short-form video production framing built for TikTok and Instagram Reels distribution.',
+      },
     ],
   },
   'digital-paperboy-and-schoolbooks-identity-systems': {
@@ -224,6 +232,54 @@ export const PROJECT_SUPPLEMENTAL_MEDIA: Record<string, SupplementalEntry> = {
       {
         imageUrl: '/assets/profile/work/styroplast-social-showcase.jpg',
         caption: 'B2B and distributor social feed architecture created for Styroplast Group.',
+      },
+    ],
+  },
+  'simbisa-qsr-influencer-campaigns': {
+    market: 'Nairobi & Nationwide, Kenya',
+    creators: [
+      'Holy Dave (Pizza Inn)',
+      'Rhoda Mboya (Chicken Inn)',
+      'Nduta Mwega (Chicken Inn)',
+      "Zakiah Salim (Galito's)",
+      "Hellen Sein (Galito's)",
+      "Laura Nani (Galito's)",
+      'Shanice Wanjira (Creamy Inn)',
+      "Ikoh Roz (Baker's Inn)",
+    ],
+    gallery: [
+      {
+        imageUrl: '/assets/profile/work/events/pizza-chicken-inn-storefront.jpg',
+        caption: 'Storefront and dining showcase backing Pizza Inn and Chicken Inn influencer collaborations.',
+      },
+      {
+        imageUrl: '/assets/profile/work/galitos-sauce-sampling-1.jpg',
+        caption: "Galito's creator tasting and menu highlight production across Kenya.",
+      },
+      {
+        imageUrl: '/assets/profile/work/events/chicken-inn-lucky-summer-16.jpg',
+        caption: 'Seasonal Chicken Inn creator campaign and store engagement.',
+      },
+      {
+        imageUrl: '/assets/profile/work/events/pizza-chicken-inn-basic58.jpg',
+        caption: 'Multi-brand QSR retail experience pairing live storefront appeal with social creators.',
+      },
+    ],
+  },
+  'qsr-and-merican-social-media-management': {
+    market: 'Kenya & East Africa',
+    gallery: [
+      {
+        imageUrl: '/assets/profile/work/promotional-posts-grid.jpg',
+        caption: 'Visual social media publishing system for Merican Limited and flagship consumer brands.',
+      },
+      {
+        imageUrl: '/assets/profile/work/events/pizza-chicken-inn-interior.jpg',
+        caption: 'In-store QSR content fueling daily TikTok storytelling for @pizzainn_ke and @chickeninn_ke.',
+      },
+      {
+        imageUrl: '/assets/profile/work/events/galitos-narok-101.jpg',
+        caption: "Always-on community engagement and short-form storytelling for @galitos_kenya on TikTok.",
       },
     ],
   },

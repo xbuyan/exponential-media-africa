@@ -3,9 +3,10 @@ import { ArrowRight, ChevronDown } from 'lucide-react';
 import { HeroBackdrop } from '../components/HeroBackdrop';
 import { Reveal } from '../components/ScrollReveal';
 import { SeoHead } from '../components/SeoHead';
+import { SplitHeadline } from '../components/SplitHeadline';
 import { useLanguage } from '../context/LanguageContext';
 import { FAQ_CATEGORIES, FAQ_ITEMS, type FaqCategoryId } from '../data/faqData';
-import { PAGE_HERO_IMAGES } from '../data/pageHeroes';
+import { PAGE_HERO_SEO } from '../data/pageHeroes';
 
 interface FaqPageProps {
   onNavigate: (path: string) => void;
@@ -30,30 +31,43 @@ export function FaqPage({ onNavigate, onOpenInquiry }: FaqPageProps) {
     );
   };
 
+  const faqJsonLdItems = useMemo(
+    () =>
+      FAQ_ITEMS.map((item) => ({
+        question: isSw ? item.questionSw : item.questionEn,
+        answer: isSw ? item.answerSw : item.answerEn,
+      })),
+    [isSw]
+  );
+
   return (
     <div>
       <SeoHead
         title={t.seo.faqTitle}
         description={t.seo.faqDescription}
         path="/faq"
-        imageUrl={PAGE_HERO_IMAGES.services}
-        imageAlt="Exponential Marketing Agency frequently asked questions"
+        keywords={
+          isSw
+            ? 'maswali mara kwa mara, shirika la masoko Nairobi Kenya, usimamizi wa mitandao, uundaji wa maudhui, washawishi, ununuzi wa matangazo, uhamasishaji wa chapa, usanifu wa taswira'
+            : 'Exponential Marketing Agency FAQ, Social Media Management Kenya, Content Creation Marketing Nairobi, Influencer Marketing Kenya, Media Buying, Brand Activation, Visual Design'
+        }
+        imageUrl={PAGE_HERO_SEO.services.url}
+        imageAlt={PAGE_HERO_SEO.services.alt}
+        imageWidth={PAGE_HERO_SEO.services.width}
+        imageHeight={PAGE_HERO_SEO.services.height}
         schemaType="FAQPage"
         breadcrumbName={t.footer.exploreLinks.faq}
-        faqItems={FAQ_ITEMS.map((item) => ({
-          question: isSw ? item.questionSw : item.questionEn,
-          answer: isSw ? item.answerSw : item.answerEn,
-        }))}
+        faqItems={faqJsonLdItems}
       />
 
       <section className="relative min-h-[min(580px,calc(100svh-4.5rem))] flex items-end bg-[#9E0E15] overflow-hidden border-b border-white/15">
         <HeroBackdrop
-          imageUrl={PAGE_HERO_IMAGES.services}
-          alt="Exponential Marketing Agency Nairobi strategy and FAQ"
+          imageUrl={PAGE_HERO_SEO.services.url}
+          alt={PAGE_HERO_SEO.services.alt}
         />
         <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-12 sm:pb-16 lg:pb-24">
-          <h1 className="hero-slide-left text-[2.65rem] sm:text-6xl lg:text-[5.25rem] font-display font-bold tracking-[-0.04em] leading-[0.98] text-white max-w-5xl [text-wrap:balance] mb-6 sm:mb-7">
-            {t.faq.heroTitle}
+          <h1 className="hero-slide-left text-[2.65rem] sm:text-6xl lg:text-[5.25rem] font-display font-bold tracking-[-0.04em] leading-[0.98] max-w-5xl [text-wrap:balance] mb-6 sm:mb-7">
+            <SplitHeadline text={t.faq.heroTitle} />
           </h1>
           <p className="hero-slide-down-delay-1 text-base sm:text-lg text-white leading-relaxed max-w-2xl">
             {t.faq.heroSubtitle}

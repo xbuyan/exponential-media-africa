@@ -25,6 +25,19 @@ test('a fatal error is logged, the server is closed, and the process exits non-z
   assert.equal(h.logs[0].fields.kind, 'unhandledRejection');
 });
 
+test('a logger failure cannot prevent fatal shutdown', () => {
+  const exits: number[] = [];
+  const handler = createFatalErrorHandler({
+    closeServer: (done) => done(),
+    log: () => { throw new Error('logger unavailable'); },
+    exit: (code) => exits.push(code),
+    drainMs: 50,
+  });
+
+  handler('uncaughtException', new Error('fatal'));
+  assert.deepEqual(exits, [1]);
+});
+
 test('if draining stalls, the process still exits non-zero after the drain limit', async () => {
   const h = harness({ drainMs: 30, closeServer: () => {} });
   h.handler('uncaughtException', new Error('stuck'));

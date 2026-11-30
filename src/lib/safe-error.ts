@@ -77,3 +77,76 @@ export function safeErrorHttpStatus(error: unknown): number | undefined {
   }
   return undefined;
 }
+
+
+const SAFE_STACK_IDENTIFIER_PATTERN = /^[A-Za-z_$][A-Za-z0-9_$]{0,59}$/;
+const MAX_BOUNDARY_COMPONENTS = 10;
+const MAX_BOUNDARY_FRAMES = 6;
+
+function namesFromBoundaryStack(
+  stack: unknown,
+  pattern: RegExp,
+  max: number,
+): string[] {
+  if (typeof stack !== 'string') return [];
+
+  const names: string[] = [];
+  for (const line of stack.split('\n')) {
+    const match = pattern.exec(line);
+    if (match && SAFE_STACK_IDENTIFIER_PATTERN.test(match[1])) {
+      names.push(match[1]);
+    }
+    if (names.length >= max) break;
+  }
+  return names;
+}
+
+/** Component names only; never returns component file paths or URLs. */
+export function safeComponentChain(
+  componentStack: string | null | undefined,
+): string[] {
+  return namesFromBoundaryStack(
+    componentStack,
+    /^\s*at\s+([^\s(]+)/,
+    MAX_BOUNDARY_COMPONENTS,
+  );
+}
+
+/** Function names only; never returns error messages, paths, or URLs. */
+export function safeFrameNames(stack: string | null | undefined): string[] {
+  return namesFromBoundaryStack(
+    stack,
+    /^\s*at\s+(?:async\s+)?([^\s(]+)/,
+    MAX_BOUNDARY_FRAMES,
+  );
+}
+
+/** A structured boundary report that excludes free-form error content. */
+export function describeBoundaryError(
+  error: unknown,
+  componentStack?: string | null,
+): string {
+  const stackResult = readPropertySafely(error, 'stack');
+  const stack = stackResult.ok && typeof stackResult.value === 'string'
+    ? stackResult.value
+    : undefined;
+
+  return JSON.stringify({
+    event: 'app_boundary_error',
+    errorName: safeErrorName(error),
+    code: safeErrorCode(error),
+    frames: safeFrameNames(stack),
+    components: safeComponentChain(componentStack),
+  });
+}
+
+/** Sends one sanitized string to console.error; never passes raw error objects. */
+export function reportBoundaryError(
+  error: unknown,
+  componentStack?: string | null,
+): void {
+  console.error(
+    'Application boundary caught error:',
+    describeBoundaryError(error, componentStack),
+  );
+}

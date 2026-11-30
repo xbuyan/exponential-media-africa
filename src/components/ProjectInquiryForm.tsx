@@ -10,7 +10,12 @@ import {
   toggleSubServiceSelection,
   type DivisionId,
 } from '../lib/inquiryServices';
-import { INQUIRY_REFERENCE_PATTERN, projectInquirySchema, sanitizeMailtoHref } from '../lib/validation';
+import {
+  INQUIRY_REFERENCE_PATTERN,
+  projectInquirySchema,
+  sanitizeInquiryInput,
+  sanitizeMailtoHref,
+} from '../lib/validation';
 
 interface ProjectInquiryFormProps {
   preselectedService?: string;
@@ -195,7 +200,14 @@ export function ProjectInquiryForm({
       return;
     }
 
-    const fingerprint = JSON.stringify(candidate);
+    const sanitizedCandidate = sanitizeInquiryInput(parsed.data);
+    const sanitizedParsed = projectInquirySchema.safeParse(sanitizedCandidate);
+    if (!sanitizedParsed.success) {
+      setErrorMsg(sanitizedParsed.error.issues[0]?.message || 'Please check all required fields.');
+      return;
+    }
+
+    const fingerprint = JSON.stringify(sanitizedCandidate);
     setSubmitting(true);
     let timeoutId: number | undefined;
     try {
@@ -211,7 +223,7 @@ export function ProjectInquiryForm({
           'Content-Type': 'application/json',
           'Idempotency-Key': idempotencyKey,
         },
-        body: JSON.stringify(candidate),
+        body: JSON.stringify(sanitizedCandidate),
         signal: controller.signal,
       });
       const result: unknown = await response.json().catch(() => null);

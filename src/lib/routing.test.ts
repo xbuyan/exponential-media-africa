@@ -65,5 +65,49 @@ test('vercel.json configures SPA rewrites without capturing routes or static ass
   assert.equal(sourceRegex.test('/work/cinnamon-energies-complete-brand-identity'), true);
   assert.equal(sourceRegex.test('/about'), true);
   assert.equal(sourceRegex.test('/api/health'), false);
+  assert.equal(sourceRegex.test('/api/insights/research'), false);
   assert.equal(sourceRegex.test('/assets/profile/work/toyworld-social-showcase.jpg'), false);
+});
+
+test('Vercel serverless API routes exist and return JSON Web Responses', async () => {
+  const { GET: getHealth } = await import('../../api/health.ts');
+  const healthRes = getHealth();
+  assert.equal(healthRes.status, 200);
+  assert.match(healthRes.headers.get('content-type') || '', /application\/json/i);
+  const healthBody = (await healthRes.json()) as { status: string };
+  assert.equal(healthBody.status, 'ok');
+
+  const { GET: getMapsConfig } = await import('../../api/maps/config.ts');
+  const mapsRes = getMapsConfig();
+  assert.equal(mapsRes.status, 200);
+  assert.match(mapsRes.headers.get('content-type') || '', /application\/json/i);
+
+  const { POST: postResearch } = await import('../../api/insights/research.ts');
+  const shortReq = new Request('https://example.com/api/insights/research', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query: 'ab' }),
+  });
+  const shortRes = await postResearch(shortReq);
+  assert.equal(shortRes.status, 400);
+  const shortBody = (await shortRes.json()) as { error: string };
+  assert.ok(shortBody.error.length > 0);
+
+  const operatorReq = new Request('https://example.com/api/insights/research', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query: { $ne: '' } }),
+  });
+  const operatorRes = await postResearch(operatorReq);
+  assert.equal(operatorRes.status, 400);
+  const operatorBody = (await operatorRes.json()) as { error: string };
+  assert.match(operatorBody.error, /disallowed/i);
+
+  const protoReq = new Request('https://example.com/api/insights/research', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: '{"__proto__":{"admin":true},"query":"Kenya social media"}',
+  });
+  const protoRes = await postResearch(protoReq);
+  assert.equal(protoRes.status, 400);
 });

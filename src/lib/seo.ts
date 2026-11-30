@@ -2,10 +2,6 @@ import { sanitizePlainText } from './validation.ts';
 
 export const SITE_NAME = 'Exponential Marketing Agency';
 
-/**
- * Formats a concise, unique document title (typically 40-65 chars)
- * without duplicating the agency brand suffix.
- */
 export function formatSeoTitle(pageTitle: string, brandSuffix = SITE_NAME): string {
   const clean = sanitizePlainText(pageTitle).replace(/\s+/g, ' ').trim();
   if (!clean) return brandSuffix;
@@ -20,10 +16,6 @@ export function formatSeoTitle(pageTitle: string, brandSuffix = SITE_NAME): stri
   return `${clean.slice(0, maxPrefix).trimEnd()}… — EMA`;
 }
 
-/**
- * Normalizes a meta description to an SEO-friendly 120-160 char summary
- * clipped cleanly at a word boundary when needed.
- */
 export function formatSeoDescription(rawDescription: string, fallback = ''): string {
   const clean = sanitizePlainText(rawDescription || fallback)
     .replace(/\s+/g, ' ')
@@ -34,4 +26,61 @@ export function formatSeoDescription(rawDescription: string, fallback = ''): str
   const lastSpace = sliced.lastIndexOf(' ');
   const clipped = lastSpace > 100 ? sliced.slice(0, lastSpace) : sliced;
   return `${clipped.replace(/[,:;.\s-]+$/, '')}.`;
+}
+
+export interface FaqJsonLdItem {
+  question: string;
+  answer: string;
+}
+
+export interface BuildFaqPageJsonLdInput {
+  name: string;
+  description: string;
+  url: string;
+  inLanguage: string;
+  siteUrl: string;
+  siteName?: string;
+  image?: Record<string, unknown>;
+  items: FaqJsonLdItem[];
+}
+
+export function buildFaqPageJsonLd({
+  name,
+  description,
+  url,
+  inLanguage,
+  siteUrl,
+  siteName = SITE_NAME,
+  image,
+  items,
+}: BuildFaqPageJsonLdInput) {
+  const sanitizedItems = items
+    .map((item) => ({
+      question: sanitizePlainText(item.question).replace(/\s+/g, ' ').trim(),
+      answer: sanitizePlainText(item.answer).replace(/\s+/g, ' ').trim(),
+    }))
+    .filter((item) => item.question.length > 0 && item.answer.length > 0);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    name: sanitizePlainText(name).replace(/\s+/g, ' ').trim(),
+    description: sanitizePlainText(description).replace(/\s+/g, ' ').trim(),
+    url,
+    inLanguage,
+    ...(image ? { image, primaryImageOfPage: image } : {}),
+    isPartOf: {
+      '@type': 'WebSite',
+      name: siteName,
+      url: siteUrl,
+    },
+    mainEntity: sanitizedItems.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
 }

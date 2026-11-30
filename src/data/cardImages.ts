@@ -4,7 +4,11 @@ const PROJECT_CARD_IMAGES: Record<string, string> = {
   'galitos-launch-sauce-sampling-activations':
     '/assets/profile/work/events/galitos-narok-58.jpg',
   'chicken-inn-retail-events-mall-activations':
-    '/assets/profile/work/events/chicken-inn-lucky-summer-242.jpg',
+    '/assets/profile/work/events/chicken-inn-dsc00365.jpg',
+  'pizza-inn-galitos-gtc-mall-nakuru-launches':
+    '/assets/profile/work/events/pizza-chicken-inn-basic58.jpg',
+  'kcb-corporate-event-management':
+    '/assets/profile/work/events/kcb-event-registration.jpg',
 };
 
 const ARTICLE_CARD_IMAGES: Record<string, string> = {

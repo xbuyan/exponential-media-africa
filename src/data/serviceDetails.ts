@@ -14,6 +14,7 @@ export interface ServiceDetailRecord {
   division: DivisionId;
   tagline: string;
   heroImageUrl: string;
+  heroImageAlt: string;
   heroSummary: string;
   extendedOverview: string[];
   strategicValue: Array<{
@@ -32,7 +33,9 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailRecord> = {
     title: 'Social Media Management',
     division: 'marketing',
     tagline: 'Always Present. Consistent Brand Voice.',
-    heroImageUrl: '/assets/profile/service-heroes/social-media-growth-in-action.png',
+    heroImageUrl: '/assets/profile/service-heroes/social-media-growth-in-action-clean.jpg',
+    heroImageAlt:
+      'Exponential Marketing Agency social media manager in a red blazer reviewing Facebook, Instagram, LinkedIn, YouTube, TikTok, and X audience growth on a laptop in Nairobi',
     heroSummary:
       'End-to-end social strategy, daily content calendars, community moderation, and platform growth across Meta (Instagram & Facebook), TikTok, and LinkedIn.',
     extendedOverview: [
@@ -127,7 +130,9 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailRecord> = {
     title: 'Content Creation & Marketing',
     division: 'estudios',
     tagline: 'Stories That Build Brands & Drive Action.',
-    heroImageUrl: '/assets/profile/service-heroes/content-creation-marketing-studio.png',
+    heroImageUrl: '/assets/profile/service-heroes/content-creation-marketing-studio-clean.jpg',
+    heroImageAlt:
+      'Exponential Marketing Agency creative director filming a commercial video with a DSLR camera, ring light, laptop, and content strategy whiteboard in our Nairobi studio',
     heroSummary:
       'End-to-end concept development, copywriting, commercial photography, videography, motion graphics, and distribution planning built for digital campaigns.',
     extendedOverview: [
@@ -137,7 +142,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailRecord> = {
     ],
     strategicValue: [
       {
-        title: 'Concept-to-Cut Accountability',
+        title: 'Concept-To-Cut Accountability',
         detail:
           'One team guides creative direction, scripting, casting, shooting, sound design, and final export formatting across all aspect ratios.',
       },
@@ -152,7 +157,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailRecord> = {
           'Every production day yields modular 16:9, 4:5, and 9:16 deliverables plus hero stills so campaigns sustain weeks of fresh publishing.',
       },
       {
-        title: 'Storytelling Aligned to Distribution',
+        title: 'Storytelling Aligned To Distribution',
         detail:
           'Scripts, hooks, and visual pacing are structured specifically for organic retention, paid ad thumb-stop rates, and landing page conversion.',
       },
@@ -223,6 +228,8 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailRecord> = {
     division: 'marketing',
     tagline: 'Trusted Creator Voices That Move Markets.',
     heroImageUrl: '/assets/profile/service-heroes/influencer-marketing-growth-studio.png',
+    heroImageAlt:
+      'Exponential Marketing Agency creator partnerships lead filming a vertical campaign reel with a smartphone and ring light alongside rising social reach metrics',
     heroSummary:
       'Strategic creator sourcing, audience vetting, campaign scripting, contract negotiation, on-site content coordination, and ROI tracking across East Africa.',
     extendedOverview: [
@@ -242,7 +249,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailRecord> = {
           'Creators receive clear brand messaging, visual do’s and don’ts, and call-to-actions while preserving the authentic voice their followers trust.',
       },
       {
-        title: 'End-to-End Contract & Logistics Management',
+        title: 'End-To-End Contract & Logistics Management',
         detail:
           'We handle rate negotiation, deliverables timelines, restaurant or store visits, product seeding, and compliance sign-offs.',
       },
@@ -317,7 +324,9 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailRecord> = {
     title: 'Media Buying',
     division: 'marketing',
     tagline: 'Targeted Reach. Disciplined Ad Spend.',
-    heroImageUrl: '/assets/profile/service-heroes/media-buying-success-dashboard.png',
+    heroImageUrl: '/assets/profile/service-heroes/media-buying-success-dashboard-clean.jpg',
+    heroImageAlt:
+      'Exponential Marketing Agency media buyer reviewing paid campaign ROI growth charts across Google Ads, Meta, YouTube, and X beside a laptop in Nairobi',
     heroSummary:
       'Data-informed paid media planning, audience segmentation, cross-channel ad placement, budget pacing, and continuous optimization built to maximize return on ad spend.',
     extendedOverview: [
@@ -402,7 +411,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailRecord> = {
     metricsTracked: [
       'Cost Per Click (CPC) & CTR',
       'Cost Per Lead / Inquiry (CPL)',
-      'Return on Ad Spend (ROAS)',
+      'Return On Ad Spend (ROAS)',
       'Frequency & Geo-Reach Coverage',
     ],
   },
@@ -411,8 +420,10 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailRecord> = {
     slug: 'brand-activation',
     title: 'Brand Activation',
     division: 'emtc',
-    tagline: 'Bringing Brands to Life in Real Consumer Spaces.',
-    heroImageUrl: '/assets/profile/service-heroes/exponential-brand-activation-giveaway.png',
+    tagline: 'Bringing Brands To Life In Real Consumer Spaces.',
+    heroImageUrl: '/assets/aistudio/Exponential_Marketing_Booth_Engagement_9c7c3557.png',
+    heroImageAlt:
+      'Exponential Marketing Agency brand ambassador presenting a branded promotional bag beside an interactive spin-the-wheel activation booth during a live Kenyan consumer event',
     heroSummary:
       'High-energy store opening roadshows, in-mall consumer experiences, product sampling tours, trained brand ambassadors, and corporate event execution across Kenya.',
     extendedOverview: [
@@ -508,6 +519,8 @@ export const SERVICE_DETAILS: Record<string, ServiceDetailRecord> = {
     division: 'creative',
     tagline: 'Bold Design. Memorable Brand Systems.',
     heroImageUrl: '/assets/profile/service-heroes/creative-studio-branding-workspace.png',
+    heroImageAlt:
+      'Exponential Marketing Agency visual designer illustrating brand identity guidelines on a pen display surrounded by Pantone color swatch fans and typography boards in Nairobi',
     heroSummary:
       'Distinctive logo creation, complete brand identity guidelines, corporate profiles, packaging, exhibition signage, and digital promotional graphics built to command attention.',
     extendedOverview: [

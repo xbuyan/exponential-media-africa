@@ -10,7 +10,6 @@ import {
 } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
-// Local emulator runs point at demo services; production uses the configured project.
 const useEmulators = import.meta.env.VITE_FIREBASE_USE_EMULATORS === 'true';
 const projectId = import.meta.env.VITE_FIREBASE_PROJECT_ID || firebaseConfig.projectId;
 const firestoreDatabaseId = import.meta.env.VITE_FIREBASE_DATABASE_ID || firebaseConfig.firestoreDatabaseId;
