@@ -69,23 +69,29 @@ export function createSameOriginApiGuard(isProduction: boolean): RequestHandler 
     }
     try {
       const parsedOrigin = new URL(origin);
+      const normalizedOrigin = parsedOrigin.origin.toLowerCase();
       const originHost = parsedOrigin.host.toLowerCase();
       const reqHost = (req.get('host') || '').toLowerCase();
-      let appHost = '';
-      if (process.env.APP_URL) {
+      const configuredOrigins = [
+        process.env.APP_URL,
+        ...(process.env.ALLOWED_ORIGINS || '').split(','),
+      ].flatMap((value) => {
+        if (!value?.trim()) return [];
         try {
-          appHost = new URL(process.env.APP_URL).host.toLowerCase();
+          const parsed = new URL(value.trim());
+          if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return [];
+          return [parsed.origin.toLowerCase()];
         } catch {
-          appHost = '';
+          return [];
         }
-      }
+      });
       const allowLocalDevOrigin =
         !isProduction &&
         (originHost.startsWith('localhost:') || originHost.startsWith('127.0.0.1:'));
 
       if (
         (reqHost && originHost === reqHost) ||
-        (appHost && originHost === appHost) ||
+        configuredOrigins.includes(normalizedOrigin) ||
         allowLocalDevOrigin
       ) {
         return next();
