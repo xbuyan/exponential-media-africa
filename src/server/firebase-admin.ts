@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import type { Request, RequestHandler } from 'express';
 import { describeError, logEvent } from '../lib/log.ts';
 import { createReadinessGate } from '../lib/runtime-readiness.ts';
@@ -12,9 +11,7 @@ import {
   type VerifiedPrincipal,
 } from '../lib/admin-auth.ts';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const projectRoot = path.resolve(__dirname, '../..');
+const projectRoot = process.cwd();
 
 const firebaseConfig = JSON.parse(
   fs.readFileSync(path.join(projectRoot, 'firebase-applet-config.json'), 'utf8')
