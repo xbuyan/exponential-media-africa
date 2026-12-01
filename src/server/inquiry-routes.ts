@@ -6,12 +6,22 @@ import { createRateLimiter } from '../lib/server-security.ts';
 import { projectInquirySchema, sanitizeInquiryInput } from '../lib/validation.ts';
 import { getInquiryStore } from './firebase-admin.ts';
 import { logEvent } from '../lib/log.ts';
+import { sendInquiryNotificationEmail } from '../lib/inquiry-email.ts';
 
 const INQUIRY_IDEMPOTENCY_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 const inquiryPayloadSchema = projectInquirySchema.strict();
 const idempotencyHeaderSchema = z.string().uuid();
 
-export function createInquiryRouter(): express.Router {
+type InquiryRouterDependencies = {
+  getInquiryStore?: typeof getInquiryStore;
+  sendInquiryNotificationEmail?: typeof sendInquiryNotificationEmail;
+};
+
+export function createInquiryRouter(
+  dependencies: InquiryRouterDependencies = {},
+): express.Router {
+  const resolveInquiryStore = dependencies.getInquiryStore ?? getInquiryStore;
+  const sendNotification = dependencies.sendInquiryNotificationEmail ?? sendInquiryNotificationEmail;
   const router = express.Router();
 
   router.post(
@@ -62,7 +72,7 @@ export function createInquiryRouter(): express.Router {
         inquiryStatus: 'new' as const,
       };
 
-      const store = await getInquiryStore();
+      const store = await resolveInquiryStore();
       if (!store) {
         return res.status(503).json({
           error: `Online submission is temporarily unavailable. Your entries remain in this form; contact ${VERIFIED_CONTACT.email} or ${VERIFIED_CONTACT.primaryPhone}.`,
@@ -135,6 +145,29 @@ export function createInquiryRouter(): express.Router {
             });
           }
           if (result.kind === 'saved') {
+            if (!result.duplicate) {
+              try {
+                const emailResult = await sendNotification({
+                  ...sanitizedPayload,
+                  referenceCode: result.referenceCode,
+                });
+
+                if (emailResult.sent) {
+                  logEvent('info', 'inquiry_email_sent', {
+                    status: emailResult.status ?? 200,
+                  });
+                } else {
+                  logEvent('warn', 'inquiry_email_not_sent', {
+                    skipped: emailResult.skipped === true,
+                    ...(emailResult.status !== undefined ? { status: emailResult.status } : {}),
+                    ...(emailResult.errorName ? { errorName: emailResult.errorName } : {}),
+                  });
+                }
+              } catch {
+                logEvent('warn', 'inquiry_email_attempt_failed', {});
+              }
+            }
+
             return res.status(result.duplicate ? 200 : 201).json({
               success: true,
               referenceCode: result.referenceCode,
