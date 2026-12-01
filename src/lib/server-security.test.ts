@@ -196,21 +196,22 @@ function runCors(options: {
 
 // Existing same-origin API guard tests.
 
-test('allows the existing staging website through APP_URL', () => {
+test('allows the main production website through APP_URL', () => {
   const result = runGuard({
-    origin: 'https://common-ground-roan-nu.vercel.app',
-    appUrl: 'https://common-ground-roan-nu.vercel.app',
+    origin: 'https://exponentialmedia.africa',
+    appUrl: 'https://exponentialmedia.africa',
   });
 
   assert.equal(result.nextCalled, true);
   assert.equal(result.statusCode, undefined);
 });
 
-test('allows the new Vercel sandbox through ALLOWED_ORIGINS', () => {
+test('allows the replacement Vercel staging website through ALLOWED_ORIGINS', () => {
   const result = runGuard({
     origin: 'https://exponential-media-africa.vercel.app',
-    appUrl: 'https://common-ground-roan-nu.vercel.app',
-    allowedOrigins: 'https://exponential-media-africa.vercel.app',
+    appUrl: 'https://exponentialmedia.africa',
+    allowedOrigins:
+      'https://marketing.exponentialmedia.africa, https://exponential-media-africa.vercel.app',
   });
 
   assert.equal(result.nextCalled, true);
@@ -220,8 +221,9 @@ test('allows the new Vercel sandbox through ALLOWED_ORIGINS', () => {
 test('rejects an unapproved website', () => {
   const result = runGuard({
     origin: 'https://unknown.example.com',
-    appUrl: 'https://common-ground-roan-nu.vercel.app',
-    allowedOrigins: 'https://exponential-media-africa.vercel.app',
+    appUrl: 'https://exponentialmedia.africa',
+    allowedOrigins:
+      'https://marketing.exponentialmedia.africa, https://exponential-media-africa.vercel.app',
   });
 
   assert.equal(result.nextCalled, false);
@@ -234,8 +236,9 @@ test('rejects an unapproved website', () => {
 test('rejects an origin with the wrong protocol', () => {
   const result = runGuard({
     origin: 'http://exponential-media-africa.vercel.app',
-    appUrl: 'https://common-ground-roan-nu.vercel.app',
-    allowedOrigins: 'https://exponential-media-africa.vercel.app',
+    appUrl: 'https://exponentialmedia.africa',
+    allowedOrigins:
+      'https://marketing.exponentialmedia.africa, https://exponential-media-africa.vercel.app',
   });
 
   assert.equal(result.nextCalled, false);
@@ -244,10 +247,10 @@ test('rejects an origin with the wrong protocol', () => {
 
 test('supports multiple comma-separated allowed origins', () => {
   const result = runGuard({
-    origin: 'https://second-approved.example.com',
-    appUrl: 'https://common-ground-roan-nu.vercel.app',
+    origin: 'https://marketing.exponentialmedia.africa',
+    appUrl: 'https://exponentialmedia.africa',
     allowedOrigins:
-      'https://exponential-media-africa.vercel.app, https://second-approved.example.com',
+      'https://marketing.exponentialmedia.africa, https://exponential-media-africa.vercel.app',
   });
 
   assert.equal(result.nextCalled, true);
@@ -303,8 +306,8 @@ test('rejects a malformed Origin header', () => {
 
 test('rejects an Origin header containing embedded credentials', () => {
   const result = runGuard({
-    origin: 'https://user:password@common-ground-roan-nu.vercel.app',
-    appUrl: 'https://common-ground-roan-nu.vercel.app',
+    origin: 'https://user:password@exponentialmedia.africa',
+    appUrl: 'https://exponentialmedia.africa',
   });
 
   assert.equal(result.nextCalled, false);
@@ -316,12 +319,12 @@ test('rejects an Origin header containing embedded credentials', () => {
 
 // CORS middleware tests.
 
-test('allows the TruHost production website through ALLOWED_ORIGINS', () => {
+test('allows the marketing subdomain through ALLOWED_ORIGINS', () => {
   const result = runCors({
     origin: 'https://marketing.exponentialmedia.africa',
-    appUrl: 'https://common-ground-roan-nu.vercel.app',
+    appUrl: 'https://exponentialmedia.africa',
     allowedOrigins:
-      'https://exponential-media-africa.vercel.app, https://marketing.exponentialmedia.africa',
+      'https://marketing.exponentialmedia.africa, https://exponential-media-africa.vercel.app',
   });
 
   assert.equal(result.nextCalled, true);
@@ -333,24 +336,37 @@ test('allows the TruHost production website through ALLOWED_ORIGINS', () => {
   assert.equal(result.headers.vary, 'Origin');
 });
 
-test('allows the existing Vercel staging website through APP_URL', () => {
+test('allows the main production website through APP_URL', () => {
   const result = runCors({
-    origin: 'https://common-ground-roan-nu.vercel.app',
-    appUrl: 'https://common-ground-roan-nu.vercel.app',
+    origin: 'https://exponentialmedia.africa',
+    appUrl: 'https://exponentialmedia.africa',
   });
 
   assert.equal(result.nextCalled, true);
   assert.equal(
     result.headers['access-control-allow-origin'],
-    'https://common-ground-roan-nu.vercel.app'
+    'https://exponentialmedia.africa'
   );
 });
 
-test('allows the Vercel sandbox through ALLOWED_ORIGINS', () => {
+test('rejects the retired Vercel staging website', () => {
+  const result = runCors({
+    origin: 'https://common-ground-roan-nu.vercel.app',
+    appUrl: 'https://exponentialmedia.africa',
+    allowedOrigins:
+      'https://marketing.exponentialmedia.africa, https://exponential-media-africa.vercel.app',
+  });
+
+  assert.equal(result.nextCalled, false);
+  assert.equal(result.statusCode, 403);
+});
+
+test('allows the replacement Vercel staging website through ALLOWED_ORIGINS', () => {
   const result = runCors({
     origin: 'https://exponential-media-africa.vercel.app',
-    appUrl: 'https://common-ground-roan-nu.vercel.app',
-    allowedOrigins: 'https://exponential-media-africa.vercel.app',
+    appUrl: 'https://exponentialmedia.africa',
+    allowedOrigins:
+      'https://marketing.exponentialmedia.africa, https://exponential-media-africa.vercel.app',
   });
 
   assert.equal(result.nextCalled, true);
