@@ -51,140 +51,142 @@ test('buildInquiryEmailContent preserves comparison characters like Budget <5000
   );
 });
 
-
-const smtpEnv = {
-  SMTP_HOST: 'mail.exponentialmedia.africa',
-  SMTP_PORT: '465',
-  SMTP_SECURE: 'true',
-  SMTP_USER: 'website-notifications@exponentialmedia.africa',
-  SMTP_PASSWORD: 'test-secret-not-for-logging',
-  INQUIRY_TO_EMAIL: 'Info@ExponentialMedia.Africa',
-  INQUIRY_FROM_EMAIL: 'EMA Website Notifications <website-notifications@exponentialmedia.africa>',
-};
-
-test('sendInquiryNotificationEmail skips when disabled or SMTP configuration is missing', async () => {
+test('sendInquiryNotificationEmail skips cleanly when disabled or RESEND_API_KEY is unset', async () => {
   let called = false;
-  const factory = () => {
+  const mockFetch = (async () => {
     called = true;
-    throw new Error('Transport must not be created');
-  };
+    return new Response(JSON.stringify({ id: 'should-not-run' }), { status: 200 });
+  }) as typeof fetch;
 
-  const missing = await sendInquiryNotificationEmail(sampleInquiry, {
+  const missingKey = await sendInquiryNotificationEmail(sampleInquiry, {
     env: {},
-    smtpTransportFactory: factory,
+    fetchImpl: mockFetch,
   });
-  const disabled = await sendInquiryNotificationEmail(sampleInquiry, {
-    env: smtpEnv,
-    disabled: true,
-    smtpTransportFactory: factory,
-  });
+  assert.deepEqual(missingKey, { sent: false, skipped: true });
 
-  assert.deepEqual(missing, { sent: false, skipped: true });
+  const disabled = await sendInquiryNotificationEmail(sampleInquiry, {
+    disabled: true,
+    env: { RESEND_API_KEY: 're_test_123', INQUIRY_TO_EMAIL: 'leads@exponentialmedia.africa' },
+    fetchImpl: mockFetch,
+  });
   assert.deepEqual(disabled, { sent: false, skipped: true });
   assert.equal(called, false);
 });
 
-test('sendInquiryNotificationEmail requires secure TLS and valid SMTP settings', async () => {
+test('sendInquiryNotificationEmail skips and logs a configuration warning whenever INQUIRY_TO_EMAIL is missing or invalid', async () => {
   let called = false;
   const warnings: string[] = [];
-  const factory = () => {
+  const mockFetch = (async () => {
     called = true;
-    throw new Error('Transport must not be created');
-  };
+    return new Response(JSON.stringify({ id: 'should-not-send' }), { status: 200 });
+  }) as typeof fetch;
 
-  for (const env of [
-    { ...smtpEnv, SMTP_SECURE: 'false' },
-    { ...smtpEnv, SMTP_PORT: 'invalid' },
-    { ...smtpEnv, SMTP_HOST: '' },
-    { ...smtpEnv, SMTP_PASSWORD: '' },
-  ]) {
+  const missingDev = await sendInquiryNotificationEmail(sampleInquiry, {
+    env: { NODE_ENV: 'development', RESEND_API_KEY: 're_test_key' },
+    fetchImpl: mockFetch,
+    logWarn: (msg) => warnings.push(msg),
+  });
+  assert.deepEqual(missingDev, { sent: false, skipped: true });
+
+  const missingProd = await sendInquiryNotificationEmail(sampleInquiry, {
+    env: { NODE_ENV: 'production', RESEND_API_KEY: 're_prod_key' },
+    fetchImpl: mockFetch,
+    logWarn: (msg) => warnings.push(msg),
+  });
+  assert.deepEqual(missingProd, { sent: false, skipped: true });
+
+  const invalidTo = await sendInquiryNotificationEmail(sampleInquiry, {
+    env: { RESEND_API_KEY: 're_test_key', INQUIRY_TO_EMAIL: 'not-an-email' },
+    fetchImpl: mockFetch,
+    logWarn: (msg) => warnings.push(msg),
+  });
+  assert.deepEqual(invalidTo, { sent: false, skipped: true });
+
+  assert.equal(called, false);
+  assert.equal(warnings.length, 3);
+  for (const warning of warnings) {
+    assert.match(warning, /INQUIRY_TO_EMAIL/);
+  }
+});
+
+test('sendInquiryNotificationEmail posts to Resend targeting the configured INQUIRY_TO_EMAIL', async () => {
+  let capturedUrl = '';
+  let capturedHeaders: Record<string, string> = {};
+  let capturedBody: Record<string, unknown> = {};
+
+  const mockFetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
+    capturedUrl = String(input);
+    capturedHeaders = (init?.headers ?? {}) as Record<string, string>;
+    capturedBody = JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>;
+    return new Response(JSON.stringify({ id: 'email_12345' }), { status: 200 });
+  }) as typeof fetch;
+
+  const result = await sendInquiryNotificationEmail(sampleInquiry, {
+    env: {
+      RESEND_API_KEY: 're_test_key',
+      INQUIRY_TO_EMAIL: 'Info@ExponentialMedia.Africa',
+      INQUIRY_FROM_EMAIL: 'Exponential Marketing Agency <inquiries@exponentialmedia.africa>',
+    },
+    fetchImpl: mockFetch,
+  });
+
+  assert.deepEqual(result, { sent: true, id: 'email_12345' });
+  assert.equal(capturedUrl, 'https://api.resend.com/emails');
+  assert.equal(capturedHeaders.Authorization, 'Bearer re_test_key');
+  assert.equal(capturedBody.from, 'Exponential Marketing Agency <inquiries@exponentialmedia.africa>');
+  assert.deepEqual(capturedBody.to, ['info@exponentialmedia.africa']);
+  assert.equal(capturedBody.reply_to, 'achieng.otieno@example.co.ke');
+});
+
+test('sendInquiryNotificationEmail honors valid sender overrides and handles API failures gracefully', async () => {
+  let capturedBody: Record<string, unknown> = {};
+  const mockFetch = (async (_input: RequestInfo | URL, init?: RequestInit) => {
+    capturedBody = JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>;
+    return new Response(JSON.stringify({ name: 'validation_error', message: 'Forbidden' }), {
+      status: 403,
+    });
+  }) as typeof fetch;
+
+  const result = await sendInquiryNotificationEmail(sampleInquiry, {
+    env: {
+      NODE_ENV: 'production',
+      RESEND_API_KEY: 're_test_key',
+      INQUIRY_TO_EMAIL: 'leads@exponentialmedia.africa',
+      INQUIRY_FROM_EMAIL: 'Exponential Agency <inquiries@exponentialmedia.africa>',
+    },
+    fetchImpl: mockFetch,
+  });
+
+  assert.deepEqual(result, { sent: false, status: 403, errorName: 'validation_error' });
+  assert.deepEqual(capturedBody.to, ['leads@exponentialmedia.africa']);
+  assert.equal(capturedBody.from, 'Exponential Agency <inquiries@exponentialmedia.africa>');
+});
+
+test('sendInquiryNotificationEmail skips when INQUIRY_FROM_EMAIL is missing or invalid', async () => {
+  let called = false;
+  const warnings: string[] = [];
+  const mockFetch = (async () => {
+    called = true;
+    return new Response(JSON.stringify({ id: 'should-not-send' }), { status: 200 });
+  }) as typeof fetch;
+
+  for (const sender of ['', 'not-an-email', 'Agency <invalid>']) {
     const result = await sendInquiryNotificationEmail(sampleInquiry, {
-      env,
-      smtpTransportFactory: factory,
+      env: {
+        RESEND_API_KEY: 're_test_key',
+        INQUIRY_TO_EMAIL: 'leads@exponentialmedia.africa',
+        INQUIRY_FROM_EMAIL: sender,
+      },
+      fetchImpl: mockFetch,
       logWarn: (message) => warnings.push(message),
     });
+
     assert.deepEqual(result, { sent: false, skipped: true });
   }
 
   assert.equal(called, false);
-  assert.equal(warnings.length, 4);
-});
-
-test('sendInquiryNotificationEmail sends sanitized content through the configured SMTP transport', async () => {
-  let capturedConfig: Record<string, unknown> = {};
-  let capturedMessage: Record<string, unknown> = {};
-  let closed = false;
-
-  const result = await sendInquiryNotificationEmail(sampleInquiry, {
-    env: smtpEnv,
-    smtpTransportFactory: (config) => {
-      capturedConfig = config as unknown as Record<string, unknown>;
-      return {
-        sendMail: async (message) => {
-          capturedMessage = message;
-          return { messageId: 'smtp-message-123' };
-        },
-        close: () => { closed = true; },
-      };
-    },
-  });
-
-  assert.deepEqual(result, { sent: true, id: 'smtp-message-123' });
-  assert.equal(capturedConfig.host, 'mail.exponentialmedia.africa');
-  assert.equal(capturedConfig.port, 465);
-  assert.equal(capturedConfig.secure, true);
-  assert.deepEqual(capturedConfig.tls, { rejectUnauthorized: true });
-  assert.deepEqual(capturedConfig.auth, {
-    user: 'website-notifications@exponentialmedia.africa',
-    pass: 'test-secret-not-for-logging',
-  });
-
-  assert.equal(
-    capturedMessage.from,
-    'EMA Website Notifications <website-notifications@exponentialmedia.africa>'
-  );
-  assert.equal(capturedMessage.to, 'info@exponentialmedia.africa');
-  assert.equal(capturedMessage.replyTo, 'achieng.otieno@example.co.ke');
-  assert.match(String(capturedMessage.text), /EMA-2026-ABCDEF123456/);
-  assert.equal(String(capturedMessage.html).includes('<script>'), false);
-  assert.equal(closed, true);
-});
-
-test('sendInquiryNotificationEmail omits an invalid Reply-To address', async () => {
-  let capturedMessage: Record<string, unknown> = {};
-
-  const result = await sendInquiryNotificationEmail(
-    { ...sampleInquiry, businessEmail: 'invalid-address' },
-    {
-      env: smtpEnv,
-      smtpTransportFactory: () => ({
-        sendMail: async (message) => {
-          capturedMessage = message;
-          return {};
-        },
-        close: () => {},
-      }),
-    }
-  );
-
-  assert.deepEqual(result, { sent: true });
-  assert.equal('replyTo' in capturedMessage, false);
-});
-
-test('sendInquiryNotificationEmail safely handles SMTP failures without exposing credentials', async () => {
-  const warnings: string[] = [];
-  const result = await sendInquiryNotificationEmail(sampleInquiry, {
-    env: smtpEnv,
-    smtpTransportFactory: () => ({
-      sendMail: async () => {
-        throw new Error('Authentication failed: test-secret-not-for-logging');
-      },
-      close: () => {},
-    }),
-    logWarn: (message) => warnings.push(message),
-  });
-
-  assert.deepEqual(result, { sent: false });
-  assert.equal(warnings.length, 1);
-  assert.equal(warnings[0].includes('test-secret-not-for-logging'), false);
+  assert.equal(warnings.length, 3);
+  for (const warning of warnings) {
+    assert.match(warning, /INQUIRY_FROM_EMAIL/);
+  }
 });
