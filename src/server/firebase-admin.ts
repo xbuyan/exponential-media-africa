@@ -14,7 +14,7 @@ import {
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const projectRoot = path.resolve(__dirname, '../..');
+const projectRoot = process.cwd();
 
 const firebaseConfig = JSON.parse(
   fs.readFileSync(path.join(projectRoot, 'firebase-applet-config.json'), 'utf8')
