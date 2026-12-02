@@ -1,6 +1,7 @@
-import * as nodemailer from 'nodemailer';
 import { EMAIL_PATTERN, sanitizeMultilineText, sanitizePlainText } from './validation.ts';
 import { logEvent } from './log.ts';
+
+const RESEND_EMAILS_ENDPOINT = 'https://api.resend.com/emails';
 const DEFAULT_TIMEOUT_MS = 8_000;
 
 export interface InquiryEmailPayload {
@@ -24,33 +25,10 @@ export interface InquiryEmailResult {
   errorName?: string;
 }
 
-interface SmtpTransportConfig {
-  host: string;
-  port: number;
-  secure: true;
-  auth: { user: string; pass: string };
-  tls: { rejectUnauthorized: true };
-  connectionTimeout: number;
-  greetingTimeout: number;
-  socketTimeout: number;
-}
-
-interface InquiryEmailTransport {
-  sendMail(message: {
-    from: string;
-    to: string;
-    replyTo?: string;
-    subject: string;
-    text: string;
-    html: string;
-  }): Promise<{ messageId?: string }>;
-  close(): void;
-}
-
 export interface SendInquiryEmailOptions {
   disabled?: boolean;
   env?: NodeJS.ProcessEnv;
-  smtpTransportFactory?: (config: SmtpTransportConfig) => InquiryEmailTransport;
+  fetchImpl?: typeof fetch;
   timeoutMs?: number;
   logWarn?: (message: string) => void;
 }
@@ -191,43 +169,26 @@ export async function sendInquiryNotificationEmail(
     options.logWarn ??
     ((message: string) =>
       logEvent('warn', 'inquiry_email_configuration_warning', { message }));
-
-  const host = env.SMTP_HOST?.trim() ?? '';
-  const port = Number(env.SMTP_PORT);
-  const secure = env.SMTP_SECURE?.trim().toLowerCase() === 'true';
-  const user = env.SMTP_USER?.trim() ?? '';
-  const password = env.SMTP_PASSWORD ?? '';
-
-  if (!host || host.length > 253 || /[\s\u0000-\u001f]/.test(host)) {
-    logWarn('[inquiries] Email notification skipped: SMTP_HOST is missing or invalid.');
+  const apiKey = env.RESEND_API_KEY?.trim();
+  if (!apiKey) {
+    logWarn('[inquiries] Email notification skipped: RESEND_API_KEY is not configured.');
     return { sent: false, skipped: true };
   }
 
-  if (!Number.isInteger(port) || port < 1 || port > 65535 || !secure) {
-    logWarn('[inquiries] Email notification skipped: SMTP_PORT or SMTP_SECURE is invalid; secure TLS is required.');
-    return { sent: false, skipped: true };
-  }
-
-  if (!user || !password) {
-    logWarn('[inquiries] Email notification skipped: SMTP_USER or SMTP_PASSWORD is not configured.');
-    return { sent: false, skipped: true };
-  }
-
-  const configuredTo = env.INQUIRY_TO_EMAIL?.trim() ?? '';
+  const configuredTo = env.INQUIRY_TO_EMAIL?.trim() || '';
   if (!isValidEmailAddress(configuredTo)) {
-    logWarn('[inquiries] Email notification skipped: INQUIRY_TO_EMAIL is missing or invalid.');
+    logWarn(
+      '[inquiries] Email notification skipped: INQUIRY_TO_EMAIL is not configured with a valid recipient address.'
+    );
     return { sent: false, skipped: true };
   }
+  const toEmail = sanitizePlainText(configuredTo).toLowerCase();
 
-  const fromHeader = normalizeFromHeader(env.INQUIRY_FROM_EMAIL ?? '');
+  const fromHeader = normalizeFromHeader(env.INQUIRY_FROM_EMAIL || '');
   if (!fromHeader) {
-    logWarn('[inquiries] Email notification skipped: INQUIRY_FROM_EMAIL is missing or invalid.');
-    return { sent: false, skipped: true };
-  }
-
-  const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
-  if (!Number.isInteger(timeoutMs) || timeoutMs < 1) {
-    logWarn('[inquiries] Email notification skipped: SMTP timeout configuration is invalid.');
+    logWarn(
+      '[inquiries] Email notification skipped: INQUIRY_FROM_EMAIL is missing or invalid.'
+    );
     return { sent: false, skipped: true };
   }
 
@@ -236,47 +197,46 @@ export async function sendInquiryNotificationEmail(
     ? sanitizePlainText(inquiry.businessEmail).toLowerCase()
     : undefined;
 
-  const config: SmtpTransportConfig = {
-    host,
-    port,
-    secure: true,
-    auth: { user, pass: password },
-    tls: { rejectUnauthorized: true },
-    connectionTimeout: timeoutMs,
-    greetingTimeout: timeoutMs,
-    socketTimeout: timeoutMs,
-  };
-
-  let transport: InquiryEmailTransport | undefined;
+  const fetchImpl = options.fetchImpl ?? fetch;
+  const timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
-    const factory = options.smtpTransportFactory ??
-      ((smtpConfig: SmtpTransportConfig) =>
-        nodemailer.createTransport(smtpConfig));
-
-    transport = factory(config);
-
-    const result = await transport.sendMail({
-      from: fromHeader,
-      to: sanitizePlainText(configuredTo).toLowerCase(),
-      ...(replyTo ? { replyTo } : {}),
-      subject,
-      text,
-      html,
+    const response = await fetchImpl(RESEND_EMAILS_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: fromHeader,
+        to: [toEmail],
+        ...(replyTo ? { reply_to: replyTo } : {}),
+        subject,
+        text,
+        html,
+      }),
+      signal: controller.signal,
     });
 
+    if (!response.ok) {
+      const errPayload = (await response.json().catch(() => null)) as { name?: unknown } | null;
+      const errorName =
+        typeof errPayload?.name === 'string' && /^[a-z0-9_.-]{1,64}$/i.test(errPayload.name)
+          ? errPayload.name
+          : undefined;
+      return { sent: false, status: response.status, ...(errorName ? { errorName } : {}) };
+    }
+
+    const payload = (await response.json().catch(() => null)) as { id?: unknown } | null;
     return {
       sent: true,
-      ...(typeof result.messageId === 'string' ? { id: result.messageId } : {}),
+      id: typeof payload?.id === 'string' ? payload.id : undefined,
     };
   } catch {
-    logWarn('[inquiries] Email notification failed: SMTP delivery failed.');
     return { sent: false };
   } finally {
-    try {
-      transport?.close();
-    } catch {
-      // Closing a failed SMTP transport must not affect inquiry processing.
-    }
+    clearTimeout(timer);
   }
 }
