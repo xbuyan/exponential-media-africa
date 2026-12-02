@@ -329,7 +329,7 @@ export function sanitizeInquiryInput(data: ProjectInquiryInput): ProjectInquiryI
     requiredServices: data.requiredServices.map((service) => sanitizePlainText(service)).filter(Boolean),
     estimatedBudget: sanitizePlainText(data.estimatedBudget),
     projectTimeline: sanitizePlainText(data.projectTimeline),
-    projectDescription: sanitizePlainText(data.projectDescription),
+    projectDescription: sanitizeMultilineText(data.projectDescription),
     consentAccepted: true,
     websiteHoneypot: '',
   };

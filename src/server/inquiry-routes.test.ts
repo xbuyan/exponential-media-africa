@@ -83,13 +83,16 @@ const validInquiry = {
   consentAccepted: true,
 };
 
+let routerTestId = 0;
+
 async function withRouter(
   dependencies: Parameters<typeof createInquiryRouter>[0],
   run: (url: string) => Promise<void>,
 ) {
   const app = express();
+  const mountPath = `/api-test-${++routerTestId}`;
   app.use(express.json());
-  app.use('/api', createInquiryRouter(dependencies));
+  app.use(mountPath, createInquiryRouter(dependencies));
 
   const server = app.listen(0);
 
@@ -100,7 +103,7 @@ async function withRouter(
     });
 
     const address = server.address() as AddressInfo;
-    await run(`http://127.0.0.1:${address.port}/api/inquiries`);
+    await run(`http://127.0.0.1:${address.port}${mountPath}/inquiries`);
   } finally {
     await new Promise<void>((resolve, reject) => {
       server.close((error) => (error ? reject(error) : resolve()));
@@ -108,14 +111,18 @@ async function withRouter(
   }
 }
 
-async function submit(url: string, key: string) {
+async function submit(
+  url: string,
+  key: string,
+  payload: Record<string, unknown> = validInquiry,
+) {
   return fetch(url, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       'Idempotency-Key': key,
     },
-    body: JSON.stringify(validInquiry),
+    body: JSON.stringify(payload),
   });
 }
 
@@ -170,6 +177,88 @@ test('duplicate inquiry returns its original reference without resending email',
       assert.equal(duplicateBody.referenceCode, firstBody.referenceCode);
       assert.equal(fake.inquiryCount(), 1);
       assert.equal(notificationCalls, 1);
+    },
+  );
+});
+
+
+test('honeypot submissions are rejected without persistence or email notification', async () => {
+  const fake = createFakeStore();
+  let notificationCalls = 0;
+
+  await withRouter(
+    {
+      getInquiryStore: async () => fake.store,
+      sendInquiryNotificationEmail: async () => {
+        notificationCalls += 1;
+        return { sent: true };
+      },
+    },
+    async (url) => {
+      const response = await submit(
+        url,
+        '44444444-4444-4444-8444-444444444444',
+        { ...validInquiry, websiteHoneypot: 'automated submission' },
+      );
+
+      assert.equal(response.status, 400);
+      assert.equal(fake.inquiryCount(), 0);
+      assert.equal(notificationCalls, 0);
+    },
+  );
+});
+
+test('reusing an idempotency key with different inquiry details returns a conflict', async () => {
+  const fake = createFakeStore();
+  let notificationCalls = 0;
+
+  await withRouter(
+    {
+      getInquiryStore: async () => fake.store,
+      sendInquiryNotificationEmail: async () => {
+        notificationCalls += 1;
+        return { sent: true };
+      },
+    },
+    async (url) => {
+      const key = '55555555-5555-4555-8555-555555555555';
+      const firstResponse = await submit(url, key);
+      const conflictResponse = await submit(url, key, {
+        ...validInquiry,
+        projectDescription: 'A different project brief with different details.',
+      });
+
+      assert.equal(firstResponse.status, 201);
+      assert.equal(conflictResponse.status, 409);
+      assert.equal(fake.inquiryCount(), 1);
+      assert.equal(notificationCalls, 1);
+    },
+  );
+});
+
+test('multiline descriptions and comparison characters survive sanitization and persistence', async () => {
+  const fake = createFakeStore();
+  const projectDescription = 'Campaign budget <5000 KES\n\nExpected reach > 1000 leads.';
+
+  await withRouter(
+    {
+      getInquiryStore: async () => fake.store,
+      sendInquiryNotificationEmail: async () => ({ sent: true }),
+    },
+    async (url) => {
+      const response = await submit(
+        url,
+        '66666666-6666-4666-8666-666666666666',
+        { ...validInquiry, projectDescription },
+      );
+
+      assert.equal(response.status, 201);
+
+      const savedInquiry = [...fake.documents.entries()]
+        .find(([path]) => path.startsWith('inquiries/'))?.[1];
+
+      assert.ok(savedInquiry);
+      assert.equal(savedInquiry.projectDescription, projectDescription);
     },
   );
 });

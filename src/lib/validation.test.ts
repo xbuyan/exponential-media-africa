@@ -270,7 +270,7 @@ test('sanitizeInquiryInput strips HTML tags, control/bidi chars, and normalizes 
   assert.equal(cleaned.companyName, 'xSavanna Retail Ltd');
   assert.equal(cleaned.industry, 'Retail');
   assert.deepEqual(cleaned.requiredServices, ['Social Media Management', 'Brand Activation']);
-  assert.equal(cleaned.projectDescription, 'Campaign rollout in Nairobi.');
+  assert.equal(cleaned.projectDescription, 'Campaign rollout\nin Nairobi.');
   assert.equal(cleaned.websiteHoneypot, '');
 });
 
