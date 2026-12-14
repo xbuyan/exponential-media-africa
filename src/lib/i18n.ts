@@ -832,7 +832,7 @@ export const EN_STRINGS: UiStrings = {
     submitButton: 'Submit Project Inquiry',
     recordedTitle: 'Inquiry Recorded',
     recordedBody:
-      'Your project inquiry has been saved. Email notification is not configured through this form; for urgent follow-up, contact us directly.',
+      'Your project inquiry has been received successfully. Our team will review your submission and get back to you shortly.',
     emailTeam: 'Email The Team',
   },
   research: {

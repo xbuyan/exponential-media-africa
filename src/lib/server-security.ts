@@ -97,6 +97,89 @@ export function createSameOriginApiGuard(isProduction: boolean): RequestHandler 
   };
 }
 
+export function createApiCorsMiddleware(isProduction: boolean): RequestHandler {
+  return (req: Request, res: Response, next: NextFunction) => {
+    const allowedOrigins = new Set<string>();
+
+    const configuredAppUrl = process.env.APP_URL?.trim();
+    if (configuredAppUrl) {
+      try {
+        allowedOrigins.add(new URL(configuredAppUrl).origin);
+      } catch {
+        // Invalid APP_URL is not treated as an allowed origin.
+      }
+    }
+
+    for (const value of (process.env.CORS_ALLOWED_ORIGINS ?? '').split(',')) {
+      const candidate = value.trim();
+      if (!candidate) continue;
+      try {
+        const parsed = new URL(candidate);
+        if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+          allowedOrigins.add(parsed.origin);
+        }
+      } catch {
+        // Ignore malformed entries; never broaden the allowlist.
+      }
+    }
+
+    const origin = req.headers.origin;
+    if (origin) {
+      let parsedOrigin: URL;
+      try {
+        parsedOrigin = new URL(origin);
+      } catch {
+        return res.status(403).json({ error: 'Invalid request origin.' });
+      }
+
+      const normalizedOrigin = parsedOrigin.origin;
+      const isLocalDevelopmentOrigin =
+        !isProduction &&
+        (parsedOrigin.hostname === 'localhost' || parsedOrigin.hostname === '127.0.0.1');
+
+      if (!allowedOrigins.has(normalizedOrigin) && !isLocalDevelopmentOrigin) {
+        return res.status(403).json({ error: 'Cross-origin request rejected.' });
+      }
+
+      res.setHeader('Access-Control-Allow-Origin', normalizedOrigin);
+      res.setHeader('Vary', 'Origin');
+    }
+
+    if (req.method === 'OPTIONS') {
+      const requestedMethod = req.get('Access-Control-Request-Method')?.toUpperCase();
+      const allowedMethods = new Set(['GET', 'HEAD', 'POST', 'PATCH']);
+
+      if (requestedMethod && !allowedMethods.has(requestedMethod)) {
+        return res.status(405).end();
+      }
+
+      const allowedHeaders = new Set([
+        'authorization',
+        'content-type',
+        'idempotency-key',
+      ]);
+      const requestedHeaders = (req.get('Access-Control-Request-Headers') ?? '')
+        .split(',')
+        .map((header) => header.trim().toLowerCase())
+        .filter(Boolean);
+
+      if (requestedHeaders.some((header) => !allowedHeaders.has(header))) {
+        return res.status(403).json({ error: 'Requested header is not allowed.' });
+      }
+
+      res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, POST, PATCH, OPTIONS');
+      res.setHeader(
+        'Access-Control-Allow-Headers',
+        'Authorization, Content-Type, Idempotency-Key'
+      );
+      res.setHeader('Access-Control-Max-Age', '600');
+      return res.status(204).end();
+    }
+
+    return next();
+  };
+}
+
 export function jsonBodySecurityGuard(req: Request, res: Response, next: NextFunction) {
   if (req.body && typeof req.body === 'object' && hasUnsafeJsonPayload(req.body)) {
     return res.status(400).json({ error: 'Request payload contains disallowed fields or nesting.' });

@@ -7,6 +7,7 @@ import { createFatalErrorHandler, installFatalErrorHandlers } from './src/lib/pr
 import { executeResearchBrief } from './src/lib/research-service.ts';
 import { isKnownAppRoute, isStaticAssetRequest } from './src/lib/routing.ts';
 import {
+  createApiCorsMiddleware,
   createRateLimiter,
   createSameOriginApiGuard,
   createSecurityHeadersMiddleware,
@@ -35,6 +36,7 @@ async function startServer() {
   app.set('trust proxy', process.env.TRUST_PROXY_HOPS === '1' ? 1 : false);
   app.disable('x-powered-by');
   app.use(createSecurityHeadersMiddleware(isProduction));
+  app.use('/api', createApiCorsMiddleware(isProduction));
   app.use('/api', createSameOriginApiGuard(isProduction));
   app.use(express.json({ limit: '16kb' }));
   app.use('/api', jsonBodySecurityGuard);
