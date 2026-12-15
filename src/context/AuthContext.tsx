@@ -1,3 +1,4 @@
+import { apiUrl } from '../lib/api';
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import {
   getMultiFactorResolver,
@@ -62,7 +63,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       try {
         const token = await nextUser.getIdToken();
-        const response = await fetch('/api/auth/session', {
+        const response = await fetch(apiUrl('/api/auth/session'), {
           headers: { Authorization: `Bearer ${token}` },
           cache: 'no-store',
           signal: AbortSignal.timeout(8000),

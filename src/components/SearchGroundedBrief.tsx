@@ -1,3 +1,4 @@
+import { apiUrl } from '../lib/api';
 import React, { useMemo, useState } from 'react';
 import { ArrowUpRight, ExternalLink, FileText, Loader2, Search } from 'lucide-react';
 import { useCms } from '../context/CmsContext';
@@ -85,7 +86,7 @@ export function SearchGroundedBrief({ surface = 'red', onNavigate }: SearchGroun
     setResult(null);
 
     try {
-      const res = await fetch('/api/insights/research', {
+      const res = await fetch(apiUrl('/api/insights/research'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: trimmed }),
