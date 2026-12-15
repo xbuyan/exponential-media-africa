@@ -60,8 +60,8 @@ export function createRateLimiter(windowMs: number, maxRequests: number): Reques
 }
 
 export function createApiCorsMiddleware(isProduction: boolean): RequestHandler {
-  const allowedMethods = ['GET', 'POST'];
-  const allowedHeaders = ['content-type', 'idempotency-key'];
+  const allowedMethods = ['GET', 'HEAD', 'POST', 'PATCH'];
+  const allowedHeaders = ['authorization', 'content-type', 'idempotency-key'];
 
   return (req: Request, res: Response, next: NextFunction) => {
     const origin = req.headers.origin;
@@ -139,8 +139,14 @@ export function createApiCorsMiddleware(isProduction: boolean): RequestHandler {
         return res.status(403).end();
       }
 
-      res.setHeader('Access-Control-Allow-Methods', allowedMethods.join(', '));
-      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Idempotency-Key');
+      res.setHeader(
+        'Access-Control-Allow-Methods',
+        `${allowedMethods.join(', ')}, OPTIONS`
+      );
+      res.setHeader(
+        'Access-Control-Allow-Headers',
+        'Authorization, Content-Type, Idempotency-Key'
+      );
       res.setHeader('Access-Control-Max-Age', '600');
 
       return res.status(204).end();
