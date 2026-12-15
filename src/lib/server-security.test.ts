@@ -365,7 +365,7 @@ test('handles an approved inquiry POST preflight request', () => {
     origin: 'https://marketing.exponentialmedia.africa',
     method: 'OPTIONS',
     requestedMethod: 'POST',
-    requestedHeaders: 'content-type, idempotency-key',
+    requestedHeaders: 'authorization, content-type, idempotency-key',
     allowedOrigins: 'https://marketing.exponentialmedia.africa',
   });
 
@@ -378,14 +378,31 @@ test('handles an approved inquiry POST preflight request', () => {
   );
   assert.equal(
     result.headers['access-control-allow-methods'],
-    'GET, POST'
+    'GET, HEAD, POST, PATCH, OPTIONS'
   );
   assert.equal(
     result.headers['access-control-allow-headers'],
-    'Content-Type, Idempotency-Key'
+    'Authorization, Content-Type, Idempotency-Key'
   );
   assert.equal(result.headers['access-control-max-age'], '600');
   assert.equal(result.headers.vary, 'Origin');
+});
+
+test('allows an approved PATCH preflight with Authorization', () => {
+  const result = runCors({
+    origin: 'https://marketing.exponentialmedia.africa',
+    method: 'OPTIONS',
+    requestedMethod: 'PATCH',
+    requestedHeaders: 'authorization, content-type',
+    allowedOrigins: 'https://marketing.exponentialmedia.africa',
+  });
+
+  assert.equal(result.nextCalled, false);
+  assert.equal(result.statusCode, 204);
+  assert.equal(result.headers['access-control-allow-methods'],
+    'GET, HEAD, POST, PATCH, OPTIONS');
+  assert.equal(result.headers['access-control-allow-headers'],
+    'Authorization, Content-Type, Idempotency-Key');
 });
 
 test('rejects a same-host CORS origin that uses the wrong protocol', () => {
@@ -429,7 +446,7 @@ test('rejects a preflight request using an unsupported header', () => {
     origin: 'https://marketing.exponentialmedia.africa',
     method: 'OPTIONS',
     requestedMethod: 'POST',
-    requestedHeaders: 'content-type, authorization',
+    requestedHeaders: 'content-type, x-unsupported',
     allowedOrigins: 'https://marketing.exponentialmedia.africa',
   });
 
