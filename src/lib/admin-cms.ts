@@ -1,3 +1,4 @@
+import { apiUrl } from './api';
 import type { User } from 'firebase/auth';
 import {
   collection,
@@ -371,7 +372,7 @@ export async function updateInquiryStatusViaApi(
     throw new Error('Invalid inquiry status.');
   }
   const token = await user.getIdToken();
-  const response = await fetch(`/api/admin/inquiries/${encodeURIComponent(inquiryId)}/status`, {
+  const response = await fetch(apiUrl(`/api/admin/inquiries/${encodeURIComponent(inquiryId)}/status`), {
     method: 'PATCH',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ inquiryStatus }),
@@ -392,7 +393,7 @@ export async function provisionStaffRoleViaApi(
     throw new Error('Firebase user ID must contain only letters, numbers, underscores, or hyphens.');
   }
   const token = await user.getIdToken();
-  const response = await fetch('/api/admin/roles', {
+  const response = await fetch(apiUrl('/api/admin/roles'), {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ uid, role }),
@@ -413,7 +414,7 @@ export async function updateStaffRoleViaApi(
     throw new Error('Invalid staff user identifier.');
   }
   const token = await user.getIdToken();
-  const response = await fetch(`/api/admin/roles/${encodeURIComponent(targetUid)}`, {
+  const response = await fetch(apiUrl(`/api/admin/roles/${encodeURIComponent(targetUid)}`), {
     method: 'PATCH',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
