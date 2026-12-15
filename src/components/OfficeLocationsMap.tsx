@@ -1,3 +1,4 @@
+import { apiUrl } from '../lib/api';
 import React, { useEffect, useState } from 'react';
 import {
   APIProvider,
@@ -240,7 +241,7 @@ export function OfficeLocationsMap({ offices }: OfficeLocationsMapProps) {
   useEffect(() => {
     if (apiKey) return;
     let active = true;
-    fetch('/api/maps/config', { signal: AbortSignal.timeout(8000) })
+    fetch(apiUrl('/api/maps/config'), { signal: AbortSignal.timeout(8000) })
       .then((res) => (res.ok ? res.json() : { apiKey: '' }))
       .then((data: { apiKey?: string }) => {
         if (!active) return;

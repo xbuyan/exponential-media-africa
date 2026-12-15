@@ -58,6 +58,92 @@ export function createRateLimiter(windowMs: number, maxRequests: number): Reques
   };
 }
 
+
+export function createApiCorsMiddleware(isProduction: boolean): RequestHandler {
+  return (req, res, next) => {
+    const origin = req.headers.origin;
+
+    if (!origin) {
+      if (req.method === 'OPTIONS') return res.status(204).end();
+      return next();
+    }
+
+    let parsed: URL;
+    try {
+      parsed = new URL(origin);
+      if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+        return res.status(403).json({ error: 'Invalid request origin.' });
+      }
+    } catch {
+      return res.status(403).json({ error: 'Invalid request origin.' });
+    }
+
+    const normalizedOrigin = parsed.origin.toLowerCase();
+    const requestHost = (req.get('host') || '').toLowerCase();
+    const allowedOrigins = new Set<string>();
+
+    for (const setting of [
+      process.env.APP_URL,
+      process.env.ALLOWED_ORIGINS,
+      process.env.CORS_ALLOWED_ORIGINS,
+    ]) {
+      for (const entry of (setting || '').split(',')) {
+        try {
+          const candidate = new URL(entry.trim());
+          if (candidate.protocol === 'https:' || candidate.protocol === 'http:') {
+            allowedOrigins.add(candidate.origin.toLowerCase());
+          }
+        } catch {
+          // Invalid configuration never grants access.
+        }
+      }
+    }
+
+    const sameHost =
+      parsed.host.toLowerCase() === requestHost;
+    const localDevelopment =
+      !isProduction &&
+      (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1');
+
+    if (!sameHost && !allowedOrigins.has(normalizedOrigin) && !localDevelopment) {
+      return res.status(403).json({ error: 'Cross-origin request rejected.' });
+    }
+
+    res.setHeader('Access-Control-Allow-Origin', normalizedOrigin);
+    res.vary('Origin');
+
+    if (req.method === 'OPTIONS') {
+      const methods = new Set(['GET', 'HEAD', 'POST', 'PATCH']);
+      const requestedMethod =
+        (req.get('Access-Control-Request-Method') || '').toUpperCase();
+
+      if (requestedMethod && !methods.has(requestedMethod)) {
+        return res.status(405).end();
+      }
+
+      const headers = new Set(['authorization', 'content-type', 'idempotency-key']);
+      const requestedHeaders = (req.get('Access-Control-Request-Headers') || '')
+        .split(',')
+        .map((value) => value.trim().toLowerCase())
+        .filter(Boolean);
+
+      if (requestedHeaders.some((header) => !headers.has(header))) {
+        return res.status(403).json({ error: 'Requested header is not allowed.' });
+      }
+
+      res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, POST, PATCH, OPTIONS');
+      res.setHeader(
+        'Access-Control-Allow-Headers',
+        'Authorization, Content-Type, Idempotency-Key'
+      );
+      res.setHeader('Access-Control-Max-Age', '600');
+      return res.status(204).end();
+    }
+
+    return next();
+  };
+}
+
 export function createSameOriginApiGuard(isProduction: boolean): RequestHandler {
   return (req: Request, res: Response, next: NextFunction) => {
     if (req.method === 'GET' || req.method === 'HEAD' || req.method === 'OPTIONS') {

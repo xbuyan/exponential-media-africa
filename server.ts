@@ -13,6 +13,7 @@ import { createFatalErrorHandler, installFatalErrorHandlers } from './src/lib/pr
 import { createReadinessGate } from './src/lib/runtime-readiness.ts';
 import { AuthorizationError, isRoleRecord, mayProvisionRole, mayRemoveActiveAdmin, resolveVerifiedPrincipal, roleAllows, type AppRole, type VerifiedPrincipal } from './src/lib/admin-auth.ts';
 import {
+  createApiCorsMiddleware,
   createRateLimiter,
   createSameOriginApiGuard,
   createSecurityHeadersMiddleware,
@@ -38,7 +39,7 @@ const firebaseConfig = JSON.parse(
 const firebaseProjectId = process.env.FIREBASE_PROJECT_ID?.trim() || firebaseConfig.projectId;
 const firestoreDatabaseId = process.env.FIREBASE_FIRESTORE_DATABASE_ID?.trim() || firebaseConfig.firestoreDatabaseId;
 const isProduction = process.env.NODE_ENV === 'production';
-const PORT = 3000;
+const PORT = Number(process.env.PORT || 3000);
 const INQUIRY_IDEMPOTENCY_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 const EMULATOR_PROJECT_ID = 'demo-exponential-local';
@@ -209,6 +210,7 @@ async function startServer() {
   app.set('trust proxy', process.env.TRUST_PROXY_HOPS === '1' ? 1 : false);
   app.disable('x-powered-by');
   app.use(createSecurityHeadersMiddleware(isProduction));
+  app.use('/api', createApiCorsMiddleware(isProduction));
   app.use('/api', createSameOriginApiGuard(isProduction));
   // Inquiry payloads are far smaller than this; keep a modest ceiling across JSON APIs.
   app.use(express.json({ limit: '16kb' }));

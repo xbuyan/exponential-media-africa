@@ -1,3 +1,4 @@
+import { apiUrl } from '../lib/api';
 import React, { useState } from 'react';
 import { ExternalLink, Loader2, Search } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -36,7 +37,7 @@ export function SearchGroundedBrief({ surface = 'red' }: SearchGroundedBriefProp
     setLoading(true);
     setError(null);
     try {
-      const res = await fetch('/api/insights/research', {
+      const res = await fetch(apiUrl('/api/insights/research'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: trimmed }),

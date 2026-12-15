@@ -18,6 +18,7 @@ import { LanguageProvider } from './context/LanguageContext';
 import { EXECUTIVE_DIRECTOR_PORTRAIT, PAGE_HERO_IMAGES } from './data/pageHeroes';
 import { ORDERED_SERVICE_DETAILS } from './data/serviceDetails';
 import { normalizeRoutePath } from './lib/routing';
+import { reportBoundaryError } from './lib/safe-error';
 import { AboutPage } from './pages/AboutPage';
 import { AdminPage } from './pages/AdminPage';
 import { ArticlePage } from './pages/ArticlePage';
@@ -46,7 +47,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryS
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    console.error('Application boundary caught error:', error, info.componentStack);
+    reportBoundaryError(error, info.componentStack);
   }
 
   render() {
