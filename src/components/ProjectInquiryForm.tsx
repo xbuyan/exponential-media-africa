@@ -1,3 +1,4 @@
+import { apiUrl } from '../lib/api';
 import React, { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, ChevronDown, Lock, Mail, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
@@ -217,7 +218,7 @@ export function ProjectInquiryForm({
       const idempotencyKey = idempotencyRef.current.key;
       const controller = new AbortController();
       timeoutId = window.setTimeout(() => controller.abort(), 20_000);
-      const response = await fetch('/api/inquiries', {
+      const response = await fetch(apiUrl('/api/inquiries'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

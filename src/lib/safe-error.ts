@@ -6,6 +6,29 @@ const LONG_HEX_PATTERN = /[0-9a-f]{16,}/i;
 export const UNKNOWN_ERROR_CODE = 'unknown';
 export const UNKNOWN_ERROR_NAME = 'UnknownError';
 
+const KNOWN_COLLECTIONS: ReadonlySet<string> = new Set([
+  'site_settings',
+  'portfolio_projects',
+  'services',
+  'articles',
+  'testimonials',
+  'client_logos',
+  'team_members',
+  'inquiries',
+  'newsletter_subscribers',
+  'users',
+  'audit_logs',
+  'admin_console',
+]);
+
+/** Return only an allowlisted collection category, never a document ID. */
+export function safeCollectionCategory(path: string | null | undefined): string {
+  if (typeof path !== 'string') return 'unknown';
+  const collection = path.split('/')[0]?.trim() ?? '';
+  return KNOWN_COLLECTIONS.has(collection) ? collection : 'other';
+}
+
+
 function readPropertySafely(target: unknown, key: string): { ok: true; value: unknown } | { ok: false } {
   if (target === null || (typeof target !== 'object' && typeof target !== 'function')) {
     return { ok: false };
